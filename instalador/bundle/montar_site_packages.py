@@ -13,7 +13,8 @@ Trátase de reproducir o que fai pip ao instalar un wheel "á man":
     site-packages (coma o resto do contido do wheel);
   - `.data/scripts`, `.data/headers` e `.data/data` NON se instalan (só
     serven para scripts de liña de comandos / cabeceiras C, que este
-    programa non usa: sempre se arranca con `python -m anonimizador.cli`);
+    programa non usa: sempre se arranca con `python -m anonimizador.pantalla_conversor`
+    ou `anonimizador.arranque_conversor`);
   - os ficheiros `.pth` (ex. o de pywin32) quedan na raíz de site-packages,
     onde `site.py` os procesa ao arrincar Python;
   - avisa se dous wheels escriben o mesmo ficheiro con contido distinto.

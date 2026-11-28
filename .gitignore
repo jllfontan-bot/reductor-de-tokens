@@ -10,12 +10,11 @@ clave.key
 clave.chaveiro
 distribucion/
 *.anonimizado.txt
-anonimizador-xuridico-instalacion.zip
-anonimizador-xuridico-instalacion/
-anonimizador-xuridico-instalacion-*.zip
+reductor-de-tokens-instalacion-*.zip
 .DS_Store
 build/
-Anonimizador-Xuridico-Instalador-*.exe
+Reductor-de-tokens-Instalador-*.exe
+*.msix
 .claude/
 
 # Descargas orixinais do INE (moi pesadas para git): ver datos/ine/LEEME.md

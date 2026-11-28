@@ -118,4 +118,9 @@ src/anonimizador/titulos_pdf.py
   copia e erro sen anonimizar); comentarios e textos do desinstalador en `instalador-conversor.nsi`,
   `Iniciar-Conversor.vbs` e `Iniciar-Conversor.command`. Probas: `test_migracion_rexistro` (nova),
   `test_rexistro_ubicacion_estable`, `test_arranque_conversor` e `test_conversor` (`TestRexistroPorDefecto`).
-- `README.md`: provisional.
+- Empaquetado e documentos (B4): `msix.yml` só coa etiqueta `msix-v*`; `montar_msix.py`, `crear-paquetes.sh`
+  (obxectivos `windows`, `msix` e `mac`; sen Flask; o cartafol de wheels bórrase se cambia a lista) e
+  `xerar_icona.py` só do Reductor; `test_montar_msix` adaptado. `click` engadido a `requirements.txt` e ao paquete:
+  spaCy impórtao sen declaralo e antes só chegaba con Flask. `README.md`, `AVISOS-TERCEIROS.md`,
+  `instalador/README.md` e `docs/TECNICO.gl.md` do Reductor; ficha, política e condicións da 1.4.0 como borrador;
+  manual, capturas (sen rutas do equipo) e PDF.

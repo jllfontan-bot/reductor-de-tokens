@@ -1,4 +1,4 @@
-﻿# Pecha os procesos do Anonimizador que corren dende un cartafol dado
+﻿# Pecha os procesos do Reductor de tokens que corren dende un cartafol dado
 # (o "runtime" do programa instalado: pythonw.exe, python.exe, tesseract.exe).
 # Chámao o instalador/desinstalador antes de substituír ou borrar ficheiros.
 param([Parameter(Mandatory = $true)][string]$Ruta)

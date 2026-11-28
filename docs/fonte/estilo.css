@@ -1,5 +1,5 @@
 /* Folla de estilos común dos PDF de documentación (01, 02, 03 e LEEME).
-   Mesmas cores ca interface (src/anonimizador/templates/base.html). Impresión: A4. */
+   Mesmas cores ca interface (src/anonimizador/templates/conversor.html). Impresión: A4. */
 :root{
   --ink:#1a241f; --ink-soft:#4c5850; --paper:#f4f5f2; --surface:#fff;
   --line:#d7ddd4; --accent:#1f6f5c; --accent-soft:#e2efe9;

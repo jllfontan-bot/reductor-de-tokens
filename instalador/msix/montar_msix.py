@@ -1,26 +1,22 @@
 #!/usr/bin/env python3
-"""Monta o cartafol do paquete MSIX a partir do árbore de Windows que xa
-xera `crear-paquetes.sh` (build/staging-windows).
+"""Monta o cartafol do paquete MSIX do Reductor de tokens a partir do árbore
+de Windows que xa xera `crear-paquetes.sh` (build/staging-windows).
 
-Uso: montar_msix.py <staging-windows> <destino> [anonimizador|conversor]
+Uso: montar_msix.py <staging-windows> <destino>
 
 O destino queda listo para `makeappx pack /d <destino>` (iso faise en
 Windows, ver .github/workflows/msix.yml):
 - todo o árbore menos o lanzador .vbs do instalador clásico;
 - `anonimizador.pth` en site-packages, para que `python -m
-  anonimizador.arranque_windows` atope o código (ruta relativa: o paquete
+  anonimizador.arranque_conversor` atope o código (ruta relativa: o paquete
   instálase onde Windows queira);
-- AppxManifest.xml coa versión do ficheiro VERSION (a.b.c -> a.b.c.0: a
-  Store esixe o cuarto número a 0) e as iconas en Assets/.
-
-Co terceiro argumento `conversor` monta o paquete do Conversor de archivos
-para IA, unha aplicación propia na Store co mesmo árbore: o seu manifesto
-(`AppxManifest-conversor.xml`), a súa versión (`conversor.VERSION`) e a súa
-icona.
+- o manual en docs/ (`pantalla_conversor.MANUAL`);
+- AppxManifest.xml (de `AppxManifest-conversor.xml`) coa versión do ficheiro
+  VERSION (a.b.c -> a.b.c.0: a Store esixe o cuarto número a 0) e as iconas
+  en Assets/.
 
 Precisa Pillow (as iconas debúxanse con instalador/windows/xerar_icona.py).
 """
-import re
 import shutil
 import sys
 from pathlib import Path
@@ -31,40 +27,22 @@ sys.path.insert(0, str(RAIZ / "instalador" / "windows"))
 
 from PIL import Image  # noqa: E402
 
-from xerar_icona import debuxar, debuxar_conversor  # noqa: E402
+from xerar_icona import debuxar_conversor  # noqa: E402
 
+MANIFESTO = AQUI / "AppxManifest-conversor.xml"
 # - o lanzador do instalador clásico;
 # - a plantilla DESEMPAQUETADA de python-docx (leva un `[Content_Types].xml`,
 #   nome reservado do propio formato do paquete: makeappx fallaba con
 #   0x8007007b). En execución python-docx só usa `templates/default.docx`.
-_SEN_EMPAQUETAR = {"Iniciar-Anonimizador.vbs", "default-docx-template"}
+_SEN_EMPAQUETAR = {"Iniciar-Conversor.vbs", "default-docx-template"}
 # Nomes que usa o propio formato do paquete (OPC/MSIX)
 _NOMES_DO_PAQUETE = {"[content_types].xml", "appxblockmap.xml", "appxsignature.p7x", "appxmetadata"}
 # relativo a runtime\python\Lib\site-packages
 _PTH = "..\\..\\..\\..\\anonimizador-xuridico\\src\n"
 
 
-# app -> (manifesto, función que le a versión a.b.c, icona)
-def _version_anonimizador() -> str:
-    return (RAIZ / "VERSION").read_text(encoding="utf-8").strip()
-
-
-def _version_conversor() -> str:
-    codigo = (RAIZ / "src" / "anonimizador" / "conversor.py").read_text(encoding="utf-8")
-    atopada = re.search(r'^VERSION = "([^"]+)"$', codigo, re.M)
-    if not atopada:
-        raise SystemExit("Non se atopou VERSION en src/anonimizador/conversor.py")
-    return atopada.group(1)
-
-
-APPS = {
-    "anonimizador": ("AppxManifest.xml", _version_anonimizador, debuxar),
-    "conversor": ("AppxManifest-conversor.xml", _version_conversor, debuxar_conversor),
-}
-
-
-def version_msix(app: str = "anonimizador") -> str:
-    partes = APPS[app][1]().split(".")
+def version_msix() -> str:
+    partes = (RAIZ / "VERSION").read_text(encoding="utf-8").strip().split(".")
     if len(partes) != 3 or not all(p.isdigit() and int(p) <= 65535 for p in partes):
         raise SystemExit(f"VERSION ten que ser a.b.c (números <= 65535), non {partes!r}")
     return ".".join(partes) + ".0"
@@ -93,9 +71,9 @@ def nomes_invalidos(cartafol: Path) -> list[str]:
     return malos
 
 
-def iconas(assets: Path, debuxar_icona=debuxar) -> None:
+def iconas(assets: Path) -> None:
     assets.mkdir(parents=True, exist_ok=True)
-    icona = debuxar_icona()
+    icona = debuxar_conversor()
 
     def cadrada(nome, lado):
         icona.resize((lado, lado), Image.LANCZOS).save(assets / nome)
@@ -109,30 +87,26 @@ def iconas(assets: Path, debuxar_icona=debuxar) -> None:
 
 
 def main() -> None:
-    if len(sys.argv) not in (3, 4) or (len(sys.argv) == 4 and sys.argv[3] not in APPS):
+    if len(sys.argv) != 3:
         raise SystemExit(__doc__)
     staging, destino = Path(sys.argv[1]), Path(sys.argv[2])
-    app = sys.argv[3] if len(sys.argv) == 4 else "anonimizador"
-    manifesto_orixe, _, debuxar_icona = APPS[app]
     if not (staging / "runtime" / "python" / "pythonw.exe").is_file():
         raise SystemExit(f"{staging} non parece o árbore de Windows (falta runtime/python/pythonw.exe)")
     shutil.rmtree(destino, ignore_errors=True)
     shutil.copytree(staging, destino, ignore=lambda d, nomes: [n for n in nomes if n in _SEN_EMPAQUETAR])
     (destino / "runtime" / "python" / "Lib" / "site-packages" / "anonimizador.pth").write_text(_PTH, encoding="ascii")
-    version = version_msix(app)
-    manifesto = (AQUI / manifesto_orixe).read_text(encoding="utf-8").replace("{VERSION}", version)
+    version = version_msix()
+    manifesto = MANIFESTO.read_text(encoding="utf-8").replace("{VERSION}", version)
     (destino / "AppxManifest.xml").write_text(manifesto, encoding="utf-8")
-    iconas(destino / "Assets", debuxar_icona)
-    if app == "conversor":
-        # O manual do conversor (`pantalla_conversor.MANUAL`) só vai no seu paquete.
-        for pdf in [*(RAIZ / "docs").glob("10-*.pdf"), *(RAIZ / "docs" / "es").glob("10-*.pdf")]:
-            copia = destino / "docs" / pdf.relative_to(RAIZ / "docs")
-            copia.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(pdf, copia)
+    iconas(destino / "Assets")
+    for pdf in [*(RAIZ / "docs").glob("10-*.pdf"), *(RAIZ / "docs" / "es").glob("10-*.pdf")]:
+        copia = destino / "docs" / pdf.relative_to(RAIZ / "docs")
+        copia.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pdf, copia)
     malos = nomes_invalidos(destino)
     if malos:
         raise SystemExit("Nomes que non admite un MSIX:\n  " + "\n  ".join(malos))
-    print(f"Paquete de {app} montado en {destino} (versión {version})")
+    print(f"Paquete montado en {destino} (versión {version})")
 
 
 if __name__ == "__main__":

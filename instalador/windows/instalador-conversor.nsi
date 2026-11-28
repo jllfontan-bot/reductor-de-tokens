@@ -1,10 +1,9 @@
 ﻿; Instalador de Windows do Reductor de tokens (NSIS, MUI2).
 ;
-; O mesmo esquema có do anonimizador (instalador.nsi): cross-compile dende o
-; Mac/Linux con `makensis`, chamado dende `instalador/crear-paquetes.sh
-; windows-conversor`, cos mesmos -D (VERSION, VERSION_NUM, XERADO, SAIDA,
-; RECURSOS, PROBA) e o mesmo árbore (Python, Tesseract, código), co lanzador,
-; a icona e o manual do conversor.
+; Cross-compile dende o Mac/Linux con `makensis`, chamado dende
+; `instalador/crear-paquetes.sh windows` (cos -D VERSION, VERSION_NUM, XERADO,
+; SAIDA, RECURSOS e PROBA) sobre o árbore xa montado (Python, Tesseract,
+; código, lanzador, icona e manual).
 ;
 ; Instálase POR USUARIO (sen UAC) en %LOCALAPPDATA%\Programs\ConversorIA. Os
 ; datos (rexistro cifrado propio e preferencias) viven en Documentos\Reductor de
@@ -23,7 +22,7 @@ Var RutaPS1
   !define VERSION "dev"
 !endif
 !ifndef VERSION_NUM
-  !define VERSION_NUM "1.3.0.0"
+  !define VERSION_NUM "1.4.0.0"
 !endif
 !ifndef RECURSOS
   !define RECURSOS "."

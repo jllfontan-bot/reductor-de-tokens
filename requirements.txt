@@ -1,4 +1,7 @@
 spacy==3.7.5
+# spaCy 3.7.5 e weasel importan `click` sen declaralo (spacy/cli/_util.py):
+# sen el, `import spacy` falla. Antes chegaba de rebote con Flask.
+click>=8,<9
 cryptography>=42
 PyYAML>=6
 python-docx>=1.1

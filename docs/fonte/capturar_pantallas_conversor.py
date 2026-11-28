@@ -12,8 +12,9 @@ Uso (dende a raíz do repo, co Python do proxecto, que ten Playwright):
     .venv/bin/python docs/fonte/capturar_pantallas_conversor.py [gl|es] [cartafol-base]
 As capturas van a docs/fonte/img/conversor/ (galego) ou
 docs/fonte/img/es/conversor/ (castelán). O cartafol-base (por defecto
-/tmp/Conversor) bórrase ao acabar. Deixa tamén alí, mentres corre, os .md
-de exemplo que cita o manual.
+/tmp/Conversor) bórrase ao empezar. Deixa tamén alí os .md de exemplo que cita
+o manual. Nas imaxes ese cartafol amósase sempre coma /tmp/Conversor: nunca sae
+a ruta real do equipo (que pode levar o nome do usuario).
 """
 
 import json
@@ -43,6 +44,15 @@ from anonimizador import pantalla_conversor  # noqa: E402
 IMG = Path(__file__).resolve().parent / ("img/conversor" if LINGUA == "gl" else f"img/{LINGUA}/conversor")
 BASE = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/Conversor")
 ANCHO, ALTO, ESCALA = 980, 820, 2  # o tamaño da xanela do programa
+RUTA_AMOSADA = "/tmp/Conversor"
+# Cambia, no texto da páxina, a ruta real do cartafol-base pola amosada.
+AGOCHAR_RUTA = """([rutas, amosada]) => {
+  const nodos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const cambiar = s => rutas.reduce((t, r) => t.split(r).join(amosada), s);
+  for (let n = nodos.nextNode(); n; n = nodos.nextNode()) n.nodeValue = cambiar(n.nodeValue);
+  for (const e of document.querySelectorAll('input[type=text], textarea')) e.value = cambiar(e.value);
+  for (const e of document.querySelectorAll('[title]')) e.title = cambiar(e.title);
+}"""
 # Coa variable CAPTURAS_STORE=<cartafol>: capturas para a ficha da Store, de
 # 1920x1080 (a xanela enteira, sen recortes), nese cartafol.
 STORE = os.environ.get("CAPTURAS_STORE")
@@ -153,6 +163,10 @@ class Capturador:
     def foto(self, nome, selector=None):
         IMG.mkdir(parents=True, exist_ok=True)
         self.paxina.wait_for_timeout(300)
+        rutas = sorted({str(BASE.resolve()), str(BASE.absolute())}, key=len, reverse=True)
+        self.paxina.evaluate(AGOCHAR_RUTA, [rutas, RUTA_AMOSADA])
+        if str(Path.home()) in self.paxina.inner_text("body"):
+            raise SystemExit(f"A captura «{nome}» amosaría unha ruta do usuario")
         if STORE:
             self.paxina.evaluate("window.scrollTo(0, 0)")
             self.paxina.screenshot(path=str(IMG / nome))

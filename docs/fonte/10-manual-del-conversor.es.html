@@ -17,7 +17,7 @@
   <div class="meta">
     <div><span>Interfaz</span>Ventana propia del programa<br>(sin servidor ni puertos abiertos)</div>
     <div><span>Idioma</span>Castellano o gallego<br>(se elige arriba a la derecha)</div>
-    <div><span>Fecha</span>Octubre de 2026</div>
+    <div><span>Fecha</span>Noviembre de 2026</div>
   </div>
 </div>
 
@@ -70,7 +70,7 @@
 origen: sentencia.pdf
 paginas: 3
 anonimizado: no
-convertido: 2026-10-31, Reductor de tokens 1.1.0
+convertido: 2026-11-28, Reductor de tokens 1.4.0
 ---
 
 &lt;!-- cabeceras y pies de página --&gt;
@@ -87,7 +87,7 @@ Juzgado de Primera Instancia. Notificación. Por medio de la presente se comunic
 <p>La cabecera del juzgado, que se repetía en cada página, aparece una sola vez al principio. En los documentos digitalizados el texto es el que lee el reconocimiento de texto (OCR), con algún error posible.</p>
 
 <h2 class="sec">06 · Convertir anonimizando</h2>
-<p>El botón <strong>«Convertir anonimizando»</strong> detecta los datos personales: los nombres, DNI, teléfonos, direcciones y demás datos personales pasan a códigos (<code>PERSONA_000001</code>, <code>[TELÉFONO]</code>…) antes de escribir el <code>.md</code>. La correspondencia entre cada código y la persona real queda en un <strong>registro cifrado</strong> en tu ordenador (<code>Documentos\Anonimizador</code>), de modo que una persona recibe siempre el mismo código.</p>
+<p>El botón <strong>«Convertir anonimizando»</strong> detecta los datos personales: los nombres, DNI, teléfonos, direcciones y demás datos personales pasan a códigos (<code>PERSONA_500001</code>, <code>[TELÉFONO]</code>…) antes de escribir el <code>.md</code>. La correspondencia entre cada código y la persona real queda en un <strong>registro cifrado</strong> propio del programa, en tu ordenador (<code>Documentos\Reductor de tokens\datos_rexistro</code>), de modo que una persona recibe siempre el mismo código. Las personas nuevas se numeran desde <code>PERSONA_500001</code>.</p>
 <div class="paso"><div class="n">1</div><div class="corpo">
   <p class="t">Revisar cada documento (recomendado, por defecto)</p>
   <p>Antes de guardar cada <code>.md</code> aparece la pantalla de revisión: las personas detectadas (desmarca las que no son una persona) y un recuadro para tapar lo que se haya escapado o generalizar un dato.</p>
@@ -103,15 +103,24 @@ Juzgado de Primera Instancia. Notificación. Por medio de la presente se comunic
 origen: declaracion.docx
 anonimizado: sí
 revisado: sí
-convertido: 2026-10-31, Reductor de tokens 1.1.0
+convertido: 2026-11-28, Reductor de tokens 1.4.0
 ---
 
-Declaración de PERSONA_000001
+Declaración de PERSONA_500001
 
-PERSONA_000001, con DNI PERSONA_000001 y teléfono [TELÉFONO], vecina de Lugo, declara que conocía a PERSONA_000002 desde hacía diez años…</pre>
+PERSONA_500001, con DNI PERSONA_500001 y teléfono [TELÉFONO], vecina de Lugo, declara que conocía a PERSONA_500002 desde hacía diez años…</pre>
 <div class="nota">
   <h4>Ningún sistema automático lo detecta todo</h4>
-  <p>Revisa siempre el <code>.md</code> antes de pasarlo a una IA externa. Mientras se conserve el registro, el resultado está seudonimizado, no anonimizado de forma irreversible: quien tenga el registro y su clave puede saber a quién corresponde cada código.</p>
+  <p>Revisa siempre el <code>.md</code> antes de pasarlo a una IA externa. Mientras se conserve el registro, el resultado está seudonimizado, no anonimizado de forma irreversible: quien tenga el registro y su clave puede saber a quién corresponde cada código. El Reductor de tokens no revierte la anonimización, pero sus códigos se pueden revertir con otra aplicación del mismo desarrollador, en una versión que admita este registro.</p>
+</div>
+<div class="nota">
+  <h4>Si ya anonimizabas con una versión anterior (hasta la 1.3.0)</h4>
+  <p>Hasta la 1.3.0 el registro estaba en <code>Documentos\Anonimizador</code>, que otra aplicación del mismo desarrollador puede compartir. La primera vez que anonimizas, el programa <strong>lo copia</strong> al suyo y te avisa en el resultado:</p>
+  <ul>
+    <li>Los códigos que ya tenías siguen valiendo; las personas nuevas llevan códigos desde <code>PERSONA_500001</code>.</li>
+    <li>El registro anterior <strong>no se mueve ni se borra</strong>: quedan dos copias, que desde entonces van por separado (una persona nueva puede recibir un código distinto en cada aplicación). No se copian las revisiones pendientes de la otra aplicación.</li>
+    <li>Si la copia falla, el programa avisa y no anonimiza nada (nunca empieza un registro vacío). Puedes convertir sin anonimizar, resolver el problema y volver a intentarlo.</li>
+  </ul>
 </div>
 
 <h2 class="sec">07 · Formatos</h2>
@@ -133,7 +142,7 @@ PERSONA_000001, con DNI PERSONA_000001 y teléfono [TELÉFONO], vecina de Lugo, 
 <h2 class="sec">08 · Privacidad y datos que guarda</h2>
 <ul>
   <li>Todo se hace en el ordenador: ni los documentos ni los <code>.md</code> salen a internet, y el programa no abre ningún puerto.</li>
-  <li>En <code>Documentos\Anonimizador</code> se guarda <code>preferencias.json</code> (idioma y modo de revisión) y, solo si conviertes anonimizando, el registro cifrado <code>datos_rexistro</code>, con la clave en el Administrador de credenciales de Windows. Nada de eso se borra al desinstalar: sin el registro no se podría saber a quién corresponde cada código.</li>
+  <li>En <code>Documentos\Reductor de tokens</code> se guardan <code>preferencias.json</code> (idioma y modo de revisión) y, solo si conviertes anonimizando, el registro cifrado <code>datos_rexistro</code>, con la clave en el Administrador de credenciales de Windows (entrada «reductor-de-tokens»; si no estuviera disponible, en un archivo <code>clave.key</code> dentro del registro). Nada de eso se borra al desinstalar: sin el registro no se podría saber a quién corresponde cada código. La política de privacidad explica cómo borrarlo, incluida la copia anterior en <code>Documentos\Anonimizador</code> si la hay.</li>
   <li>El enlace <strong>«Acerca de»</strong>, abajo, muestra la versión, la autoría, la doble licencia (EUPL v1.2 o AGPL-3.0, con los textos completos) y el enlace al código fuente.</li>
 </ul>
 <figure><img src="img/es/conversor/acerca.png" alt="Acerca de" style="max-width:340px"><figcaption>«Acerca de»: versión, licencias, autoría y código fuente.</figcaption></figure>
@@ -146,6 +155,7 @@ PERSONA_000001, con DNI PERSONA_000001 y teléfono [TELÉFONO], vecina de Lugo, 
     <tr><td>¿El .md ocupa lo mismo que el texto del original?</td><td>Algo menos con el «Ahorro para IA», sobre todo en los PDF con cabeceras y pies repetidos. El resumen final da la estimación de tokens antes y después.</td></tr>
     <tr><td>¿Qué pasa si convierto el mismo documento dos veces?</td><td>Se sobrescribe el <code>.md</code> anterior. Anonimizando, la misma persona recibe el mismo código.</td></tr>
     <tr><td>¿El programa lee los .md que ya generó?</td><td>No: los <code>.md</code> de otras conversiones y los documentos ya anonimizados (<code>.anonimizado</code>) quedan fuera, listados como «resultado de una conversión o anonimización anterior».</td></tr>
+    <tr><td>¿Puedo saber quién es <code>PERSONA_500001</code>?</td><td>Con el Reductor de tokens, no: no revierte la anonimización. Se puede con otra aplicación del mismo desarrollador, en una versión que admita este registro y desde la cuenta de Windows que tiene la clave.</td></tr>
     <tr><td>¿Los adjuntos de un correo se convierten?</td><td>No: el <code>.md</code> del correo lista los adjuntos con su nombre y tamaño, y un aviso te recuerda guardarlos y convertirlos aparte.</td></tr>
     <tr><td>¿Puedo cambiar el idioma?</td><td>Sí, con los botones «Galego | Español» de arriba a la derecha. Se recuerda al cerrar el programa y cambia también las etiquetas de la cabecera de los .md.</td></tr>
   </tbody>

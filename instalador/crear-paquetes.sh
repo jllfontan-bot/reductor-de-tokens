@@ -1,26 +1,24 @@
 #!/bin/bash
-# Xera o instalador de Windows do Anonimizador de expedientes xurídicos
-# -- ver instalador/README.md para o porqué.
+# Xera os paquetes do Reductor de tokens -- ver instalador/README.md para o
+# porqué.
 #
-# O instalador leva TODO o necesario para instalar sen tocar nada máis no
+# Os paquetes levan TODO o necesario para instalar sen tocar nada máis no
 # ordenador de destino nin precisar conexión a internet: Python, Tesseract
 # (OCR) coas súas bibliotecas, e tódolos paquetes de Python.
 #
-# Uso: ./instalador/crear-paquetes.sh [windows]
-# Saída: Anonimizador-Xuridico-Instalador-<VERSION>.exe (na raíz do
-#        repositorio): instalador gráfico NSIS con barra de progreso,
-#        desinstalador e entrada en "Aplicacións instaladas" -- ver
-#        instalador/windows/instalador.nsi.
-#
-# O .exe leva xa o árbore FINAL (Python portátil cos paquetes
-# desempaquetados en site-packages, sen venv nin pip), así que na máquina
-# de destino só copia ficheiros -- a barra de progreso do asistente é a de
-# verdade. Precisa `makensis` (paquete nsis).
+# Uso: ./instalador/crear-paquetes.sh [windows|msix|mac]
+#   windows (por defecto): Reductor-de-tokens-Instalador-<VERSION>.exe (na raíz
+#       do repositorio): instalador gráfico NSIS con barra de progreso,
+#       desinstalador e entrada en "Aplicacións instaladas" -- ver
+#       instalador/windows/instalador-conversor.nsi. Precisa `makensis`
+#       (paquete nsis).
+#   msix: cartafol do paquete da Microsoft Store (build/msix).
+#   mac: zip cos scripts de instalador/mac-conversor/ (precisa `macholib`).
 #
 # O cartafol build/ (descargas e paquetes montados) é un caché reutilizable
 # entre execucións -- está en .gitignore, bórrao se queres partir de cero.
 #
-# Precisa: curl, zstd, python3 (con pip) e makensis.
+# Precisa: curl, zstd e python3 (con pip; para `msix`, tamén Pillow).
 
 set -euo pipefail
 cd "$(dirname "$0")/.."   # raíz do repositorio
@@ -45,7 +43,7 @@ _VERSION_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo "sencommit")"
 _VERSION_SUXO=""
 git diff --quiet 2>/dev/null && git diff --cached --quiet 2>/dev/null || _VERSION_SUXO="-suxo"
 VERSION="${_VERSION_DATA}-${_VERSION_COMMIT}${_VERSION_SUXO}"
-NOME="anonimizador-xuridico-instalacion-${VERSION}"
+NOME="reductor-de-tokens-instalacion-${VERSION}"
 
 PY_TAG="20260901"
 PY_VERSION="3.12.14"
@@ -84,10 +82,13 @@ MICROMAMBA="$CACHE/tools/micromamba"
 # typing_extensions) tamén, e lxml xa o trae python-docx. Comprobado con
 # `pip download --platform win_amd64 --python-version 3.12 --abi cp312`.
 #
+# click: spaCy 3.7.5 e weasel impórtano sen declaralo como dependencia; sen
+# pedilo á man o paquete sae sen el e `import spacy` falla.
+#
 # cryptography, pymupdf e opencv-python-headless: fixadas nas versións
 # xa probadas co instalador de Windows; ao subilas, comprobar antes que
 # hai wheel para win_amd64 / cp312.
-PAQUETES_COMUNS="cryptography==46.0.7 PyYAML==6.0.3 python-docx==1.2.0 pymupdf==1.26.0 pytesseract==0.3.13 pillow==11.3.0 flask==3.1.3 keyring==25.7.0 spacy==3.7.5 numpy==1.26.4 opencv-python-headless==4.10.0.84 openpyxl==3.1.5 python-pptx==1.0.2 beautifulsoup4==4.15.0 markdownify==1.2.3"
+PAQUETES_COMUNS="cryptography==46.0.7 PyYAML==6.0.3 python-docx==1.2.0 pymupdf==1.26.0 pytesseract==0.3.13 pillow==11.3.0 keyring==25.7.0 spacy==3.7.5 numpy==1.26.4 opencv-python-headless==4.10.0.84 openpyxl==3.1.5 python-pptx==1.0.2 beautifulsoup4==4.15.0 markdownify==1.2.3 click==8.5.1"
 
 mkdir -p "$CACHE/tools" "$CACHE/runtime" "$CACHE/wheels" "$BUILD"
 
@@ -219,12 +220,14 @@ descargar_wheels_comuns() {
     # $1 = etiqueta cacheada   $2.. = argumentos --platform/--python-version/etc. de pip
     local etiqueta="$1"; shift
     local destino="$CACHE/wheels/$etiqueta"
-    # A caché vale mentres non cambie a lista de paquetes: se se engade un
-    # (openpyxl & cía. para o conversor), descárgase de novo; pip reaproveita
-    # os ficheiros que xa están.
+    # A caché vale mentres non cambie a lista de paquetes. Se cambia, o
+    # cartafol bórrase e descárgase de novo: o instalador desempaqueta TODOS os
+    # wheels que haxa nel, así que un paquete quitado da lista (ou unha versión
+    # vella) seguiría entrando no paquete.
     local lista="$* | $PAQUETES_COMUNS"
     if [ -f "$destino/.paquetes" ] && [ "$(cat "$destino/.paquetes")" = "$lista" ]; then return; fi
     log "Descargando paquetes de Python ($etiqueta)..."
+    rm -rf "$destino"
     mkdir -p "$destino"
     python3 -m pip download --quiet --dest "$destino" "$@" --only-binary=:all: $PAQUETES_COMUNS
     printf '%s' "$lista" > "$destino/.paquetes"
@@ -397,30 +400,17 @@ montar_staging_windows() {
     find "$stage/runtime/python/DLLs" "$stage/runtime/python/libs" -name "_test*" -delete
     rm -rf "$stage/runtime/python/Lib/idlelib" "$stage/runtime/python/Lib/turtledemo"
     copiar_fonte_limpa "$stage"
-    # só as guías de usuario: as notas de versións antigas (04-07) quedan no
-    # repo coma histórico, pero non van no paquete
-    cp "$DOCS/"0[1-3]-*.pdf "$DOCS/"criterios_*.pdf "$stage/docs/"
-    # só os do anonimizador (0*): o manual do conversor (10-*) vai no seu paquete (montar_msix.py)
-    if [ -d "$DOCS/es" ]; then mkdir -p "$stage/docs/es"; cp "$DOCS/es/"0*.pdf "$stage/docs/es/"; fi
-    cp "$INSTALADOR/windows/Iniciar-Anonimizador.vbs" "$INSTALADOR/windows/anonimizador.ico" "$stage/"
+    cp "$DOCS/"10-*.pdf "$stage/docs/"
+    mkdir -p "$stage/docs/es"; cp "$DOCS/es/"10-*.pdf "$stage/docs/es/"
+    cp "$INSTALADOR/windows/Iniciar-Conversor.vbs" "$INSTALADOR/windows/conversor.ico" "$stage/"
 }
 
-# $1: anonimizador (por defecto) ou conversor (Reductor de tokens:
-# o mesmo árbore co seu lanzador, icona, manual e script NSIS)
 xerar_windows() {
-    local app="${1:-anonimizador}"
-    log "== Windows: $app =="
+    log "== Windows =="
     command -v makensis >/dev/null || { echo "ERRO: precísase 'makensis' (paquete nsis)."; exit 1; }
     montar_staging_windows
     local stage="$BUILD/staging-windows"
-    local nsi="$INSTALADOR/windows/instalador.nsi" nome_exe="Anonimizador-Xuridico-Instalador"
-    if [ "$app" = "conversor" ]; then
-        nsi="$INSTALADOR/windows/instalador-conversor.nsi"; nome_exe="Conversor-Archivos-IA-Instalador"
-        rm -f "$stage/Iniciar-Anonimizador.vbs" "$stage/anonimizador.ico"
-        rm -rf "$stage/docs"; mkdir -p "$stage/docs/es"
-        cp "$DOCS/"10-*.pdf "$stage/docs/"; cp "$DOCS/es/"10-*.pdf "$stage/docs/es/"
-        cp "$INSTALADOR/windows/Iniciar-Conversor.vbs" "$INSTALADOR/windows/conversor.ico" "$stage/"
-    fi
+    local nsi="$INSTALADOR/windows/instalador-conversor.nsi" nome_exe="Reductor-de-tokens-Instalador"
 
     # 2) Lista de ficheiros para NSIS + compilación (cross-compile con makensis)
     local xerado="$BUILD/nsis"
@@ -462,11 +452,8 @@ descargar_extras_mac() {
         "pyobjc-framework-UniformTypeIdentifiers==11.1"
 }
 
-# $1: anonimizador (por defecto) ou conversor (os seus scripts en
-# instalador/mac-conversor e o seu manual)
 xerar_mac() {
-    local app="${1:-anonimizador}"
-    log "== macOS: $app =="
+    log "== macOS =="
     python3 -c "import macholib" 2>/dev/null || { echo "ERRO: precísase o paquete de Python 'macholib'."; exit 1; }
     descargar_python "x86_64-apple-darwin" "$CACHE/runtime/python-mac-x64"
     descargar_python "aarch64-apple-darwin" "$CACHE/runtime/python-mac-arm64"
@@ -481,17 +468,11 @@ xerar_mac() {
     descargar_extras_mac "macosx_11_0_x86_64" "$CACHE/wheels/mac-x64"
     descargar_extras_mac "macosx_11_0_arm64" "$CACHE/wheels/mac-arm64"
 
-    local nome="$NOME" scripts="$INSTALADOR/mac"
-    if [ "$app" = "conversor" ]; then nome="conversor-ia-instalacion-${VERSION}"; scripts="$INSTALADOR/mac-conversor"; fi
+    local nome="$NOME" scripts="$INSTALADOR/mac-conversor"
     local paquete="$BUILD/$nome-mac"
     rm -rf "$paquete"; mkdir -p "$paquete/runtime" "$paquete/wheels" "$paquete/docs/es"
     cp "$scripts/"* "$paquete/"
-    if [ "$app" = "conversor" ]; then
-        cp "$DOCS/"10-*.pdf "$paquete/docs/"; cp "$DOCS/es/"10-*.pdf "$paquete/docs/es/"
-    else
-        cp "$DOCS/"0[1-3]-*.pdf "$DOCS/"criterios_*.pdf "$paquete/docs/"
-        cp "$DOCS/es/"0*.pdf "$paquete/docs/es/"
-    fi
+    cp "$DOCS/"10-*.pdf "$paquete/docs/"; cp "$DOCS/es/"10-*.pdf "$paquete/docs/es/"
     cp "$CACHE/wheels/mac-x64/"* "$CACHE/wheels/mac-arm64/"* "$CACHE/wheels/_odfpy/"* "$CACHE/wheels/_proxy_tools/"* "$CACHE/wheels/_pywebview/"* "$CACHE/wheels/_modelo/"* "$paquete/wheels/"
     copiar_fonte_limpa "$paquete"
     cp -R "$CACHE/runtime/python-mac-x64" "$paquete/runtime/python-x64"
@@ -509,23 +490,20 @@ xerar_mac() {
 # makeappx, ver .github/workflows/msix.yml e instalador/msix/)
 # ---------------------------------------------------------------------
 
-# $1: anonimizador (por defecto) ou conversor (Conversor de archivos para
-# IA: aplicación propia na Store, co mesmo árbore de Windows)
 xerar_msix() {
-    local app="${1:-anonimizador}"
-    log "== MSIX (Microsoft Store): $app =="
+    log "== MSIX (Microsoft Store) =="
     montar_staging_windows
-    python3 "$INSTALADOR/msix/montar_msix.py" "$BUILD/staging-windows" "$BUILD/msix" "$app"
+    python3 "$INSTALADOR/msix/montar_msix.py" "$BUILD/staging-windows" "$BUILD/msix"
 }
 
 # ---------------------------------------------------------------------
 # Principal
 # ---------------------------------------------------------------------
 
-OBXECTIVO="${1:-todo}"
+OBXECTIVO="${1:-windows}"
 case "$OBXECTIVO" in
-    windows|windows-conversor|msix|msix-conversor|mac|mac-conversor|todo) ;;
-    *) echo "Uso: $0 [windows|windows-conversor|msix|msix-conversor|mac|mac-conversor]"; exit 1 ;;
+    windows|msix|mac) ;;
+    *) echo "Uso: $0 [windows|msix|mac]"; exit 1 ;;
 esac
 
 asegurar_ferramentas
@@ -534,14 +512,7 @@ descargar_proxy_tools
 descargar_pywebview
 descargar_modelo_idioma
 
-case "$OBXECTIVO" in
-    msix) xerar_msix ;;
-    msix-conversor) xerar_msix conversor ;;
-    mac) xerar_mac ;;
-    mac-conversor) xerar_mac conversor ;;
-    windows-conversor) xerar_windows conversor ;;
-    *) xerar_windows ;;
-esac
+"xerar_$OBXECTIVO"
 
 echo
-log "Feito ($OBXECTIVO). Os ficheiros xerados están en $RAIZ/"
+log "Feito ($OBXECTIVO). Os ficheiros xerados están en $RAIZ/ (o cartafol MSIX, en $BUILD/msix)"

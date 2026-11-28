@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Manifesto do paquete MSIX do Reductor de tokens, unha
      aplicación PROPIA na Store (non vai dentro do paquete do anonimizador).
-     montar_msix.py substitúe {VERSION} (a de conversor.VERSION).
+     montar_msix.py substitúe {VERSION} (a do ficheiro VERSION).
      A identidade (Name, Publisher, PublisherDisplayName) é a que deu Partner
      Center ao reservar o nome "Reductor de tokens" (Store ID
      9NMM4DRL6FCC, 31/10/2026): se non coincide letra a letra, a Store rexeita

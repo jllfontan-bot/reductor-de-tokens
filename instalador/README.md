@@ -1,96 +1,71 @@
-# Instaladores e scripts de arranque
+# Instaladores, paquete da Store e scripts de arranque
 
-Orixe versionada de todo o que se entrega para que alguén sen coñecementos
-técnicos poida instalar e usar o programa.
-
-O programa distribúese só para **Windows**:
-`Anonimizador-Xuridico-Instalador-<VERSION>.exe` (un só ficheiro, na raíz do
-repo), un asistente gráfico NSIS con barra de progreso en porcentaxe e
-desinstalador propio.
-
-`<VERSION>` = `AAAAMMDD-<commit curto>[-suxo]` (`-suxo` se o repo tiña cambios
-sen commitear ao xerar o paquete).
-
-## Xerar o instalador
+Orixe versionada de todo o que se entrega para que alguén sen coñecementos técnicos poida instalar e usar o
+Reductor de tokens. Os paquetes levan dentro Python, Tesseract (OCR) e todas as librarías: na máquina de destino non
+se descarga nada.
 
 ```
-./instalador/crear-paquetes.sh windows
+./instalador/crear-paquetes.sh [windows|msix|mac]
 ```
 
-Todo o que se descarga (Python portátil, Tesseract, wheels) queda cacheado
-en `build/cache/` (ignorado por git) e reutilízase: non se descarga dúas
-veces. Para o `.exe` de Windows precísase ademais `makensis` no equipo que
-constrúe (paquete `nsis`; é un cross-compile, non fai falta Windows).
-`INSTALADOR_PROBA=1 ./instalador/crear-paquetes.sh windows` xera un `.exe` SEN
-compresión en `build/proba/` (7 segundos en vez de 2-3 minutos) para iterar
-sobre o propio instalador.
+| Obxectivo | Que sae | Precisa (ademais de `curl`, `zstd` e `python3` con pip) |
+|---|---|---|
+| `msix` | `build/msix/`, o cartafol do paquete da Microsoft Store | Pillow |
+| `windows` (por defecto) | `Reductor-de-tokens-Instalador-<VERSION>.exe` | `makensis` (paquete `nsis`) |
+| `mac` | `reductor-de-tokens-instalacion-<VERSION>-mac.zip` | o paquete de Python `macholib` |
 
-## Windows: como funciona
+Nos instaladores clásicos `<VERSION>` = `AAAAMMDD-<commit curto>[-suxo]` (`-suxo` se o repositorio tiña cambios sen
+commitear). O paquete da Store leva a versión do ficheiro `VERSION` (`a.b.c` → `a.b.c.0`).
 
-O instalador **non executa pip nin crea ningún venv** na máquina de destino:
-copia un árbore xa feito, así a barra de progreso é a de verdade. En
-`crear-paquetes.sh` (función `xerar_windows`) móntase `build/staging-windows/`:
+Todo o que se descarga (Python portátil, Tesseract, modelo e wheels) queda en `build/cache/` (ignorado por git) e
+reutilízase. Con `ANONIMIZADOR_BUILD=<cartafol>` o traballo faise fóra do repositorio. Os paquetes de Python van
+coas versións fixadas en `PAQUETES_COMUNS`; ao cambiar a lista, o cartafol de wheels descárgase de novo.
 
-- `runtime/python/` — Python portátil (python-build-standalone) coas
-  librarías xa desempaquetadas en `Lib/site-packages` (`bundle/montar_site_packages.py`
-  descomprime os wheels; `odfpy` e `proxy_tools`, que só existen coma sdist,
-  conviértense antes a wheel e cachéanse en `build/cache/wheels/_sdist_wheels`).
-  Execútase directamente `pythonw.exe`, sen venv.
-- `runtime/tesseract/` — Tesseract (OCR) con bibliotecas e `tessdata`.
-- `anonimizador-xuridico/` — código (`src/`), `config/`, exemplos.
-- `docs/` — PDFs de documentación (o manual de uso ten acceso no menú Inicio).
-- `Iniciar-Anonimizador.vbs` e `anonimizador.ico`.
+Con caché xa chea pódese montar sen rede, resolvendo os wheels desde un cartafol local (outro distinto do de
+`build/cache/wheels/`): `PIP_NO_INDEX=1 PIP_FIND_LINKS=<cartafol cos .whl> ./instalador/crear-paquetes.sh msix`.
 
-`windows/xerar_arbore_nsh.py` converte ese árbore na lista de `File` de NSIS e
-`windows/instalador.nsi` (MUI2, galego; cae a castelán se a versión de NSIS
-non traxese o galego) compila o `.exe`.
+## O árbore de Windows (`build/staging-windows/`)
 
-**Instalación por usuario, sen UAC.** Programa en
-`%LOCALAPPDATA%\Programs\Anonimizador`; desinstalador e entrada de
-"Aplicacións instaladas" en `HKCU`; accesos no menú Inicio
-(programa, manual de uso, desinstalar) e opcionalmente no escritorio.
-`/S` fai a instalación / desinstalación en silencio (`/D=ruta` para outro
-cartafol, sempre de último argumento).
+Común ao paquete da Store e ao instalador clásico; a máquina de destino **non executa pip nin crea ningún venv**.
 
-**Arranque.** Os accesos directos executan `wscript.exe Iniciar-Anonimizador.vbs`,
-que fixa `TESSDATA_PREFIX`, `PATH` e `PYTHONPATH` **só para ese proceso**, pon
-como cartafol de traballo `%LOCALAPPDATA%\Anonimizador` e lanza
-`runtime\python\pythonw.exe -m anonimizador.cli escritorio --porto 5050
---chaveiro-sistema`, sen ninguén consola. Os datos do usuario
-(`datos_rexistro`, `anonimizador.log`) viven en `%LOCALAPPDATA%\Anonimizador`,
-FÓRA do cartafol do programa: actualizar ou desinstalar non os toca.
-Nota: o `.vbs` lanza con modo de ventá 1 (normal) a propósito; con 0 (oculta)
-Windows herda "oculta" na primeira ventá do proceso fillo e a xanela de
-pywebview naceria invisible.
+- `runtime/python/` — Python portátil (python-build-standalone) coas librarías xa desempaquetadas en
+  `Lib/site-packages` (`bundle/montar_site_packages.py`; `odfpy` e `proxy_tools`, que só existen coma sdist,
+  convértense antes a wheel).
+- `runtime/tesseract/` — Tesseract coas súas bibliotecas e `tessdata`.
+- `anonimizador-xuridico/` — código (`src/`; o paquete de Python chámase `anonimizador`, ver `MOTOR.md`), `config/`,
+  exemplos e licenzas. O nome do cartafol é interno: figura no `.vbs`, no `.nsi`, en `montar_msix.py` e en `msix.yml`.
+- `docs/` — o manual (`10-*.pdf`, galego e castelán).
+- `Iniciar-Conversor.vbs` e `conversor.ico`.
 
-**Reinstalar / actualizar.** Instalar enriba dunha instalación previa funciona:
-se o programa está aberto avisa e péchao (en `/S` péchao sen preguntar; só
-procesos que corren dende o `runtime` da instalación, `pechar-programa.ps1`),
-borra os cartafoles do programa (`runtime`, `anonimizador-xuridico`, `docs`) e
-copia o novo. Os datos do usuario non se tocan.
+## Microsoft Store (MSIX)
 
-**Desinstalar.** Borra só o que puxo a instalación (nunca `$INSTDIR` enteiro),
-os accesos e a clave de `HKCU`. Pregunta (Si/Non, por defecto NON) se tamén se
-borra `%LOCALAPPDATA%\Anonimizador\datos_rexistro`; en modo silencioso nunca os
-borra. A clave de cifrado vive no Administrador de credenciais de Windows e o
-desinstalador non a toca.
+`msix/montar_msix.py` copia o árbore a `build/msix/` sen o `.vbs` e engade o `.pth` que fai importable o código,
+`AppxManifest.xml` (de `AppxManifest-conversor.xml`, coa identidade que deu Partner Center), as iconas e o manual.
+O manifesto lanza `pythonw.exe -m anonimizador.arranque_conversor`.
 
-**Sen sinatura de código.** O `.exe` non vai asinado: Windows SmartScreen
-amosará o aviso "Windows protexeu o seu PC" (Máis información > Executar de
-todos modos) ata que se compre un certificado de sinatura.
+O `.msix` faise en Windows co fluxo `.github/workflows/msix.yml`, que **só se lanza cunha etiqueta `msix-v*`**:
+monta o cartafol en Linux, precompila o Python en Windows, comproba as importacións e empaqueta con `makeappx`. Saen
+o `.msix` sen asinar (para a Store) e unha copia asinada cun certificado de proba (para instalala nunha máquina de
+probas).
 
-Requírese Windows de 64 bits. A xanela do programa usa o compoñente
-Microsoft Edge WebView2 (vén con Windows 11); se falta, o instalador avisa e o
-programa ofrece abrirse no navegador.
+## Instalador clásico de Windows
 
-Ficheiros de `windows/`: `instalador.nsi`, `xerar_arbore_nsh.py`,
-`Iniciar-Anonimizador.vbs`, `pechar-programa.ps1`, `xerar_icona.py` (xera
-`anonimizador.ico` e `asistente.bmp` con Pillow; ambos van versionados, non fai
-falta rexeneralos para construír).
+`windows/xerar_arbore_nsh.py` converte o árbore na lista de `File` de NSIS e `windows/instalador-conversor.nsi`
+(MUI2) compila o `.exe`. `INSTALADOR_PROBA=1` xera un `.exe` sen compresión en `build/proba/`, para iterar rápido.
 
-## Outros ficheiros
+- Instalación por usuario, sen UAC, en `%LOCALAPPDATA%\Programs\ConversorIA`, con accesos no menú Inicio e entrada
+  en «Aplicacións instaladas».
+- Os accesos executan `wscript.exe Iniciar-Conversor.vbs`, que fixa Tesseract e `PYTHONPATH` só para ese proceso e
+  abre a pantalla sen consola.
+- Reinstalar enriba funciona: se o programa está aberto avisa e péchao (`windows/pechar-programa.ps1`).
+- Desinstalar borra só o que puxo a instalación. O rexistro e as preferencias (`Documentos\Reductor de tokens`) non se
+  tocan, nin tampouco `Documentos\Anonimizador` (onde estaba o rexistro ata a 1.3.0).
+- O `.exe` non vai asinado: SmartScreen avisa antes de executalo.
+- A xanela usa Microsoft Edge WebView2 (vén con Windows 11); se falta, o instalador avísao.
 
-- `LEEME.txt` / `LEEME.pdf` (galego) e `LEEME.es.txt` / `LEEME.es.pdf` (castelán) — nota de benvida (mesmo contido nos dous formatos;
-  o PDF segue o mesmo estilo visual có resto de informes).
-- `bundle/` — utilidades de montaxe: `resolve_deps_pe.py` (bibliotecas que
-  precisa `tesseract.exe`) e `montar_site_packages.py`.
+`windows/xerar_icona.py` xera `conversor.ico` e `asistente-conversor.bmp` (van versionados).
+
+## Mac
+
+`mac-conversor/instalar-mac.command` crea un `.venv` cos wheels do paquete (sen internet) e
+`mac-conversor/Iniciar-Conversor.command` abre o programa. Sen asinar nin notarizar.
