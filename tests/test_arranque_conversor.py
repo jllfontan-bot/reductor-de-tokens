@@ -24,8 +24,8 @@ class TestArranqueDoConversor(unittest.TestCase):
             self.assertTrue(os.environ["PATH"].startswith(str(raiz / "runtime" / "tesseract" / "bin")))
             self.assertTrue(os.environ["PATH"].endswith("orixinal"))
 
-    def test_entorno_cartafol_propio_e_pantalla(self):
-        """Cartafol de traballo propio, `Documentos/Reductor de tokens` (desde a 1.4.0)."""
+    def test_entorno_cartafol_compartido_e_pantalla(self):
+        """O MESMO cartafol de traballo ca o anonimizador (o mesmo rexistro)."""
         with tempfile.TemporaryDirectory() as tmp:
             raiz, documentos = Path(tmp) / "paquete", Path(tmp) / "Documentos"
             cwd = os.getcwd()
@@ -36,13 +36,13 @@ class TestArranqueDoConversor(unittest.TestCase):
                         mock.patch.object(pantalla_conversor, "executar") as executar:
                     arranque_conversor.main()
                     self.assertEqual(os.environ["TESSDATA_PREFIX"], str(raiz / "runtime" / "tesseract" / "tessdata"))
-                    self.assertEqual(Path(os.getcwd()).resolve(), (documentos / "Reductor de tokens").resolve())
+                    self.assertEqual(Path(os.getcwd()).resolve(), (documentos / "Anonimizador").resolve())
             finally:
                 os.chdir(cwd)
             executar.assert_called_once_with()
 
     def test_a_entrada_da_pantalla_usa_o_mesmo_cartafol(self):
-        """O instalador clásico entra por `pantalla_conversor.main`: o mesmo cartafol ca a Store."""
+        """O instalador clásico entra por `pantalla_conversor.main`."""
         with tempfile.TemporaryDirectory() as tmp:
             documentos = Path(tmp) / "Documentos"
             cwd = os.getcwd()
@@ -50,7 +50,7 @@ class TestArranqueDoConversor(unittest.TestCase):
                 with mock.patch.object(arranque_conversor, "cartafol_documentos", return_value=documentos), \
                         mock.patch.object(pantalla_conversor, "executar") as executar:
                     pantalla_conversor.main()
-                    self.assertEqual(Path(os.getcwd()).resolve(), (documentos / "Reductor de tokens").resolve())
+                    self.assertEqual(Path(os.getcwd()).resolve(), (documentos / "Anonimizador").resolve())
             finally:
                 os.chdir(cwd)
             executar.assert_called_once_with()

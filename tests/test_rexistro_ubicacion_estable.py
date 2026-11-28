@@ -1,18 +1,16 @@
-"""INVARIANTE: o rexistro cifrado de correspondencias do Reductor vive SEMPRE en
-`Documentos\\Reductor de tokens\\datos_rexistro` (desde a 1.4.0), tanto na Store
-coma no instalador clásico, e as actualizacións e desinstalacións NUNCA o mudan
-nin o borran.
+"""INVARIANTE: o rexistro cifrado de correspondencias vive SEMPRE en
+`Documentos\\Anonimizador\\datos_rexistro`, tanto na Store coma no instalador
+clásico, e as actualizacións e desinstalacións NUNCA o mudan nin o borran.
 
 Por que: o rexistro relaciona cada código (PERSOA_000001) co nome real; se un
 instalador ou unha actualización traballa noutro cartafol, as persoas reciben
 códigos DISTINTOS e xa non se pode reverter nin manter a coherencia entre
 documentos xa anonimizados (caso real, 16/11/2026, no anonimizador).
 
-Ata a 1.3.0 compartíase en `Documentos\\Anonimizador\\datos_rexistro`. Na fase
-B3 (28/11/2026) pasou ao cartafol propio cunha migración que COPIA (nunca move)
-e avisa (`rexistro_reductor`, probas en `test_migracion_rexistro`); estas
-probas cambiáronse deliberadamente no mesmo commit. A orixe da migración
-tampouco pode cambiar: é onde as versións anteriores deixaron os datos."""
+O Reductor de tokens comparte este rexistro co Anonimizador (decisión D6,
+28/11/2026: sen rexistro propio nin migración; ver «Contrato do rexistro» en
+`MOTOR.md`). Se algún día cambia, faise con migración que COPIE (nunca mova) e
+cun aviso, e estas probas cámbianse deliberadamente no mesmo cambio."""
 import os
 
 os.environ.setdefault("ANONIMIZADOR_IDIOMA", "gl")
@@ -25,29 +23,22 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
 
-from anonimizador import arranque_conversor, conversor, rexistro_reductor
+from anonimizador import arranque_conversor, conversor
 
 
 class TestUbicacionDoRexistro(unittest.TestCase):
     def test_o_cartafol_e_o_subcartafol_do_rexistro_non_cambian(self):
-        self.assertEqual(arranque_conversor.NOME_CARTAFOL, "Reductor de tokens")
+        self.assertEqual(arranque_conversor.NOME_CARTAFOL, "Anonimizador")
         ruta = conversor.rexistro_por_defecto()
         self.assertEqual(ruta.name, "datos_rexistro")
-        self.assertEqual(ruta.parent.name, "Reductor de tokens")
+        self.assertEqual(ruta.parent.name, "Anonimizador")
         self.assertEqual(ruta.parent.parent, arranque_conversor.cartafol_documentos())
 
-    def test_rexistro_propio_e_servizo_propio_no_chaveiro(self):
-        # Rutas e nomes escritos enteiros a propósito.
+    def test_o_reductor_usa_o_mesmo_rexistro_ca_o_anonimizador(self):
+        # D6: un só rexistro para os dous programas. A ruta escríbese enteira:
+        # é a que usa o anonimizador, que xa non está neste repo.
         self.assertEqual(
             conversor.rexistro_por_defecto(),
-            arranque_conversor.cartafol_documentos() / "Reductor de tokens" / "datos_rexistro",
-        )
-        self.assertEqual(rexistro_reductor.SERVIZO_CHAVEIRO, "reductor-de-tokens")
-        self.assertEqual(rexistro_reductor.NUMERO_INICIAL, 500001)
-
-    def test_a_orixe_da_migracion_e_o_rexistro_compartido_ata_a_1_3_0(self):
-        self.assertEqual(
-            rexistro_reductor.rexistro_antigo(),
             arranque_conversor.cartafol_documentos() / "Anonimizador" / "datos_rexistro",
         )
 
@@ -77,13 +68,6 @@ class TestDesinstaladorClasico(unittest.TestCase):
         self.assertTrue(borrados)
         for linea in borrados:
             self.assertNotRegex(linea, r"(?i)Documentos|\$DOCUMENTS|\$PROFILE\\Documents", linea)
-
-    def test_os_textos_do_desinstalador_din_o_cartafol_propio(self):
-        nsi = (RAIZ / "instalador/windows/instalador-conversor.nsi").read_text(encoding="utf-8")
-        for texto in ("TXT_UN_FIN", "TXT_UN_BENVIDA"):
-            (liña,) = [l for l in nsi.splitlines() if l.startswith(f"!insertmacro TEXTO {texto} ")]
-            self.assertIn("Documentos\\Reductor de tokens", liña)
-            self.assertNotIn("Anonimizador", liña)
 
 
 if __name__ == "__main__":

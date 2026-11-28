@@ -3,8 +3,9 @@
 # navegador ni servidor: no abre ningún puerto). Haz doble clic en este
 # archivo para usarlo.
 #
-# La carpeta de trabajo (registro cifrado propio y preferencias) es
-# ~/Documents/Reductor de tokens, como en Windows: la pone el propio programa.
+# La carpeta de trabajo (registro cifrado compartido con el anonimizador y
+# preferencias) es ~/Documents/Anonimizador, como en Windows: la pone el
+# propio programa.
 
 RAIZ="$(cd "$(dirname "$0")" && pwd)"
 cd "$RAIZ/anonimizador-xuridico"

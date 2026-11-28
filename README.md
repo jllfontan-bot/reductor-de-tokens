@@ -21,12 +21,10 @@ antes de compartilo.
 
 ## Rexistro de correspondencias
 
-Só ao anonimizar. Está cifrado en `Documentos\Reductor de tokens\datos_rexistro`, coa clave no chaveiro do sistema
-(no Administrador de credenciais de Windows, servizo `reductor-de-tokens`). As persoas novas numéranse desde
-`PERSOA_500001`.
-
-Quen usou a 1.3.0 ou anterior ten o seu rexistro en `Documentos\Anonimizador`: a primeira vez que anonimiza,
-**cópiase** (non se move nin se borra) e o programa avísao. Detalle en [`docs/TECNICO.gl.md`](docs/TECNICO.gl.md).
+Só ao anonimizar. Está cifrado en `Documentos\Anonimizador\datos_rexistro`, coa clave no chaveiro do sistema
+(no Administrador de credenciais de Windows, servizo `anonimizador-xuridico`). É o mesmo rexistro ca o do Anonimizador
+xurídico e o das versións anteriores do Reductor: unha persoa recibe o mesmo código nos dous programas. Detalle en
+[`docs/TECNICO.gl.md`](docs/TECNICO.gl.md) e, para o contrato entre os dous repos, en [`MOTOR.md`](MOTOR.md).
 
 ## Executar desde o código
 

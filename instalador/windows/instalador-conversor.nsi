@@ -6,9 +6,9 @@
 ; código, lanzador, icona e manual).
 ;
 ; Instálase POR USUARIO (sen UAC) en %LOCALAPPDATA%\Programs\ConversorIA. Os
-; datos (rexistro cifrado propio e preferencias) viven en Documentos\Reductor de
-; tokens e NUNCA os borra o desinstalador. Tampouco toca Documentos\Anonimizador,
-; onde estaba o rexistro compartido ata a 1.3.0 (a 1.4.0 cópiao, non o move).
+; datos (rexistro cifrado compartido co anonimizador e preferencias) viven en
+; Documentos\Anonimizador e NUNCA os borra o desinstalador: son tamén do
+; anonimizador.
 
 Unicode true
 !include "MUI2.nsh"
@@ -108,11 +108,11 @@ VIProductVersion "${VERSION_NUM}"
 !insertmacro TEXTO TXT_FIN_TITULO "Instalación completada" "Instalación completada"
 !insertmacro TEXTO TXT_FIN "O ${NOME_PROGRAMA} quedou instalado. Pode abrilo dende o menú Inicio.$\r$\n$\r$\nPara desinstalalo: Configuración > Aplicacións > Aplicacións instaladas, ou o acceso Desinstalar do menú Inicio." "El ${NOME_PROGRAMA} ha quedado instalado. Puede abrirlo desde el menú Inicio.$\r$\n$\r$\nPara desinstalarlo: Configuración > Aplicaciones > Aplicaciones instaladas, o el acceso Desinstalar del menú Inicio."
 !insertmacro TEXTO TXT_UN_FIN_TITULO "Desinstalación completada" "Desinstalación completada"
-!insertmacro TEXTO TXT_UN_FIN "O ${NOME_PROGRAMA} foi eliminado deste ordenador. Os datos de Documentos\Reductor de tokens (o rexistro cifrado e as preferencias) non se tocaron." "El ${NOME_PROGRAMA} ha sido eliminado de este ordenador. Los datos de Documentos\Reductor de tokens (el registro cifrado y las preferencias) no se han tocado."
+!insertmacro TEXTO TXT_UN_FIN "O ${NOME_PROGRAMA} foi eliminado deste ordenador. Os datos de Documentos\Anonimizador (o rexistro cifrado e as preferencias) non se tocaron." "El ${NOME_PROGRAMA} ha sido eliminado de este ordenador. Los datos de Documentos\Anonimizador (el registro cifrado y las preferencias) no se han tocado."
 !insertmacro TEXTO TXT_ABRIR "Abrir o Reductor de tokens agora" "Abrir el Reductor de tokens ahora"
 !insertmacro TEXTO TXT_ESCRITORIO "Crear un acceso directo no escritorio" "Crear un acceso directo en el escritorio"
 !insertmacro TEXTO TXT_UN_BENVIDA_TITULO "Desinstalar o Reductor de tokens" "Desinstalar el Reductor de tokens"
-!insertmacro TEXTO TXT_UN_BENVIDA "Vaise desinstalar o ${NOME_PROGRAMA} de:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nOs datos de Documentos\Reductor de tokens (o rexistro cifrado e as preferencias) non se borran.$\r$\n$\r$\nPreme Seguinte para continuar." "Se va a desinstalar el ${NOME_PROGRAMA} de:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nLos datos de Documentos\Reductor de tokens (el registro cifrado y las preferencias) no se borran.$\r$\n$\r$\nPulse Siguiente para continuar."
+!insertmacro TEXTO TXT_UN_BENVIDA "Vaise desinstalar o ${NOME_PROGRAMA} de:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nOs datos de Documentos\Anonimizador (o rexistro cifrado e as preferencias) non se borran.$\r$\n$\r$\nPreme Seguinte para continuar." "Se va a desinstalar el ${NOME_PROGRAMA} de:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nLos datos de Documentos\Anonimizador (el registro cifrado y las preferencias) no se borran.$\r$\n$\r$\nPulse Siguiente para continuar."
 !insertmacro TEXTO TXT_ESTA_ABERTO "O Reductor de tokens está aberto. Para continuar hai que pechalo.$\r$\n$\r$\nPreme Aceptar para que o asistente o peche, ou Cancelar para saír." "El Reductor de tokens está abierto. Para continuar hay que cerrarlo.$\r$\n$\r$\nPulse Aceptar para que el asistente lo cierre, o Cancelar para salir."
 !insertmacro TEXTO TXT_NON_SE_PECHOU "Non se puido pechar o Reductor de tokens. Péchao a man e volve tentalo." "No se pudo cerrar el Reductor de tokens. Ciérrelo a mano y vuelva a intentarlo."
 !insertmacro TEXTO TXT_SO_64 "Este programa só funciona en Windows de 64 bits." "Este programa solo funciona en Windows de 64 bits."
@@ -333,6 +333,6 @@ Section "Uninstall"
   RMDir "$INSTDIR"
 
   DeleteRegKey HKCU "${CLAVE_DESINSTALAR}"
-  ; Nin Documentos\Reductor de tokens nin Documentos\Anonimizador (rexistro compartido ata a 1.3.0): non se tocan.
+  ; Os datos de Documentos\Anonimizador son tamén do anonimizador: non se tocan.
   SetDetailsPrint both
 SectionEnd

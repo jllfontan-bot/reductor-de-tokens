@@ -81,13 +81,26 @@ src/anonimizador/titulos_pdf.py
   `conversor.cli.{axuda_anonimizar,axuda_rexistro,axuda_chaveiro,rexistro}` e
   `pantalla_conversor.modo_revisar_axuda`. As demais `msx.*` quedan: son mensaxes de módulos do motor.
   Ao pasar desde o outro repo unha corrección que toque os textos, `git am` pode non aplicar: `--reject`.
-- `src/anonimizador/registry.py` (B3): o marcador `clave.chaveiro` declara o servizo do chaveiro (liña `Servizo:`)
-  e só se aceptan os da lista pechada `SERVIZOS_CHAVEIRO` (`anonimizador-xuridico`, `reductor-de-tokens`; un
-  marcador sen a liña é de `anonimizador-xuridico`); funcións `ler_marcador_chaveiro`, `texto_marcador_chaveiro` e
-  `ler_clave_existente`; parámetros `servizo_chaveiro` e `numero_minimo` de `RexistroCorrespondencias`. O mesmo
-  ficheiro, idéntico, no repo do Anonimizador: commit `de00e9f` (rama `claude/sad-bohr-5f9c94`).
+- `src/anonimizador/registry.py` (B3, `de00e9f`): o marcador `clave.chaveiro` declara o servizo do chaveiro (liña
+  `Servizo:`), con lista pechada `SERVIZOS_CHAVEIRO`; parámetros `servizo_chaveiro` e `numero_minimo`. Co rexistro
+  compartido (D6) o Reductor non os usa: abre sempre cos valores por defecto (`anonimizador-xuridico`, desde 1).
+  Mesmo ficheiro no Anonimizador 1.2.0: commit `e571d71` (rama `claude/envio-partner-center-91ddbe`).
 - `src/anonimizador/textos/es.json` e `gl.json` (B3): `msx.servizo_descoñecido` e `msx.rexistro_sen_clave` (tamén en
-  `de00e9f`) e, só aquí, `conversor.rexistro_copiado` e `conversor.rexistro_non_copiado`.
+  `e571d71`).
+
+## Contrato do rexistro (D6)
+
+O Reductor e o Anonimizador escriben no MESMO rexistro cifrado (`Documentos\Anonimizador\datos_rexistro`, mesmo
+`rexistro.lock` e mesma entrada `anonimizador-xuridico` do chaveiro), e a Store actualiza cada programa pola súa
+conta. Por iso `registry.py` ten que ser **idéntico** nos dous repos: se cambia, cámbiase nos dous no mesmo día e
+anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
+
+- `registry.py` SHA-256: `0bb1457e3f8ae837c8a0e18ef9268e90a7fbb0c33250814386405173e7f3d00e`
+  (igual ca en `e571d71`, Anonimizador 1.2.0).
+- Campos descoñecidos: `_cargar_estado` le o JSON enteiro e `_gardar_estado` volve escribir o dicionario enteiro,
+  así que os campos que engada unha versión máis nova (no nivel superior ou dentro de cada persoa) consérvanse. Non
+  se manteñen ao día: un índice novo quedaría desfasado se o escribe unha versión vella. Para iso será o número de
+  formato, que aínda non existe (vai na próxima versión dos dous programas á vez).
 
 ## Cambios fóra do motor respecto ao commit de orixe
 
@@ -111,13 +124,10 @@ src/anonimizador/titulos_pdf.py
   `test_reversion`. Reescritas sobre o motor, sen web: `test_revision_decisions`, `test_sesions_persistentes`,
   `test_zip_en_cartafol`, `test_rexistro_ubicacion_estable`. Nova: `test_arranque_conversor` (de
   `test_arranque_windows`).
-- Rexistro propio (B3): `rexistro_reductor.py` (novo: cartafol e servizo propios, migración que copia o rexistro
-  compartido, numeración desde 500001 e, ao arrancar, copia do idioma e do modo do `preferencias.json`
-  compartido se o propio aínda non existe); `arranque_conversor.NOME_CARTAFOL` = `Reductor de tokens`;
-  `conversor.rexistro_por_defecto`, `cli_conversor`, `pantalla_conversor` e `templates/conversor.html` (aviso da
-  copia e erro sen anonimizar); comentarios e textos do desinstalador en `instalador-conversor.nsi`,
-  `Iniciar-Conversor.vbs` e `Iniciar-Conversor.command`. Probas: `test_migracion_rexistro` (nova),
-  `test_rexistro_ubicacion_estable`, `test_arranque_conversor` e `test_conversor` (`TestRexistroPorDefecto`).
+- Rexistro compartido (B3′, D6): desfeitos `e6434d4` (rexistro propio e migración) e `3cbc7a4` (copia das
+  preferencias), agás `registry.py` e as dúas `msx.*` que usa. O Reductor volve a `Documentos\Anonimizador\datos_rexistro`,
+  á entrada `anonimizador-xuridico` do chaveiro e á numeración desde 1. Probas: `test_rexistro_ubicacion_estable`
+  (recuperada) e `test_contrato_rexistro` (nova: hash, servizo e numeración por defecto, campos descoñecidos).
 - Empaquetado e documentos (B4): `msix.yml` só coa etiqueta `msix-v*`; `montar_msix.py`, `crear-paquetes.sh`
   (obxectivos `windows`, `msix` e `mac`; sen Flask; o cartafol de wheels bórrase se cambia a lista) e
   `xerar_icona.py` só do Reductor; `test_montar_msix` adaptado. `click` engadido a `requirements.txt` e ao paquete:

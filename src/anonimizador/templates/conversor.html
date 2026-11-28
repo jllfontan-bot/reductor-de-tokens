@@ -448,7 +448,6 @@ function pintarResultado(evento, d) {
   const titulo = {rematado: "rematado_titulo", cancelado: "cancelado_titulo", erro: "erro_titulo"}[evento];
   s.append(el("h2", {style: "margin-top:0; font-size:19px;"}, t(titulo)));
   if (evento === "erro") s.append(el("p", {class: "aviso"}, d.mensaxe));
-  if (d.aviso_rexistro) s.append(el("p", {class: "aviso"}, d.aviso_rexistro));
   if (evento === "cancelado") s.append(el("p", {class: "motivo"}, t(d.saidas.length ? "cancelado_con_saidas" : "cancelado_sen_saidas")));
   if (evento === "rematado" && !d.saidas.length) s.append(el("p", {class: "aviso"}, t("nada")));
   if (d.saidas.length) {

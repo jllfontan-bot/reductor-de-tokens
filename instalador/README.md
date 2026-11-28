@@ -58,8 +58,8 @@ probas).
 - Os accesos executan `wscript.exe Iniciar-Conversor.vbs`, que fixa Tesseract e `PYTHONPATH` só para ese proceso e
   abre a pantalla sen consola.
 - Reinstalar enriba funciona: se o programa está aberto avisa e péchao (`windows/pechar-programa.ps1`).
-- Desinstalar borra só o que puxo a instalación. O rexistro e as preferencias (`Documentos\Reductor de tokens`) non se
-  tocan, nin tampouco `Documentos\Anonimizador` (onde estaba o rexistro ata a 1.3.0).
+- Desinstalar borra só o que puxo a instalación. O rexistro e as preferencias (`Documentos\Anonimizador`, compartidos co
+  Anonimizador xurídico) non se tocan.
 - O `.exe` non vai asinado: SmartScreen avisa antes de executalo.
 - A xanela usa Microsoft Edge WebView2 (vén con Windows 11); se falta, o instalador avísao.
 

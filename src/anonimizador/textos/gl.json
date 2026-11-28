@@ -118,8 +118,6 @@
  "conversor.cli.aviso_sen_anonimizar": "Aviso: modo SEN anonimizar. Cada .md conserva os datos persoais do orixinal: se o pasa a unha IA en liña, eses datos saen do equipo.",
  "conversor.cli.aviso_automatico": "Aviso: modo anonimizado automático, sen revisión humana. Ningunha detección automática o atopa todo: revise cada .md antes de pasalo a unha IA.",
  "conversor.cli.rexistro": "Rexistro de correspondencias: {ruta} (o mesmo código para cada persoa en todo o que use este cartafol)",
- "conversor.rexistro_copiado": "O Reductor ten agora o seu propio rexistro de correspondencias en {destino}. Copiouse do rexistro que compartía con outro programa ({orixe}), que queda como estaba: os códigos que xa tiña seguen valendo e as persoas novas levan códigos desde {codigo}. As revisións pendentes do outro programa non se copiaron.",
- "conversor.rexistro_non_copiado": "Non se puido copiar ao rexistro propio do Reductor o rexistro de correspondencias que compartía con outro programa ({orixe}): {motivo}. Non se anonimizou nada e o rexistro compartido queda como estaba. Pode converter sen anonimizar; para anonimizar, resolva o problema e volva tentalo.",
  "conversor.cli.saida": "Markdown -> {ruta}",
  "conversor.cli.informe": "  {nome}: {persoas} persoa(s) ({marcadas} marcadas para revisión)",
  "conversor.cli.fugas": "  ⚠ {nome}: {n} posible(s) fuga(s) sen detectar -- revise o .md a man",

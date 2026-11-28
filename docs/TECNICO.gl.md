@@ -23,7 +23,6 @@ cambios en [`MOTOR.md`](../MOTOR.md).
 | `cli_conversor.py` | Liña de ordes |
 | `pantalla_conversor.py`, `templates/conversor.html` | Pantalla (pywebview, sen servidor) e revisión |
 | `arranque_conversor.py` | Arranque instalado: Tesseract e cartafol de traballo |
-| `rexistro_reductor.py` | Rexistro propio, copia do compartido e das preferencias |
 | `lectura.py`, `pdf.py`, `pdf_estrutura.py`, `imaxes.py` | Lectura de `.txt`, `.md`, `.docx`, `.odt`, `.pdf` e imaxes (OCR) |
 | `formatos/` | Lectores de follas, presentacións, HTML e correo (só sen anonimizar; ver `formatos/ESCONDITES.md`) |
 | `follas_anonimizadas.py` | Anonimización de `.csv`, `.xlsx` e `.ods` cela a cela |
@@ -67,18 +66,16 @@ abrir o documento e substitúe o seu `.md`. A liña de ordes é sempre automáti
 
 ## Rexistro de correspondencias
 
-- Só se abre ao anonimizar. Por defecto, `Documentos/Reductor de tokens/datos_rexistro`: `rexistro.enc` e a
-  auditoría, cifrados (Fernet). No mesmo cartafol de traballo vive `preferencias.json`.
-- A clave gárdase no chaveiro do sistema (en Windows, Administrador de credenciais), servizo `reductor-de-tokens`; o
-  marcador `clave.chaveiro` declara o servizo (liña `Servizo:`) e só se aceptan os dunha lista pechada
+- Só se abre ao anonimizar. Por defecto, `Documentos/Anonimizador/datos_rexistro`: `rexistro.enc` e a auditoría,
+  cifrados (Fernet). No cartafol de traballo (`Documentos/Anonimizador`) vive tamén `preferencias.json`.
+- É **o mesmo rexistro ca o do Anonimizador xurídico** (e o das versións anteriores do Reductor): mesmo cartafol,
+  mesmo bloqueo `rexistro.lock` e mesma entrada do chaveiro, así que unha persoa recibe o mesmo código nos dous
+  programas e poden estar abertos á vez. `registry.py` ten que ser idéntico nos dous repos («Contrato do rexistro»
+  en `MOTOR.md`, comprobado por `tests/test_contrato_rexistro.py`).
+- A clave gárdase no chaveiro do sistema (en Windows, Administrador de credenciais), servizo `anonimizador-xuridico`;
+  o marcador `clave.chaveiro` declara o servizo (liña `Servizo:`) e só se aceptan os dunha lista pechada
   (`registry.SERVIZOS_CHAVEIRO`). Sen chaveiro dispoñible, un rexistro novo garda a clave en `clave.key`.
-- As persoas novas numéranse desde `500001` (`PERSOA_500001` / `PERSONA_500001`).
-- **Copia desde a 1.3.0:** se aínda non hai rexistro propio e existe `Documentos/Anonimizador/datos_rexistro`, a
-  primeira vez que se anonimiza cópiase (baixo o bloqueo do orixinal), compróbase que se descifra, gárdase a mesma
-  clave nunha entrada nova do chaveiro e avísase. Non se copian as revisións pendentes (`sesions.enc`). O orixinal e
-  a súa entrada non se borran nin se reescriben. Se a copia falla, **non se crea un rexistro baleiro** e non se
-  anonimiza; converter sen anonimizar segue funcionando. Detalle en `rexistro_reductor.py`.
-- As preferencias (idioma e modo anonimizado) cópianse ao arrancar se aínda non hai ficheiro propio.
+- As persoas novas numéranse a continuación das que xa hai (`PERSOA_000001`, ...).
 - O programa non reverte: non amosa que persoa hai detrás dun código. Os códigos seguen o formato do motor e o
   programa que comparte o motor e ten a función de reversión pode abrir o rexistro.
 - Desinstalar non borra nada de todo isto.

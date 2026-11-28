@@ -94,7 +94,7 @@ from typing import TYPE_CHECKING, Callable
 
 from . import aforro_ia, etapas, follas_anonimizadas, formatos, idioma, lectura, markdown_ia, pdf_estrutura
 from .temporales import DirectorioTemporal
-from . import rexistro_reductor
+from .arranque_conversor import NOME_CARTAFOL, cartafol_documentos
 
 if TYPE_CHECKING:
     from .registry import RexistroCorrespondencias
@@ -113,9 +113,11 @@ class Cancelado(Exception):
 
 
 def rexistro_por_defecto() -> Path:
-    """O rexistro propio do Reductor (`Documentos\\Reductor de tokens`, ver
-    `rexistro_reductor`, que o copia do compartido a primeira vez)."""
-    return rexistro_reductor.rexistro_por_defecto()
+    """O rexistro do anonimizador da Store (`Documentos\\Anonimizador`, ver
+    `arranque_conversor`): co mesmo rexistro, unha persoa recibe o mesmo
+    código nos dous programas (estudo, proposta 12.2). O bloqueo entre
+    procesos de `registry` permite telos abertos á vez."""
+    return cartafol_documentos() / NOME_CARTAFOL / "datos_rexistro"
 
 
 @dataclass
