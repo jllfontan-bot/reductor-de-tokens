@@ -34,6 +34,7 @@
  "msx.sen_keyring": "este rexistro garda a súa clave no chaveiro do sistema operativo, pero a libraría 'keyring' non está instalada (pip install keyring) -- sen ela non se pode descifrar",
  "msx.servizo_descoñecido": "este rexistro garda a súa clave nun servizo do chaveiro que este programa non recoñece ({servizo}); por seguridade non se abre",
  "msx.rexistro_sen_clave": "o rexistro de {ruta} non ten clave",
+ "msx.rexistro_formato_novo": "este rexistro gardouno unha versión máis nova do programa (formato {formato}); para non estragalo, esta versión non o abre: actualiza o programa",
  "revisar.cargo_detectado": "cargo detectado:",
  "revisar.categoria_texto": "Saúde, relixión ou conviccións, orientación sexual ou afiliación sindical. A persoa xa vai co seu código, pero estes datos son sensibles por si mesmos e, xunto a outros detalles, poden axudar a reidentificala. Non se retiran automaticamente — se non son necesarios, xeneralízaos en «Engadir ou xeneralizar» máis abaixo.",
  "revisar.categoria_titulo": "Datos de categoría especial (art. 9 RGPD)",

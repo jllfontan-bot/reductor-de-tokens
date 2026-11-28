@@ -86,7 +86,7 @@ src/anonimizador/titulos_pdf.py
   compartido (D6) o Reductor non os usa: abre sempre cos valores por defecto (`anonimizador-xuridico`, desde 1).
   Mesmo ficheiro no Anonimizador 1.2.0: commit `e571d71` (rama `claude/envio-partner-center-91ddbe`).
 - `src/anonimizador/textos/es.json` e `gl.json` (B3): `msx.servizo_descoñecido` e `msx.rexistro_sen_clave` (tamén en
-  `e571d71`).
+  `e571d71`); `msx.rexistro_formato_novo` (número de formato, D7).
 
 ## Contrato do rexistro (D6)
 
@@ -95,12 +95,20 @@ O Reductor e o Anonimizador escriben no MESMO rexistro cifrado (`Documentos\Anon
 conta. Por iso `registry.py` ten que ser **idéntico** nos dous repos: se cambia, cámbiase nos dous no mesmo día e
 anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
 
-- `registry.py` SHA-256: `0bb1457e3f8ae837c8a0e18ef9268e90a7fbb0c33250814386405173e7f3d00e`
-  (igual ca en `e571d71`, Anonimizador 1.2.0).
+- `registry.py` SHA-256: `7819cf9de93478780d1a2d46b0e2bbbb06d2aabaea21652a1d56cb0dd154c5bb`
+  (o mesmo ca no Anonimizador 1.2.0 e no Reductor 1.3.0, rama `claude/envio-formato-rexistro`; o anterior,
+  `0bb1457e…`, era o de `e571d71`, sen número de formato).
 - Campos descoñecidos: `_cargar_estado` le o JSON enteiro e `_gardar_estado` volve escribir o dicionario enteiro,
   así que os campos que engada unha versión máis nova (no nivel superior ou dentro de cada persoa) consérvanse. Non
-  se manteñen ao día: un índice novo quedaría desfasado se o escribe unha versión vella. Para iso será o número de
-  formato, que aínda non existe (vai na próxima versión dos dous programas á vez).
+  se manteñen ao día: un índice novo quedaría desfasado se o escribe unha versión vella. Para iso é o número de
+  formato.
+- **Número de formato** (D7, metido o 29/11/2026 nos dous programas á vez: Anonimizador 1.2.0, Reductor 1.3.0 e
+  1.4.0): campo `formato` dentro de `rexistro.enc`, `FORMATO_REXISTRO = 1`. Un programa **non abre** un rexistro cun
+  formato máis novo ca o seu (nin le nin escribe; o ficheiro queda intacto) e pide actualizar
+  (`msx.rexistro_formato_novo`). Un rexistro sen o campo é do formato 1 e pasa a levalo ao gardar. As versións
+  anteriores (Anonimizador 1.1.x, Reductor 1.2.0) non o coñecen pero consérvano; tampouco se protexen, así que
+  subir o formato ten que contar con que aínda poidan estar instaladas. Proba: `test_formato_rexistro.py`, igual
+  nos dous repos.
 
 ## Cambios fóra do motor respecto ao commit de orixe
 
