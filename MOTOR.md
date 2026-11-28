@@ -69,6 +69,19 @@ src/anonimizador/textos/gl.json
 src/anonimizador/titulos_pdf.py
 ```
 
+## Cambios no motor despois da copia
+
+- `src/anonimizador/follas_anonimizadas.py` (B2): corrección H7, commit de orixe `fbfd6ae` do repo do Anonimizador
+  (`claude/envio-partner-center-91ddbe`). Avisos propios para o agochado e os filtros das follas cando só se escribe
+  o `.md` (`follas.aviso_md.*`).
+- `src/anonimizador/textos/es.json` e `gl.json` (B2): as claves `follas.aviso_md.*` de `fbfd6ae`; quitadas as que só
+  usa o Anonimizador (grupos `app`, `auto`, `comun`, `confirmado`, `contrasinal`, `desktop`, `exp`, `inicio`,
+  `listado`, `pdf`, `reverter`, `titulo_xeral`, `zip`, `web` salvo `web.fragmento_non_atopado`, que usa a pantalla,
+  `msx.webview2` e as `revisar.*` que a pantalla non usa); reescritas, sen nomear o anonimizador,
+  `conversor.cli.{axuda_anonimizar,axuda_rexistro,axuda_chaveiro,rexistro}` e
+  `pantalla_conversor.modo_revisar_axuda`. As demais `msx.*` quedan: son mensaxes de módulos do motor.
+  Ao pasar desde o outro repo unha corrección que toque os textos, `git am` pode non aplicar: `--reject`.
+
 ## Cambios fóra do motor respecto ao commit de orixe
 
 - `arranque_conversor.py`: arranque propio; leva `NOME_CARTAFOL`, `raiz_instalacion`, `cartafol_documentos` e
@@ -80,4 +93,15 @@ src/anonimizador/titulos_pdf.py
 - `tests/test_fugas_follas.py`: sen os 5 casos da interface web (impórtano `test_fugas_follas_reductor` e
   `test_fugas_ods`).
 - `tests/test_version.py`: novo.
+- `conversor.py` e `tests/test_fugas_follas_reductor.py` (B2): corrección H7 (`fbfd6ae`).
+- `pantalla_conversor.URL_CODIGO` (B2): `https://github.com/jllfontan-bot/reductor-de-tokens` (o repositorio aínda
+  non existe en GitHub).
+- `instalador/windows/instalador-conversor.nsi` (B2): `TXT_UN_FIN` e `TXT_UN_BENVIDA` sen nomear o anonimizador.
+- Probas mixtas traídas de `1fd87f3` sen os casos da web, da liña de ordes e do arranque do Anonimizador (B2). Mesmo
+  nome ca na orixe: `test_cartafol_e_saida`, `test_categoria_especial`, `test_consola`, `test_copia_markdown`,
+  `test_formato`, `test_idioma` (máis unha proba nova: as claves citadas no código existen), `test_markdown_ia`,
+  `test_membretes_e_clave`, `test_pantalla_conversor`, `test_pdf_estrutura`, `test_progreso_e_explorador`,
+  `test_reversion`. Reescritas sobre o motor, sen web: `test_revision_decisions`, `test_sesions_persistentes`,
+  `test_zip_en_cartafol`, `test_rexistro_ubicacion_estable`. Nova: `test_arranque_conversor` (de
+  `test_arranque_windows`).
 - `README.md`: provisional.

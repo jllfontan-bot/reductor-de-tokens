@@ -47,7 +47,7 @@ MODOS = ("revisar", "automatico")
 _PLANTILLA = Path(__file__).resolve().parent / "templates" / "conversor.html"
 _VISTA_PREVIA_MAXIMA = 200_000  # caracteres do texto anonimizado na revisión
 _RAIZ_CODIGO = Path(__file__).resolve().parents[2]
-URL_CODIGO = "https://github.com/jllfontan-bot/anonimizador-juridico"  # o mesmo ca `web._URL_CODIGO`
+URL_CODIGO = "https://github.com/jllfontan-bot/reductor-de-tokens"
 MANUAL = {"gl": "10-Manual-do-conversor.pdf", "es": "es/10-Manual-del-conversor.pdf"}
 
 
