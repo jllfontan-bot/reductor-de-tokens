@@ -578,6 +578,7 @@ def main() -> None:
 
     datos = cartafol_documentos() / NOME_CARTAFOL
     datos.mkdir(parents=True, exist_ok=True)
+    rexistro_reductor.copiar_preferencias(datos)  # idioma e modo da 1.3.0, a primeira vez
     os.chdir(datos)
     executar()
 

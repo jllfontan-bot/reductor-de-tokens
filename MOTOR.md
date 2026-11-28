@@ -112,7 +112,8 @@ src/anonimizador/titulos_pdf.py
   `test_zip_en_cartafol`, `test_rexistro_ubicacion_estable`. Nova: `test_arranque_conversor` (de
   `test_arranque_windows`).
 - Rexistro propio (B3): `rexistro_reductor.py` (novo: cartafol e servizo propios, migración que copia o rexistro
-  compartido e numeración desde 500001); `arranque_conversor.NOME_CARTAFOL` = `Reductor de tokens`;
+  compartido, numeración desde 500001 e, ao arrancar, copia do idioma e do modo do `preferencias.json`
+  compartido se o propio aínda non existe); `arranque_conversor.NOME_CARTAFOL` = `Reductor de tokens`;
   `conversor.rexistro_por_defecto`, `cli_conversor`, `pantalla_conversor` e `templates/conversor.html` (aviso da
   copia e erro sen anonimizar); comentarios e textos do desinstalador en `instalador-conversor.nsi`,
   `Iniciar-Conversor.vbs` e `Iniciar-Conversor.command`. Probas: `test_migracion_rexistro` (nova),

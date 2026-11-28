@@ -63,6 +63,9 @@ def main() -> None:
     preparar_entorno(raiz_instalacion())
     datos = cartafol_documentos() / NOME_CARTAFOL
     datos.mkdir(parents=True, exist_ok=True)
+    from .rexistro_reductor import copiar_preferencias
+
+    copiar_preferencias(datos)  # idioma e modo da 1.3.0, a primeira vez
     os.chdir(datos)
     from .pantalla_conversor import executar
 

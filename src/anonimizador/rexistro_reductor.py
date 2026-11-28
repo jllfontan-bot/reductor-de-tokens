@@ -170,6 +170,32 @@ def _gardar_no_chaveiro(registry, identificador: str, clave: bytes) -> bool:
         return False
 
 
+# Preferencias do Reductor no `preferencias.json` compartido ata a 1.3.0 (o resto son do outro programa).
+_PREFERENCIAS_COPIADAS = ("idioma", "conversor_modo_anonimizado")
+
+
+def copiar_preferencias(cartafol_novo: Path) -> bool:
+    """Ao arrancar, antes de ler o idioma: se o cartafol propio aínda non ten
+    `preferencias.json` e o compartido si, copia del só o idioma e o modo
+    anonimizado (o orixinal só se le). Nunca impide arrancar: calquera
+    problema deixa as preferencias por defecto. Devolve se copiou."""
+    destino = Path(cartafol_novo) / idioma.FICHEIRO_PREFERENCIAS
+    orixe = arranque_conversor.cartafol_documentos() / CARTAFOL_ANTIGO / idioma.FICHEIRO_PREFERENCIAS
+    try:
+        if destino.exists() or not orixe.is_file():
+            return False
+        datos = json.loads(orixe.read_text(encoding="utf-8"))
+        copia = {c: datos[c] for c in _PREFERENCIAS_COPIADAS if c in datos} if isinstance(datos, dict) else {}
+        if not copia:
+            return False
+        temporal = destino.with_suffix(".tmp")
+        temporal.write_text(json.dumps(copia, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.replace(temporal, destino)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
 def _fallo(orixe: Path, erro: Exception) -> MigracionFallida:
     motivo = idioma.traducir_mensaxe(str(erro) or type(erro).__name__)
     return MigracionFallida(idioma.t("conversor.rexistro_non_copiado", orixe=str(orixe), motivo=motivo))

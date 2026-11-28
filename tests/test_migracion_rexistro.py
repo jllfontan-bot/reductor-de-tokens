@@ -445,6 +445,63 @@ class TestNumeracion(_Base):
         self.assertEqual(codigo, "PERSOA_500001")
 
 
+class TestPreferencias(_Base):
+    """Ao arrancar a 1.4.0 por primeira vez, o idioma e o modo anonimizado da
+    1.3.0 (no `preferencias.json` compartido) pásanse ao cartafol propio."""
+
+    def setUp(self):
+        super().setUp()
+        self.vello = self.documentos / "Anonimizador" / "preferencias.json"
+        self.vello.parent.mkdir()
+        self.vello.write_text('{"idioma": "es", "conversor_modo_anonimizado": "automatico", '
+                              '"copia_md": true, "outra": "do outro programa"}', encoding="utf-8")
+        self.novo = self.documentos / "Reductor de tokens"
+        self.novo.mkdir()
+
+    def test_copia_so_o_idioma_e_o_modo(self):
+        import json
+        antes = self.vello.read_bytes()
+        self.assertTrue(rexistro_reductor.copiar_preferencias(self.novo))
+        self.assertEqual(json.loads((self.novo / "preferencias.json").read_text(encoding="utf-8")),
+                         {"idioma": "es", "conversor_modo_anonimizado": "automatico"})
+        self.assertEqual(self.vello.read_bytes(), antes)
+        self.assertEqual(rexistro_reductor._PREFERENCIAS_COPIADAS[1], pantalla_conversor.PREFERENCIA_MODO)
+
+    def test_non_substitúe_as_propias(self):
+        (self.novo / "preferencias.json").write_text('{"idioma": "gl"}', encoding="utf-8")
+        self.assertFalse(rexistro_reductor.copiar_preferencias(self.novo))
+        self.assertEqual((self.novo / "preferencias.json").read_text(encoding="utf-8"), '{"idioma": "gl"}')
+
+    def test_un_ficheiro_vello_estragado_non_impide_arrancar(self):
+        for contido in ("{non é json", "[1, 2]", '{"copia_md": true}'):
+            with self.subTest(contido=contido):
+                self.vello.write_text(contido, encoding="utf-8")
+                self.assertFalse(rexistro_reductor.copiar_preferencias(self.novo))
+                self.assertFalse((self.novo / "preferencias.json").exists())
+
+    def test_sen_ficheiro_vello(self):
+        self.vello.unlink()
+        self.assertFalse(rexistro_reductor.copiar_preferencias(self.novo))
+
+    def test_o_arranque_da_store_e_a_pantalla_abren_co_idioma_de_antes(self):
+        for entrada in (arranque_conversor.main, pantalla_conversor.main):
+            with self.subTest(entrada=entrada.__module__):
+                (self.novo / "preferencias.json").unlink(missing_ok=True)
+                cwd = os.getcwd()
+                visto = []
+                try:
+                    with mock.patch.dict(os.environ), \
+                            mock.patch.object(arranque_conversor, "raiz_instalacion",
+                                              return_value=Path(self._tmp.name) / "paquete"), \
+                            mock.patch.object(pantalla_conversor, "executar",
+                                              side_effect=lambda: visto.append(pantalla_conversor.idioma.actual())):
+                        os.environ.pop("ANONIMIZADOR_IDIOMA", None)
+                        entrada()
+                finally:
+                    os.chdir(cwd)
+                self.assertEqual(visto, ["es"])
+
+
 class TestServizoNoMotor(_Base):
     def test_servizo_descoñecido_non_se_abre_nin_consulta_o_chaveiro(self):
         RexistroCorrespondencias(self.destino, usar_chaveiro=True, servizo_chaveiro="reductor-de-tokens")
