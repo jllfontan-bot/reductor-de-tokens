@@ -45,18 +45,13 @@ Mientras se conserve el registro de correspondencias, los `.md` anonimizados est
 
 ## 6. Custodia del registro, de la clave y de los `.md`
 
-El modo anonimizado guarda en este ordenador el registro de correspondencias propio del Reductor de tokens (en la carpeta Documentos\Reductor de tokens) y su clave de cifrado (en el Administrador de credenciales de Windows, en una entrada «reductor-de-tokens»; si este no estuviera disponible, o el registro anterior ya la guardaba así, en un archivo dentro de la carpeta del registro).
+El modo anonimizado guarda el registro de correspondencias y su clave de cifrado en este ordenador (en la carpeta Documentos\Anonimizador y en el Administrador de credenciales de Windows), y otra aplicación del mismo desarrollador instalada en el equipo puede compartirlos. Quien tenga a la vez el registro y su clave puede reidentificar a todas las personas de los `.md` anonimizados. Corresponde al usuario:
 
-Quien usó una versión anterior (hasta la 1.3.0) tenía el registro en Documentos\Anonimizador, que otra aplicación del mismo desarrollador instalada en el equipo puede compartir. La primera vez que anonimiza con la nueva versión, el programa **copia —no mueve—** ese registro entero al suyo y avisa: el anterior no se borra ni se cambia, así que quedan dos copias. Desde entonces cada registro sigue por separado: las personas ya registradas conservan su código, las nuevas del Reductor de tokens reciben códigos desde PERSONA_500001 y una misma persona puede tener códigos distintos en cada aplicación.
-
-Quien tenga a la vez un registro y su clave puede reidentificar a las personas que constan en él. Corresponde al usuario:
-
-- controlar quién accede al ordenador, a las carpetas de los registros y al Administrador de credenciales de Windows;
+- controlar quién accede al ordenador, a la carpeta del registro y al Administrador de credenciales de Windows;
 - hacer copias de seguridad del registro y guardarlas de forma segura;
-- custodiar los `.md` sin anonimizar con el mismo cuidado que los documentos originales, y borrarlos cuando ya no hagan falta;
-- decidir cuánto tiempo conserva los registros, incluida la copia anterior, y borrarlos cuando proceda (la política de privacidad explica cómo).
+- custodiar los `.md` sin anonimizar con el mismo cuidado que los documentos originales, y borrarlos cuando ya no hagan falta.
 
-El Reductor de tokens no revierte la anonimización: no muestra qué persona hay detrás de cada código. Sin embargo, los códigos que crea **pueden revertirse** con otra aplicación del mismo desarrollador, en una versión que admita su registro y con acceso a este y a su clave. Si se pierden el registro y todas sus copias, o su clave, ya no se puede saber a quién corresponde cada código. El desarrollador no tiene copia de ninguno de ellos y no puede recuperarlos.
+El Reductor de tokens no revierte la anonimización: no muestra qué persona hay detrás de cada código. Si se pierden el registro o su clave, ya no se puede saber a quién corresponde cada código. El desarrollador no tiene copia de ninguno de ellos y no puede recuperarlos.
 
 ## 7. Responsabilidad
 
@@ -113,18 +108,13 @@ Mentres se conserve o rexistro de correspondencias, os `.md` anonimizados están
 
 ## 6. Custodia do rexistro, da clave e dos `.md`
 
-O modo anonimizado garda neste ordenador o rexistro de correspondencias propio do Reductor de tokens (no cartafol Documentos\Reductor de tokens) e a súa clave de cifrado (no Administrador de credenciais de Windows, nunha entrada «reductor-de-tokens»; se este non estivese dispoñible, ou o rexistro anterior xa a gardaba así, nun ficheiro dentro do cartafol do rexistro).
+O modo anonimizado garda o rexistro de correspondencias e a súa clave de cifrado neste ordenador (no cartafol Documentos\Anonimizador e no Administrador de credenciais de Windows), e outra aplicación do mesmo desenvolvedor instalada no equipo pode compartilos. Quen teña á vez o rexistro e a súa clave pode reidentificar todas as persoas dos `.md` anonimizados. Correspóndelle ao usuario:
 
-Quen usou unha versión anterior (ata a 1.3.0) tiña o rexistro en Documentos\Anonimizador, que outra aplicación do mesmo desenvolvedor instalada no equipo pode compartir. A primeira vez que anonimiza coa nova versión, o programa **copia —non move—** ese rexistro enteiro ao seu e avisa: o anterior non se borra nin se cambia, así que quedan dúas copias. Desde entón cada rexistro segue por separado: as persoas xa rexistradas conservan o seu código, as novas do Reductor de tokens reciben códigos desde PERSOA_500001 e unha mesma persoa pode ter códigos distintos en cada aplicación.
-
-Quen teña á vez un rexistro e a súa clave pode reidentificar as persoas que constan nel. Correspóndelle ao usuario:
-
-- controlar quen accede ao ordenador, aos cartafoles dos rexistros e ao Administrador de credenciais de Windows;
+- controlar quen accede ao ordenador, ao cartafol do rexistro e ao Administrador de credenciais de Windows;
 - facer copias de seguridade do rexistro e gardalas de forma segura;
-- custodiar os `.md` sen anonimizar co mesmo coidado ca os documentos orixinais, e borralos cando xa non fagan falta;
-- decidir canto tempo conserva os rexistros, incluída a copia anterior, e borralos cando proceda (a política de privacidade explica como).
+- custodiar os `.md` sen anonimizar co mesmo coidado ca os documentos orixinais, e borralos cando xa non fagan falta.
 
-O Reductor de tokens non reverte a anonimización: non amosa que persoa hai detrás de cada código. Porén, os códigos que crea **pódense reverter** con outra aplicación do mesmo desenvolvedor, nunha versión que admita o seu rexistro e con acceso a el e á súa clave. Se se perden o rexistro e todas as súas copias, ou a súa clave, xa non se pode saber a quen corresponde cada código. O desenvolvedor non ten copia de ningún deles e non pode recuperalos.
+O Reductor de tokens non reverte a anonimización: non amosa que persoa hai detrás de cada código. Se se perden o rexistro ou a súa clave, xa non se pode saber a quen corresponde cada código. O desenvolvedor non ten copia de ningún deles e non pode recuperalos.
 
 ## 7. Responsabilidade
 

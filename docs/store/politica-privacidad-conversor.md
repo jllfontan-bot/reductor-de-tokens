@@ -38,30 +38,14 @@ En el modo **sin anonimizar**, el `.md` conserva los datos personales del docume
 La aplicación lee únicamente los archivos, carpetas y `.zip` que el usuario le indica y guarda:
 
 - **Los `.md`**, junto al original o en la carpeta de salida que elija el usuario. El documento original nunca se modifica ni se borra.
-- En la carpeta **`Documentos\Reductor de tokens`** del usuario:
+- En la carpeta **`Documentos\Anonimizador`** del usuario:
   - `preferencias.json`: el idioma elegido y si el modo anonimizado revisa cada documento o es automático.
-  - Solo si se usa el modo anonimizado, `datos_rexistro`: el **registro de correspondencias** entre cada código y la persona real y su **auditoría**, **cifrados**. Es el registro propio de esta aplicación; las personas que se registran en él por primera vez reciben códigos desde `PERSONA_500001`.
-- La **clave de cifrado** del registro, en el **Administrador de credenciales de Windows**, separada de lo que cifra, en una entrada con «reductor-de-tokens» en el nombre. Si el Administrador de credenciales no estuviera disponible (o si el registro anterior, del que se copia, ya guardaba la clave en un archivo), la clave queda en un archivo `clave.key` dentro de la carpeta del registro: quien tenga entonces esa carpeta tiene también la clave.
+  - Solo si se usa el modo anonimizado, `datos_rexistro`: el **registro de correspondencias** entre cada código y la persona real y su **auditoría**, **cifrados**. Otra aplicación del mismo desarrollador instalada en el equipo puede usar esa misma carpeta y la misma clave, de modo que una persona reciba en ella el mismo código.
+- La **clave de cifrado** del registro, en el **Administrador de credenciales de Windows**, separada de lo que cifra.
 
-Si la carpeta Documentos del usuario se sincroniza con OneDrive u otro servicio en la nube, ese servicio copiará también estos archivos: lo hace el sistema, no la aplicación. El registro viaja cifrado y la clave no está en esa carpeta, salvo en el caso del archivo `clave.key`.
+Si la carpeta Documentos del usuario se sincroniza con OneDrive u otro servicio en la nube, ese servicio copiará también estos archivos: lo hace el sistema, no la aplicación, y el registro viaja cifrado (la clave no está en esa carpeta).
 
-### Si se usó una versión anterior (hasta la 1.3.0)
-
-Esas versiones guardaban las preferencias y el registro en la carpeta **`Documentos\Anonimizador`**, que otra aplicación del mismo desarrollador instalada en el equipo puede usar también. Desde la 1.4.0:
-
-- Al abrirse, si todavía no tiene preferencias propias, copia de las anteriores **solo** el idioma y la elección entre revisar y automático.
-- La primera vez que se anonimiza, si todavía no tiene registro propio y existe el anterior, lo **copia entero** (todas sus correspondencias y su auditoría, también las que hubiera creado la otra aplicación), comprueba que la copia se puede descifrar, guarda la misma clave en una entrada nueva («reductor-de-tokens»), anota la copia en la auditoría nueva y avisa al usuario. No copia las revisiones pendientes de la otra aplicación.
-- **Copia, no mueve:** no borra ni cambia ningún dato del registro anterior ni su clave. Quedan por tanto **dos copias** de esos datos en el equipo.
-- A partir de la copia cada registro sigue por separado: las personas que ya estaban conservan su código y una persona nueva puede recibir un código distinto en cada aplicación.
-- Si la copia falla, no se crea un registro vacío ni se anonimiza nada; se puede seguir convirtiendo sin anonimizar.
-
-### Revertir los códigos
-
-El Reductor de tokens no revierte la anonimización: no muestra qué persona hay detrás de cada código. Pero otra aplicación del mismo desarrollador, en una versión que admita este registro, puede abrirlo y revertir sus códigos si tiene acceso a la carpeta y a su clave (en el caso normal, desde la misma cuenta de usuario de Windows).
-
-### Cómo eliminar estos datos
-
-Estos datos **no se borran al desinstalar** la aplicación, a propósito: sin el registro ya no se podría saber a quién corresponde cada código. Para eliminarlos, el usuario puede borrar la carpeta `Documentos\Reductor de tokens` y, en el Administrador de credenciales de Windows (Credenciales de Windows), las entradas que llevan «reductor-de-tokens» en el nombre. Quien usó una versión anterior conserva además `Documentos\Anonimizador` y las entradas que llevan «anonimizador-xuridico»: antes de borrarlos debe comprobar que ninguna otra aplicación los necesita. Si se borra solo el registro propio y el anterior sigue ahí, la siguiente vez que se anonimice se volverá a copiar.
+Estos datos **no se borran al desinstalar** la aplicación, a propósito: sin el registro ya no se podría saber a quién corresponde cada código. Para eliminarlos, el usuario puede borrar la carpeta `Documentos\Anonimizador` y, en el Administrador de credenciales de Windows (Credenciales de Windows), las entradas que llevan «anonimizador-xuridico» en el nombre.
 
 Para leer un `.zip`, y para preparar los `.csv` de las hojas grandes, el programa usa una carpeta temporal del sistema que borra al terminar. Si en una carpeta elegida hay un `.zip`, se abre también (solo ese nivel: un `.zip` dentro de otro no se abre, y una conversión descomprime como mucho 2 GiB), y sus `.md` se guardan en una carpeta `<nombre del zip>-md` a su lado.
 
@@ -119,30 +103,14 @@ No modo **sen anonimizar**, o `.md` conserva os datos persoais do documento orix
 A aplicación le unicamente os ficheiros, cartafoles e `.zip` que o usuario lle indica e garda:
 
 - **Os `.md`**, canda o orixinal ou no cartafol de saída que escolla o usuario. O documento orixinal nunca se modifica nin se borra.
-- No cartafol **`Documentos\Reductor de tokens`** do usuario:
+- No cartafol **`Documentos\Anonimizador`** do usuario:
   - `preferencias.json`: o idioma escollido e se o modo anonimizado revisa cada documento ou é automático.
-  - Só se se usa o modo anonimizado, `datos_rexistro`: o **rexistro de correspondencias** entre cada código e a persoa real e a súa **auditoría**, **cifrados**. É o rexistro propio desta aplicación; as persoas que se rexistran nel por primeira vez reciben códigos desde `PERSOA_500001`.
-- A **clave de cifrado** do rexistro, no **Administrador de credenciais de Windows**, separada do que cifra, nunha entrada con «reductor-de-tokens» no nome. Se o Administrador de credenciais non estivese dispoñible (ou se o rexistro anterior, do que se copia, xa gardaba a clave nun ficheiro), a clave queda nun ficheiro `clave.key` dentro do cartafol do rexistro: quen teña entón ese cartafol ten tamén a clave.
+  - Só se se usa o modo anonimizado, `datos_rexistro`: o **rexistro de correspondencias** entre cada código e a persoa real e a súa **auditoría**, **cifrados**. Outra aplicación do mesmo desenvolvedor instalada no equipo pode usar ese mesmo cartafol e a mesma clave, de modo que unha persoa reciba nela o mesmo código.
+- A **clave de cifrado** do rexistro, no **Administrador de credenciais de Windows**, separada do que cifra.
 
-Se o cartafol Documentos do usuario se sincroniza con OneDrive ou outro servizo na nube, ese servizo copiará tamén estes ficheiros: faino o sistema, non a aplicación. O rexistro viaxa cifrado e a clave non está nese cartafol, agás no caso do ficheiro `clave.key`.
+Se o cartafol Documentos do usuario se sincroniza con OneDrive ou outro servizo na nube, ese servizo copiará tamén estes ficheiros: faino o sistema, non a aplicación, e o rexistro viaxa cifrado (a clave non está nese cartafol).
 
-### Se se usou unha versión anterior (ata a 1.3.0)
-
-Esas versións gardaban as preferencias e o rexistro no cartafol **`Documentos\Anonimizador`**, que outra aplicación do mesmo desenvolvedor instalada no equipo pode usar tamén. Desde a 1.4.0:
-
-- Ao abrirse, se aínda non ten preferencias propias, copia das anteriores **só** o idioma e a escolla entre revisar e automático.
-- A primeira vez que se anonimiza, se aínda non ten rexistro propio e existe o anterior, **cópiao enteiro** (todas as súas correspondencias e a súa auditoría, tamén as que crease a outra aplicación), comproba que a copia se pode descifrar, garda a mesma clave nunha entrada nova («reductor-de-tokens»), anota a copia na auditoría nova e avisa o usuario. Non copia as revisións pendentes da outra aplicación.
-- **Copia, non move:** non borra nin cambia ningún dato do rexistro anterior nin a súa clave. Quedan por tanto **dúas copias** deses datos no equipo.
-- A partir da copia cada rexistro segue por separado: as persoas que xa estaban conservan o seu código e unha persoa nova pode recibir un código distinto en cada aplicación.
-- Se a copia falla, non se crea un rexistro baleiro nin se anonimiza nada; pódese seguir convertendo sen anonimizar.
-
-### Reverter os códigos
-
-O Reductor de tokens non reverte a anonimización: non amosa que persoa hai detrás de cada código. Pero outra aplicación do mesmo desenvolvedor, nunha versión que admita este rexistro, pode abrilo e reverter os seus códigos se ten acceso ao cartafol e á súa clave (no caso normal, desde a mesma conta de usuario de Windows).
-
-### Como eliminar estes datos
-
-Estes datos **non se borran ao desinstalar** a aplicación, a propósito: sen o rexistro xa non se podería saber a quen corresponde cada código. Para eliminalos, o usuario pode borrar o cartafol `Documentos\Reductor de tokens` e, no Administrador de credenciais de Windows (Credenciais de Windows), as entradas que levan «reductor-de-tokens» no nome. Quen usou unha versión anterior conserva ademais `Documentos\Anonimizador` e as entradas que levan «anonimizador-xuridico»: antes de borralos debe comprobar que ningunha outra aplicación os precisa. Se se borra só o rexistro propio e o anterior segue aí, a seguinte vez que se anonimice volverase copiar.
+Estes datos **non se borran ao desinstalar** a aplicación, a propósito: sen o rexistro xa non se podería saber a quen corresponde cada código. Para eliminalos, o usuario pode borrar o cartafol `Documentos\Anonimizador` e, no Administrador de credenciais de Windows (Credenciais de Windows), as entradas que levan «anonimizador-xuridico» no nome.
 
 Para ler un `.zip`, e para preparar os `.csv` das follas grandes, o programa usa un cartafol temporal do sistema que borra ao rematar. Se nun cartafol escollido hai un `.zip`, ábrese tamén (só ese nivel: un `.zip` dentro doutro non se abre, e unha conversión descomprime como moito 2 GiB), e os seus `.md` gárdanse nun cartafol `<nome do zip>-md` ao seu carón.
 

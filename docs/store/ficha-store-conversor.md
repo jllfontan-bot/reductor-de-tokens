@@ -16,11 +16,10 @@ ficha para cada uno.
    «José Luis López Fontán»; PFN `JosLuisLpezFontn.ConversordearchivosparaIA_90j83w49ny88e`.
 2. Las tres URL de abajo (repositorio propio) **todavía no existen**: crear el repositorio público con el código
    fuente y comprobar que abren **antes** de distribuir el paquete o enviar la ficha (EUPL).
-3. La frase de las condiciones y de la política sobre revertir los códigos con otra aplicación del mismo
-   desarrollador solo es cierta cuando está publicada la versión de esa aplicación que admite este registro:
-   publicarla antes o a la vez.
-4. Compilar el paquete con el workflow «Paquete MSIX (Microsoft Store)» (etiqueta `msix-v1.4.0`) y probar en
-   Windows la copia firmada de prueba, actualizando desde la 1.3.0 con un registro ya usado.
+3. Compilar el paquete con el workflow «Paquete MSIX (Microsoft Store)» (etiqueta `msix-v1.4.0`) y probar en
+   Windows la copia firmada de prueba, actualizando desde la 1.3.0 con un registro ya usado: las personas
+   registradas conservan su código.
+4. Falta el texto de «Novedades» de la 1.4.0 (es y gl): abajo siguen las publicadas con la 1.3.0.
 5. Subir `Reductor-de-tokens-1.4.0.0-x64.msix` (artefacto `paquete-msix-store`).
 
 ## Pricing and availability
@@ -75,7 +74,7 @@ PENSADO PARA GASTAR MENOS TOKENS
 
 CON O SIN ANONIMIZAR
 • Convertir sin anonimizar: el .md conserva los datos personales y el programa lo avisa con claridad, porque al pasarlo a una IA en línea esos datos salen del equipo.
-• Convertir anonimizando: los nombres, DNI y demás datos personales pasan a códigos, y la correspondencia queda en un registro cifrado propio del programa, en tu ordenador (Documentos\Reductor de tokens), de modo que una persona recibe siempre el mismo código. Por defecto revisas cada documento antes de guardarlo. En modo automático no se detiene: cada .md lo indica (revisado: no), los que tienen posibles fugas llevan además «posibles_fugas» en la cabecera y, al terminar, el resumen lista los documentos con posibles fugas, con un botón «Revisar» para cada uno. Revisa siempre todos los .md antes de usarlos: ninguna detección automática lo encuentra todo.
+• Convertir anonimizando: los nombres, DNI y demás datos personales pasan a códigos, y la correspondencia queda en un registro cifrado en tu ordenador, de modo que una persona recibe siempre el mismo código. Por defecto revisas cada documento antes de guardarlo. En modo automático no se detiene: cada .md lo indica (revisado: no), los que tienen posibles fugas llevan además «posibles_fugas» en la cabecera y, al terminar, el resumen lista los documentos con posibles fugas, con un botón «Revisar» para cada uno. Revisa siempre todos los .md antes de usarlos: ninguna detección automática lo encuentra todo.
 • Las hojas de cálculo (.xlsx, .ods, .csv) también se convierten anonimizando, celda a celda; sus hojas, filas y columnas ocultas van entonces al .md, anonimizadas, y el programa avisa de lo principal que no pasa al .md (gráficos, imágenes, enlaces…). Las presentaciones, páginas web y correos solo se convierten sin anonimizar, hasta que cada formato tenga sus propias pruebas de fugas.
 
 TODO EN LOCAL, SIN PUERTOS ABIERTOS
@@ -85,10 +84,7 @@ Interfaz en castellano o gallego. Software libre con doble licencia, a tu elecci
 
 Desarrollado con la ayuda de Claude, la inteligencia artificial de Anthropic. El programa no está afiliado a Anthropic. Claude y Anthropic son marcas de Anthropic, PBC.
 
-**Novedades de esta versión (1.4.0):**
-El Reductor de tokens tiene ahora su propio registro de correspondencias, en Documentos\Reductor de tokens. Si ya habías anonimizado con una versión anterior, la primera vez que anonimices se copia el registro que usabas (en Documentos\Anonimizador), sin moverlo ni borrarlo, y el programa te avisa: los códigos que tenías siguen valiendo y las personas nuevas reciben códigos desde PERSONA_500001. Desde entonces los dos registros van por separado. Se conservan el idioma y la elección entre revisar y automático.
-
-**Novedades de la versión 1.3.0:**
+**Novedades de esta versión (1.3.0):**
 Las hojas de cálculo (.xlsx, .ods, .csv) ahora también se convierten anonimizando, celda a celda. Sus hojas, filas y columnas ocultas van entonces al .md, anonimizadas, y el programa avisa de lo principal que no pasa al .md (gráficos, imágenes, enlaces…). Al anonimizar, una hoja grande va entera al .md, sin .csv aparte. En el modo anonimizado también se tapa el nombre de usuario en las rutas de archivo (C:\Users\…). Las notas al pie y finales, los cuadros de texto y los controles de contenido de los .docx, que antes no pasaban al .md, ahora sí pasan (al anonimizar, anonimizados). Revisa siempre el resultado: ninguna detección automática lo encuentra todo.
 
 **Novedades de la versión 1.2.0:**
@@ -104,7 +100,7 @@ Un .zip dentro de una carpeta también se convierte (solo ese nivel, hasta 2 GiB
 - Troceado de documentos largos y estimación de tokens
 - Sin anonimizar, hojas grandes a un .csv aparte, con los nombres de las columnas en el .md
 - Modo anonimizado: nombres, DNI y demás datos pasan a códigos
-- Registro cifrado propio en tu ordenador: cada persona, siempre el mismo código
+- Registro cifrado en tu ordenador: cada persona, siempre el mismo código
 - Revisión de cada documento por defecto, o automático
 - Avisos claros en el modo sin anonimizar
 - Sin servidor ni puertos abiertos
@@ -151,7 +147,7 @@ PENSADO PARA GASTAR MENOS TOKENS
 
 CON OU SEN ANONIMIZAR
 • Converter sen anonimizar: o .md conserva os datos persoais e o programa avísao con claridade, porque ao pasalo a unha IA en liña eses datos saen do equipo.
-• Converter anonimizando: os nomes, DNI e demais datos persoais pasan a códigos, e a correspondencia queda nun rexistro cifrado propio do programa, no teu ordenador (Documentos\Reductor de tokens), de modo que unha persoa recibe sempre o mesmo código. Por defecto revisas cada documento antes de gardalo. En modo automático non se detén: cada .md indícao (revisado: non), os que teñen posibles fugas levan ademais «posibles_fugas» na cabeceira e, ao rematar, o resumo lista os documentos con posibles fugas, cun botón «Revisar» para cada un. Revisa sempre todos os .md antes de usalos: ningunha detección automática o atopa todo.
+• Converter anonimizando: os nomes, DNI e demais datos persoais pasan a códigos, e a correspondencia queda nun rexistro cifrado no teu ordenador, de modo que unha persoa recibe sempre o mesmo código. Por defecto revisas cada documento antes de gardalo. En modo automático non se detén: cada .md indícao (revisado: non), os que teñen posibles fugas levan ademais «posibles_fugas» na cabeceira e, ao rematar, o resumo lista os documentos con posibles fugas, cun botón «Revisar» para cada un. Revisa sempre todos os .md antes de usalos: ningunha detección automática o atopa todo.
 • As follas de cálculo (.xlsx, .ods, .csv) tamén se converten anonimizando, cela a cela; as súas follas, filas e columnas agochadas van entón ao .md, anonimizadas, e o programa avisa do principal que non pasa ao .md (gráficos, imaxes, ligazóns…). As presentacións, páxinas web e correos só se converten sen anonimizar, ata que cada formato teña as súas propias probas de fugas.
 
 TODO EN LOCAL, SEN PORTOS ABERTOS
@@ -161,10 +157,7 @@ Interface en castelán ou galego. Software libre con dobre licenza, á túa esco
 
 Desenvolvido coa axuda de Claude, a intelixencia artificial de Anthropic. O programa non está afiliado a Anthropic. Claude e Anthropic son marcas de Anthropic, PBC.
 
-**Novidades desta versión (1.4.0):**
-O Reductor de tokens ten agora o seu propio rexistro de correspondencias, en Documentos\Reductor de tokens. Se xa anonimizaras cunha versión anterior, a primeira vez que anonimices cópiase o rexistro que usabas (en Documentos\Anonimizador), sen movelo nin borralo, e o programa avísate: os códigos que tiñas seguen valendo e as persoas novas reciben códigos desde PERSOA_500001. Desde entón os dous rexistros van por separado. Consérvanse o idioma e a escolla entre revisar e automático.
-
-**Novidades da versión 1.3.0:**
+**Novidades desta versión (1.3.0):**
 As follas de cálculo (.xlsx, .ods, .csv) agora tamén se converten anonimizando, cela a cela. As súas follas, filas e columnas agochadas van entón ao .md, anonimizadas, e o programa avisa do principal que non pasa ao .md (gráficos, imaxes, ligazóns…). Ao anonimizar, unha folla grande vai enteira ao .md, sen .csv á parte. No modo anonimizado tamén se tapa o nome de usuario nas rutas de ficheiro (C:\Users\…). As notas ao pé e finais, os cadros de texto e os controis de contido dos .docx, que antes non pasaban ao .md, agora si pasan (ao anonimizar, anonimizados). Revisa sempre o resultado: ningunha detección automática o atopa todo.
 
 **Novidades da versión 1.2.0:**
@@ -180,7 +173,7 @@ Un .zip dentro dun cartafol tamén se converte (só ese nivel, ata 2 GiB descomp
 - Troceado de documentos longos e estimación de tokens
 - Sen anonimizar, follas grandes a un .csv á parte, cos nomes das columnas no .md
 - Modo anonimizado: nomes, DNI e demais datos pasan a códigos
-- Rexistro cifrado propio no teu ordenador: cada persoa, sempre o mesmo código
+- Rexistro cifrado no teu ordenador: cada persoa, sempre o mesmo código
 - Revisión de cada documento por defecto, ou automático
 - Avisos claros no modo sen anonimizar
 - Sen servidor nin portos abertos
