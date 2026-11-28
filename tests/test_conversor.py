@@ -680,7 +680,8 @@ class TestAnonimizando(_Base):
 
     def test_mesmo_codigo_ca_no_anonimizador(self):
         """Propostas 12.2: co mesmo rexistro, unha persoa recibe o mesmo
-        código no anonimizador e no conversor."""
+        código no motor do anonimizador e no conversor (desde a 1.4.0 cada
+        programa ten o seu rexistro por defecto; isto proba o motor)."""
         ruta = _docx(self.dir / "demanda.docx")
         texto_anonimizador, _ = anonimizar_e_gardar(str(ruta), ruta_saida_por_defecto(str(ruta)), self.rexistro)
         codigo = texto_anonimizador.split("Comparece don ")[1].split(",")[0]
@@ -822,8 +823,8 @@ class TestProgresoCancelarRevisar(_Base):
         self.assertEqual(sorted(p.name for p in self.raiz.iterdir()), ["a.docx", "b.odt"])
 
 
-class TestRexistroCompartido(unittest.TestCase):
-    def test_mesmo_cartafol_ca_o_anonimizador_da_store(self):
+class TestRexistroPorDefecto(unittest.TestCase):
+    def test_no_cartafol_de_traballo_da_store(self):
         self.assertEqual(
             conversor.rexistro_por_defecto(),
             arranque_conversor.cartafol_documentos() / arranque_conversor.NOME_CARTAFOL / "datos_rexistro",

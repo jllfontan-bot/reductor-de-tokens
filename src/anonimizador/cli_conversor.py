@@ -7,8 +7,8 @@ Uso:
 
 Sen `--anonimizar` non se carga o NER (spaCy). Con el, a anonimización é
 AUTOMÁTICA, sen revisión humana (`revisado: non` na cabeceira), e avísase
-diso: a revisión está na pantalla (`pantalla_conversor.py`). O rexistro por defecto é o do anonimizador da
-Store, para que cada persoa teña o mesmo código nos dous programas.
+diso: a revisión está na pantalla (`pantalla_conversor.py`). O rexistro por defecto é o propio do Reductor
+(`rexistro_reductor`): a primeira vez cópiase do que compartía co outro programa, e avísase.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import aforro_ia, consola, conversor, idioma
+from . import aforro_ia, consola, conversor, idioma, rexistro_reductor
 
 
 class _ProgresoCli:
@@ -84,15 +84,19 @@ def main(argv: list | None = None) -> int:
 
     rexistro = None
     if args.anonimizar:
-        from .registry import RexistroCorrespondencias
-
         print(t("conversor.cli.aviso_automatico"))
         cartafol_rexistro = Path(args.rexistro) if args.rexistro else conversor.rexistro_por_defecto()
-        # No rexistro por defecto, coma o anonimizador da Store: clave dun
-        # rexistro novo no chaveiro (un xa creado segue onde estea a súa).
-        rexistro = RexistroCorrespondencias(
-            cartafol_rexistro, usar_chaveiro=args.chaveiro_sistema or args.rexistro is None
-        )
+        # No rexistro por defecto, clave dun rexistro novo no chaveiro (un xa
+        # creado segue onde estea a súa).
+        try:
+            rexistro, aviso = rexistro_reductor.abrir(
+                cartafol_rexistro, usar_chaveiro=args.chaveiro_sistema or args.rexistro is None
+            )
+        except rexistro_reductor.MigracionFallida as e:
+            print(e)
+            return 1
+        if aviso:
+            print(aviso)
         print(t("conversor.cli.rexistro", ruta=cartafol_rexistro))
     else:
         print(t("conversor.cli.aviso_sen_anonimizar"))

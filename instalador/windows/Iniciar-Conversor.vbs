@@ -5,8 +5,8 @@
 ' proposito: WScript le os .vbs coa paxina de codigos do sistema.)
 '
 ' Tesseract e PYTHONPATH fixanse SO neste proceso. O cartafol de traballo
-' (rexistro compartido co anonimizador e preferencias) e
-' Documentos\Anonimizador: ponno `pantalla_conversor.main`, coma na Store.
+' (rexistro cifrado propio e preferencias) e Documentos\Reductor de
+' tokens: ponno `pantalla_conversor.main`, coma na Store.
 ' O conversor non abre ningun porto.
 
 Option Explicit

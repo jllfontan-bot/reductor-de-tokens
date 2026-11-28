@@ -5,8 +5,8 @@ O manifesto do paquete lanza `runtime\\python\\pythonw.exe -m
 anonimizador.arranque_conversor` (ver `instalador/msix/`):
 
 - Tesseract (OCR): `TESSDATA_PREFIX` e `PATH` só para este proceso.
-- Cartafol de traballo en `Documentos\\Anonimizador`: alí viven o rexistro
-  cifrado e `preferencias.json`. NON en `%LOCALAPPDATA%`: nun MSIX Windows
+- Cartafol de traballo en `Documentos\\Reductor de tokens`: alí viven o
+  rexistro cifrado e `preferencias.json`. NON en `%LOCALAPPDATA%`: nun MSIX Windows
   desvía esas escrituras a un cartafol privado do paquete e bórrao ao
   desinstalar, e sen o rexistro xa non se pode saber quen é cada PERSOA_.
 """
@@ -17,10 +17,10 @@ import os
 import sys
 from pathlib import Path
 
-# INVARIANTE: o rexistro cifrado vive en Documentos\Anonimizador\datos_rexistro, onde o deixaron as versións
-# anteriores. Moverlo sen migración (que copie, nunca mova, e avise) fai que as persoas reciban outros códigos.
-# De momento compártese co anonimizador (unha persoa recibe o mesmo código nos dous programas).
-NOME_CARTAFOL = "Anonimizador"
+# INVARIANTE: o rexistro cifrado vive en Documentos\Reductor de tokens\datos_rexistro desde a 1.4.0. Ata a
+# 1.3.0 compartíase en Documentos\Anonimizador; a primeira vez cópiase de alí (`rexistro_reductor`: copia, nunca
+# move, e avisa). Movelo sen migración fai que as persoas reciban outros códigos.
+NOME_CARTAFOL = "Reductor de tokens"
 
 
 def raiz_instalacion() -> Path:

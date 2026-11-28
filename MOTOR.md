@@ -81,6 +81,13 @@ src/anonimizador/titulos_pdf.py
   `conversor.cli.{axuda_anonimizar,axuda_rexistro,axuda_chaveiro,rexistro}` e
   `pantalla_conversor.modo_revisar_axuda`. As demais `msx.*` quedan: son mensaxes de módulos do motor.
   Ao pasar desde o outro repo unha corrección que toque os textos, `git am` pode non aplicar: `--reject`.
+- `src/anonimizador/registry.py` (B3): o marcador `clave.chaveiro` declara o servizo do chaveiro (liña `Servizo:`)
+  e só se aceptan os da lista pechada `SERVIZOS_CHAVEIRO` (`anonimizador-xuridico`, `reductor-de-tokens`; un
+  marcador sen a liña é de `anonimizador-xuridico`); funcións `ler_marcador_chaveiro`, `texto_marcador_chaveiro` e
+  `ler_clave_existente`; parámetros `servizo_chaveiro` e `numero_minimo` de `RexistroCorrespondencias`. O mesmo
+  ficheiro, idéntico, no repo do Anonimizador: commit `de00e9f` (rama `claude/sad-bohr-5f9c94`).
+- `src/anonimizador/textos/es.json` e `gl.json` (B3): `msx.servizo_descoñecido` e `msx.rexistro_sen_clave` (tamén en
+  `de00e9f`) e, só aquí, `conversor.rexistro_copiado` e `conversor.rexistro_non_copiado`.
 
 ## Cambios fóra do motor respecto ao commit de orixe
 
@@ -104,4 +111,10 @@ src/anonimizador/titulos_pdf.py
   `test_reversion`. Reescritas sobre o motor, sen web: `test_revision_decisions`, `test_sesions_persistentes`,
   `test_zip_en_cartafol`, `test_rexistro_ubicacion_estable`. Nova: `test_arranque_conversor` (de
   `test_arranque_windows`).
+- Rexistro propio (B3): `rexistro_reductor.py` (novo: cartafol e servizo propios, migración que copia o rexistro
+  compartido e numeración desde 500001); `arranque_conversor.NOME_CARTAFOL` = `Reductor de tokens`;
+  `conversor.rexistro_por_defecto`, `cli_conversor`, `pantalla_conversor` e `templates/conversor.html` (aviso da
+  copia e erro sen anonimizar); comentarios e textos do desinstalador en `instalador-conversor.nsi`,
+  `Iniciar-Conversor.vbs` e `Iniciar-Conversor.command`. Probas: `test_migracion_rexistro` (nova),
+  `test_rexistro_ubicacion_estable`, `test_arranque_conversor` e `test_conversor` (`TestRexistroPorDefecto`).
 - `README.md`: provisional.

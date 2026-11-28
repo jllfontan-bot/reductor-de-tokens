@@ -40,7 +40,7 @@ import webbrowser
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import aforro_ia, conversor, idioma
+from . import aforro_ia, conversor, idioma, rexistro_reductor
 
 PREFERENCIA_MODO = "conversor_modo_anonimizado"
 MODOS = ("revisar", "automatico")
@@ -135,6 +135,7 @@ class Api:
         self._resposta = None
         self._modo = "revisar"
         self._rexistro = None
+        self._aviso_rexistro = None  # aviso de que se acaba de copiar o rexistro compartido (`rexistro_reductor`)
         self._avisos_revision = {}
         self._candidatos = {}  # (entrada, nome orixe) -> datos dun documento con fugas, ata acabar a súa entrada
         self._fugas = {}  # id -> _ConFugas: os documentos do resumo con botón «Revisar»
@@ -292,13 +293,13 @@ class Api:
     def _traballo(self, rutas: list, argumentos: dict) -> None:
         total = self._total = conversor.Resultado()
         anonimizar = self._anonimizar = argumentos["anonimizar"]
-        self._rexistro = None
+        self._rexistro = self._aviso_rexistro = None
         try:
             if anonimizar:
-                from .registry import RexistroCorrespondencias
-
-                # Coma a CLI e o anonimizador da Store: clave dun rexistro novo no chaveiro.
-                self._rexistro = RexistroCorrespondencias(self._cartafol_rexistro(), usar_chaveiro=self._usar_chaveiro)
+                # Coma a CLI: clave dun rexistro novo no chaveiro. A primeira vez
+                # cópiase o rexistro compartido e avísase no resumo.
+                self._rexistro, self._aviso_rexistro = rexistro_reductor.abrir(
+                    self._cartafol_rexistro(), usar_chaveiro=self._usar_chaveiro)
             for i, ruta in enumerate(rutas):
                 self._entrada_actual = i
 
@@ -329,6 +330,11 @@ class Api:
             self._candidatos.clear()
             self._ultimo_evento = "cancelado"
             self._emitir("cancelado", self._resumo(total, anonimizar))
+            return
+        except rexistro_reductor.MigracionFallida as e:
+            # Non se abriu o rexistro: non se converteu nada (converter sen anonimizar segue funcionando).
+            self._ultimo_evento = "erro"
+            self._emitir("erro", {"mensaxe": str(e), **self._resumo(total, anonimizar)})
             return
         except Exception as e:  # noqa: BLE001 -- que a pantalla o diga en vez de quedar parada
             self._recoller_parcial(e, total, rutas)
@@ -475,6 +481,7 @@ class Api:
         avisos = [{"nome": n, "avisos": a} for n, a in {**total.avisos, **self._avisos_revision}.items()]
         return {
             "anonimizado": anonimizar,
+            "aviso_rexistro": self._aviso_rexistro,
             "automatico": anonimizar and self._modo == "automatico",
             "saidas": total.saidas,
             "cartafoles": cartafoles,
@@ -565,8 +572,8 @@ def executar(rexistro_dir: str | None = None, usar_chaveiro: bool = True, oculta
 
 
 def main() -> None:
-    """Coma o anonimizador da Store: cartafol de traballo `Documentos/Anonimizador`
-    (o mesmo `preferencias.json` e o mesmo rexistro)."""
+    """Coma a Store (`arranque_conversor`): cartafol de traballo
+    `Documentos/Reductor de tokens` (o mesmo `preferencias.json` e o mesmo rexistro)."""
     from .arranque_conversor import NOME_CARTAFOL, cartafol_documentos
 
     datos = cartafol_documentos() / NOME_CARTAFOL
