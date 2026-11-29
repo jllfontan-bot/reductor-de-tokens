@@ -4,7 +4,7 @@
 
 *Este texto se aplica desde la versión 1.4.0. El de las versiones anteriores sigue en https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/condiciones-de-uso-reductor.md.*
 
-**Última actualización:** 28 de noviembre de 2026
+**Última actualización:** 29 de noviembre de 2026
 **Desarrollador:** José Luis López Fontán (desarrollador particular). Aplicación gratuita, sin ánimo de lucro.
 **Contacto:** jllfontan@gmail.com
 
@@ -20,9 +20,10 @@ El programa se ofrece gratis y «tal cual», sin garantía de ningún tipo, en l
 
 La conversión a Markdown es automática: puede perder o alterar parte del contenido (tablas complejas, texto reconocido por OCR, cabeceras y pies que quita la opción «Ahorro para IA») y no convierte lo que el documento guarda fuera del texto visible (metadatos, algunos comentarios, objetos incrustados). Antes de basarse en un `.md`, el usuario debe comprobar que recoge lo que necesita del original.
 
-En el modo anonimizado, la detección de datos personales es automática y **no garantiza encontrar todos los datos de un documento real**: puede dejar alguno sin tapar o tapar algo que no es un dato personal. Las presentaciones, páginas web y correos solo se convierten sin anonimizar. Al anonimizar una hoja de cálculo, el `.md` incluye también sus hojas, filas y columnas ocultas, ya anonimizadas. Por eso, antes de pasar a otra persona o a un servicio en línea un `.md` anonimizado, el usuario debe:
+En el modo anonimizado, la detección de datos personales es automática y **no garantiza encontrar todos los datos de un documento real**: puede dejar alguno sin tapar o tapar algo que no es un dato personal. Las presentaciones, páginas web y correos solo se convierten sin anonimizar. Por eso, antes de pasar a otra persona o a un servicio en línea un `.md` anonimizado, el usuario debe:
 
 - revisarlo, preferiblemente con el modo «Revisar cada documento antes de guardarlo»;
+- en las hojas de cálculo, revisar también lo que no se ve al abrir el original: el `.md` anonimizado **incluye las hojas, filas y columnas ocultas** (también las filas ocultas por un filtro), las celdas con texto que no se ve y que el programa reconoce como tal (por ejemplo, letra del color del fondo) y los comentarios de las celdas, que pasan por la misma detección automática y pueden conservar datos personales, por ejemplo fechas, importes u observaciones. Sin anonimizar, las hojas, filas y columnas ocultas y ese texto que no se ve se dejan fuera;
 - si ha usado el modo automático, tener en cuenta que los `.md` se guardan sin revisión humana (llevan «revisado: no») y revisarlos todos, empezando por los que el resumen final lista como «Documentos con posibles fugas»: que un documento no esté en esa lista no significa que no conserve ningún dato;
 - comprobar los avisos de posibles fugas, de efecto mosaico y de datos de categoría especial, que el programa no corrige por sí solo;
 - comprobar las personas que el programa deja sin anonimizar por su cargo público (jueces, magistrados, letrados de la Administración de Justicia y médicos forenses en el ejercicio de su función), porque esa exención se detecta automáticamente y puede equivocarse;
@@ -66,7 +67,7 @@ Cualquier cambio de estas condiciones se publicará en esta misma dirección, co
 
 *Este texto aplícase desde a versión 1.4.0. O das versións anteriores segue en https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/condiciones-de-uso-reductor.md.*
 
-**Última actualización:** 28 de novembro de 2026
+**Última actualización:** 29 de novembro de 2026
 **Desenvolvedor:** José Luis López Fontán (desenvolvedor particular). Aplicación gratuíta, sen ánimo de lucro.
 **Contacto:** jllfontan@gmail.com
 
@@ -82,9 +83,10 @@ O programa ofrécese gratis e «tal cal», sen garantía de ningún tipo, nos te
 
 A conversión a Markdown é automática: pode perder ou alterar parte do contido (táboas complexas, texto recoñecido por OCR, cabeceiras e pés que quita a opción «Aforro para IA») e non converte o que o documento garda fóra do texto visible (metadatos, algúns comentarios, obxectos incrustados). Antes de basearse nun `.md`, o usuario debe comprobar que recolle o que precisa do orixinal.
 
-No modo anonimizado, a detección de datos persoais é automática e **non garante atopar todos os datos dun documento real**: pode deixar algún sen tapar ou tapar algo que non é un dato persoal. As presentacións, páxinas web e correos só se converten sen anonimizar. Ao anonimizar unha folla de cálculo, o `.md` inclúe tamén as súas follas, filas e columnas agochadas, xa anonimizadas. Por iso, antes de lle pasar a outra persoa ou a un servizo en liña un `.md` anonimizado, o usuario debe:
+No modo anonimizado, a detección de datos persoais é automática e **non garante atopar todos os datos dun documento real**: pode deixar algún sen tapar ou tapar algo que non é un dato persoal. As presentacións, páxinas web e correos só se converten sen anonimizar. Por iso, antes de lle pasar a outra persoa ou a un servizo en liña un `.md` anonimizado, o usuario debe:
 
 - revisalo, preferiblemente co modo «Revisar cada documento antes de gardalo»;
+- nas follas de cálculo, revisar tamén o que non se ve ao abrir o orixinal: o `.md` anonimizado **inclúe as follas, filas e columnas agochadas** (tamén as filas agochadas por un filtro), as celas con texto que non se ve e que o programa recoñece como tal (por exemplo, letra da cor do fondo) e os comentarios das celas, que pasan pola mesma detección automática e poden conservar datos persoais, por exemplo datas, importes ou observacións. Sen anonimizar, as follas, filas e columnas agochadas e ese texto que non se ve quedan fóra;
 - se usou o modo automático, ter en conta que os `.md` se gardan sen revisión humana (levan «revisado: non») e revisalos todos, comezando polos que o resumo final lista como «Documentos con posibles fugas»: que un documento non estea nesa lista non significa que non conserve ningún dato;
 - comprobar os avisos de posibles fugas, de efecto mosaico e de datos de categoría especial, que o programa non corrixe por si só;
 - comprobar as persoas que o programa deixa sen anonimizar polo seu cargo público (xuíces, maxistrados, letrados da Administración de Xustiza e médicos forenses no exercicio da súa función), porque esa exención se detecta automaticamente e pode equivocarse;
