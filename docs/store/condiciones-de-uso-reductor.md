@@ -2,10 +2,9 @@
 
 *[Versión en galego más abajo.](#condicións-de-uso--reductor-de-tokens)*
 
-> **BORRADOR (28/11/2026) para la versión 1.4.0, sin publicar.** Pendiente de valoración jurídica y de
-> aprobación: no es un texto vigente y no sustituye al publicado para las versiones anteriores.
+*Este texto se aplica desde la versión 1.4.0. El de las versiones anteriores sigue en https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/condiciones-de-uso-reductor.md.*
 
-**Última actualización:** borrador del 28 de noviembre de 2026
+**Última actualización:** 28 de noviembre de 2026
 **Desarrollador:** José Luis López Fontán (desarrollador particular). Aplicación gratuita, sin ánimo de lucro.
 **Contacto:** jllfontan@gmail.com
 
@@ -65,10 +64,9 @@ Cualquier cambio de estas condiciones se publicará en esta misma dirección, co
 
 # Condicións de uso — Reductor de tokens
 
-> **BORRADOR (28/11/2026) para a versión 1.4.0, sen publicar.** Pendente de valoración xurídica e de
-> aprobación: non é un texto vixente e non substitúe ao publicado para as versións anteriores.
+*Este texto aplícase desde a versión 1.4.0. O das versións anteriores segue en https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/condiciones-de-uso-reductor.md.*
 
-**Última actualización:** borrador do 28 de novembro de 2026
+**Última actualización:** 28 de novembro de 2026
 **Desenvolvedor:** José Luis López Fontán (desenvolvedor particular). Aplicación gratuíta, sen ánimo de lucro.
 **Contacto:** jllfontan@gmail.com
 

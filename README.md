@@ -60,8 +60,8 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 
 - Empaquetado (Store, instalador de Windows e de Mac): [`instalador/README.md`](instalador/README.md).
 - Manual: [galego](docs/10-Manual-do-conversor.pdf) · [castelán](docs/es/10-Manual-del-conversor.pdf).
-- Ficha, política de privacidade e condicións de uso: `docs/store/` (as da 1.4.0 son un **borrador** pendente de
-  valoración xurídica).
+- Ficha, política de privacidade e condicións de uso: `docs/store/` (as da 1.4.0, valoradas e aprobadas o
+  29/11/2026).
 - Documentación técnica: [`docs/TECNICO.gl.md`](docs/TECNICO.gl.md). Procedencia do motor: [`MOTOR.md`](MOTOR.md).
 
 ## Licenza

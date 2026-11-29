@@ -2,10 +2,9 @@
 
 *[Versión en galego más abajo.](#política-de-privacidade--reductor-de-tokens-aplicación-de-escritorio)*
 
-> **BORRADOR (28/11/2026) para la versión 1.4.0, sin publicar.** Pendiente de valoración jurídica y de
-> aprobación: no es un texto vigente y no sustituye al publicado para las versiones anteriores.
+*Este texto se aplica desde la versión 1.4.0. El de las versiones anteriores sigue en https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/politica-privacidad-conversor.md.*
 
-**Última actualización:** borrador del 28 de noviembre de 2026
+**Última actualización:** 28 de noviembre de 2026
 **Desarrollador:** José Luis López Fontán (desarrollador particular). Aplicación gratuita y de código abierto (EUPL-1.2 o AGPL-3.0), sin ánimo de lucro.
 **Contacto:** jllfontan@gmail.com
 
@@ -41,13 +40,13 @@ La aplicación lee únicamente los archivos, carpetas y `.zip` que el usuario le
 - En la carpeta **`Documentos\Anonimizador`** del usuario:
   - `preferencias.json`: el idioma elegido y si el modo anonimizado revisa cada documento o es automático.
   - Solo si se usa el modo anonimizado, `datos_rexistro`: el **registro de correspondencias** entre cada código y la persona real y su **auditoría**, **cifrados**. Otra aplicación del mismo desarrollador instalada en el equipo puede usar esa misma carpeta y la misma clave, de modo que una persona reciba en ella el mismo código.
-- La **clave de cifrado** del registro, en el **Administrador de credenciales de Windows**, separada de lo que cifra.
-
-Si la carpeta Documentos del usuario se sincroniza con OneDrive u otro servicio en la nube, ese servicio copiará también estos archivos: lo hace el sistema, no la aplicación, y el registro viaja cifrado (la clave no está en esa carpeta).
-
-Estos datos **no se borran al desinstalar** la aplicación, a propósito: sin el registro ya no se podría saber a quién corresponde cada código. Para eliminarlos, el usuario puede borrar la carpeta `Documentos\Anonimizador` y, en el Administrador de credenciales de Windows (Credenciales de Windows), las entradas que llevan «anonimizador-xuridico» en el nombre.
+- La **clave de cifrado** del registro, en el **Administrador de credenciales de Windows**, separada de lo que cifra. Si no estuviera disponible (o en un registro antiguo que ya la guardaba así), la clave queda en un archivo `clave.key` dentro de la carpeta del registro: quien tenga entonces esa carpeta tiene también la clave.
 
 Para leer un `.zip`, y para preparar los `.csv` de las hojas grandes, el programa usa una carpeta temporal del sistema que borra al terminar. Si en una carpeta elegida hay un `.zip`, se abre también (solo ese nivel: un `.zip` dentro de otro no se abre, y una conversión descomprime como mucho 2 GiB), y sus `.md` se guardan en una carpeta `<nombre del zip>-md` a su lado.
+
+Si la carpeta Documentos del usuario se sincroniza con OneDrive u otro servicio en la nube, ese servicio copiará también estos archivos: lo hace el sistema, no la aplicación, y el registro viaja cifrado (la clave no está en esa carpeta, salvo en el caso del archivo `clave.key`).
+
+Estos datos **no se borran al desinstalar** la aplicación, a propósito: sin el registro ya no se podría saber a quién corresponde cada código. Para eliminarlos, el usuario puede borrar la carpeta `Documentos\Anonimizador` y, en el Administrador de credenciales de Windows (Credenciales de Windows), las entradas que llevan «anonimizador-xuridico» en el nombre. Esa carpeta y esas entradas son las mismas que usa la otra aplicación del mismo desarrollador, si está instalada: al borrarlas se eliminan también sus datos (su registro y sus preferencias), y ya no se podrá saber a quién corresponde cada código de los documentos anonimizados con cualquiera de las dos.
 
 ## Responsabilidad sobre los datos de los documentos
 
@@ -67,10 +66,9 @@ Cualquier cambio de esta política se publicará en esta misma dirección, con s
 
 # Política de privacidade — Reductor de tokens (aplicación de escritorio)
 
-> **BORRADOR (28/11/2026) para a versión 1.4.0, sen publicar.** Pendente de valoración xurídica e de
-> aprobación: non é un texto vixente e non substitúe ao publicado para as versións anteriores.
+*Este texto aplícase desde a versión 1.4.0. O das versións anteriores segue en https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/politica-privacidad-conversor.md.*
 
-**Última actualización:** borrador do 28 de novembro de 2026
+**Última actualización:** 28 de novembro de 2026
 **Desenvolvedor:** José Luis López Fontán (desenvolvedor particular). Aplicación gratuíta e de código aberto (EUPL-1.2 ou AGPL-3.0), sen ánimo de lucro.
 **Contacto:** jllfontan@gmail.com
 
@@ -106,13 +104,13 @@ A aplicación le unicamente os ficheiros, cartafoles e `.zip` que o usuario lle 
 - No cartafol **`Documentos\Anonimizador`** do usuario:
   - `preferencias.json`: o idioma escollido e se o modo anonimizado revisa cada documento ou é automático.
   - Só se se usa o modo anonimizado, `datos_rexistro`: o **rexistro de correspondencias** entre cada código e a persoa real e a súa **auditoría**, **cifrados**. Outra aplicación do mesmo desenvolvedor instalada no equipo pode usar ese mesmo cartafol e a mesma clave, de modo que unha persoa reciba nela o mesmo código.
-- A **clave de cifrado** do rexistro, no **Administrador de credenciais de Windows**, separada do que cifra.
-
-Se o cartafol Documentos do usuario se sincroniza con OneDrive ou outro servizo na nube, ese servizo copiará tamén estes ficheiros: faino o sistema, non a aplicación, e o rexistro viaxa cifrado (a clave non está nese cartafol).
-
-Estes datos **non se borran ao desinstalar** a aplicación, a propósito: sen o rexistro xa non se podería saber a quen corresponde cada código. Para eliminalos, o usuario pode borrar o cartafol `Documentos\Anonimizador` e, no Administrador de credenciais de Windows (Credenciais de Windows), as entradas que levan «anonimizador-xuridico» no nome.
+- A **clave de cifrado** do rexistro, no **Administrador de credenciais de Windows**, separada do que cifra. Se non estivese dispoñible (ou nun rexistro antigo que xa a gardaba así), a clave queda nun ficheiro `clave.key` dentro do cartafol do rexistro: quen teña entón ese cartafol ten tamén a clave.
 
 Para ler un `.zip`, e para preparar os `.csv` das follas grandes, o programa usa un cartafol temporal do sistema que borra ao rematar. Se nun cartafol escollido hai un `.zip`, ábrese tamén (só ese nivel: un `.zip` dentro doutro non se abre, e unha conversión descomprime como moito 2 GiB), e os seus `.md` gárdanse nun cartafol `<nome do zip>-md` ao seu carón.
+
+Se o cartafol Documentos do usuario se sincroniza con OneDrive ou outro servizo na nube, ese servizo copiará tamén estes ficheiros: faino o sistema, non a aplicación, e o rexistro viaxa cifrado (a clave non está nese cartafol, agás no caso do ficheiro `clave.key`).
+
+Estes datos **non se borran ao desinstalar** a aplicación, a propósito: sen o rexistro xa non se podería saber a quen corresponde cada código. Para eliminalos, o usuario pode borrar o cartafol `Documentos\Anonimizador` e, no Administrador de credenciais de Windows (Credenciais de Windows), as entradas que levan «anonimizador-xuridico» no nome. Ese cartafol e esas entradas son os mesmos que usa a outra aplicación do mesmo desenvolvedor, se está instalada: ao borralos elimínanse tamén os seus datos (o seu rexistro e as súas preferencias), e xa non se poderá saber a quen corresponde cada código dos documentos anonimizados con calquera das dúas.
 
 ## Responsabilidade sobre os datos dos documentos
 

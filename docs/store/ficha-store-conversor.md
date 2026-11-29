@@ -1,8 +1,5 @@
 # Ficha de la Microsoft Store — Reductor de tokens
 
-> **BORRADOR (28/11/2026) para la versión 1.4.0, sin publicar.** Pendiente de valoración jurídica y de
-> aprobación. No pegar en Partner Center hasta entonces.
-
 Textos para Partner Center (Store ID `9NMM4DRL6FCC`). Es una **aplicación propia**, con su ficha,
 su certificación y su clasificación IARC; no se presenta junto a ninguna otra. Idiomas del paquete: español (España, `es-ES`) y gallego (`gl-ES`), los
 dos declarados en `instalador/msix/AppxManifest-conversor.xml`, así que Partner Center pedirá una
@@ -15,12 +12,23 @@ ficha para cada uno.
    `JosLuisLpezFontn.ConversordearchivosparaIA`, `CN=D4ECC9E2-BE4E-46B0-A68D-EF12B55919C3`,
    «José Luis López Fontán»; PFN `JosLuisLpezFontn.ConversordearchivosparaIA_90j83w49ny88e`.
 2. Las tres URL de abajo (repositorio propio) **todavía no existen**: crear el repositorio público con el código
-   fuente y comprobar que abren **antes** de distribuir el paquete o enviar la ficha (EUPL).
+   fuente y comprobar que abren **antes** de distribuir el paquete o enviar la ficha (AGPL-3.0 §6, por PyMuPDF;
+   la ficha y «Acerca de» lo prometen).
 3. Compilar el paquete con el workflow «Paquete MSIX (Microsoft Store)» (etiqueta `msix-v1.4.0`) y probar en
    Windows la copia firmada de prueba, actualizando desde la 1.3.0 con un registro ya usado: las personas
    registradas conservan su código.
-4. Falta el texto de «Novedades» de la 1.4.0 (es y gl): abajo siguen las publicadas con la 1.3.0.
-5. Subir `Reductor-de-tokens-1.4.0.0-x64.msix` (artefacto `paquete-msix-store`).
+4. Subir `Reductor-de-tokens-1.4.0.0-x64.msix` (artefacto `paquete-msix-store`).
+5. Al publicar, poner la nota de remisión al principio de las dos URL antiguas (repo `anonimizador-juridico`,
+   `main`, `docs/store/politica-privacidad-conversor.md` y `condiciones-de-uso-reductor.md`, es y gl), con permiso
+   para subirla:
+   - (es) «*Desde la versión 1.4.0, la política de privacidad vigente del Reductor de tokens está en
+     https://github.com/jllfontan-bot/reductor-de-tokens/blob/main/docs/store/politica-privacidad-conversor.md. Este
+     texto sigue aplicándose a las versiones hasta la 1.3.0.*» (en las condiciones: «las condiciones de uso vigentes
+     del Reductor de tokens están en …/condiciones-de-uso-reductor.md»).
+   - (gl) «*Desde a versión 1.4.0, a política de privacidade vixente do Reductor de tokens está en
+     https://github.com/jllfontan-bot/reductor-de-tokens/blob/main/docs/store/politica-privacidad-conversor.md. Este
+     texto segue aplicándose ás versións ata a 1.3.0.*» (nas condicións: «as condicións de uso vixentes do Reductor de
+     tokens están en …/condiciones-de-uso-reductor.md»).
 
 ## Pricing and availability
 - Precio: **Gratis**. Sin compras dentro de la aplicación.
@@ -32,7 +40,7 @@ ficha para cada uno.
   cualquier documento, pero el modo anonimizado está pensado para despachos).
 - URL de la política de privacidad:
   `https://github.com/jllfontan-bot/reductor-de-tokens/blob/main/docs/store/politica-privacidad-conversor.md`
-- Condiciones de uso propias del Reductor (es y gl en el mismo archivo; las de la 1.4.0, pendientes de aprobación):
+- Condiciones de uso propias del Reductor (es y gl en el mismo archivo; las de la 1.4.0, aprobadas el 29/11/2026):
   `https://github.com/jllfontan-bot/reductor-de-tokens/blob/main/docs/store/condiciones-de-uso-reductor.md`
 - Sitio web: https://github.com/jllfontan-bot/reductor-de-tokens
 - Contacto de soporte: jllfontan@gmail.com
@@ -84,12 +92,11 @@ Interfaz en castellano o gallego. Software libre con doble licencia, a tu elecci
 
 Desarrollado con la ayuda de Claude, la inteligencia artificial de Anthropic. El programa no está afiliado a Anthropic. Claude y Anthropic son marcas de Anthropic, PBC.
 
-**Novedades de esta versión (1.3.0):**
+**Novedades de esta versión (1.4.0):**
+El código fuente del Reductor de tokens está ahora en su propio repositorio (enlace en «Acerca de»), donde también están su política de privacidad y sus condiciones de uso. Al convertir hojas de cálculo anonimizando, los avisos dicen ahora con claridad que el contenido oculto (hojas, filas o columnas) y las filas que ocultaba un filtro van a la vista en el .md, anonimizados. Las personas ya registradas conservan su código. Revisa siempre el resultado: ninguna detección automática lo encuentra todo.
+
+**Novedades de la versión 1.3.0:**
 Las hojas de cálculo (.xlsx, .ods, .csv) ahora también se convierten anonimizando, celda a celda. Sus hojas, filas y columnas ocultas van entonces al .md, anonimizadas, y el programa avisa de lo principal que no pasa al .md (gráficos, imágenes, enlaces…). Al anonimizar, una hoja grande va entera al .md, sin .csv aparte. En el modo anonimizado también se tapa el nombre de usuario en las rutas de archivo (C:\Users\…). Las notas al pie y finales, los cuadros de texto y los controles de contenido de los .docx, que antes no pasaban al .md, ahora sí pasan (al anonimizar, anonimizados). Revisa siempre el resultado: ninguna detección automática lo encuentra todo.
-
-**Novedades de la versión 1.2.0:**
-Un .zip dentro de una carpeta también se convierte (solo ese nivel, hasta 2 GiB descomprimidos por conversión), y sus .md quedan en una carpeta «<nombre>-md» a su lado. En modo anonimizado automático la conversión ya no se detiene: al final verás los documentos con posibles fugas y podrás revisarlos uno a uno con el botón «Revisar». Correcciones en la detección de datos personales (por ejemplo, en las tablas de titulares del Catastro).
-
 **Características del producto** (hasta 20, una por línea):
 - Convierte a Markdown (.md) en tu ordenador: nada sale a internet
 - PDF (también escaneados), .docx, .odt, .txt e imágenes
@@ -157,12 +164,11 @@ Interface en castelán ou galego. Software libre con dobre licenza, á túa esco
 
 Desenvolvido coa axuda de Claude, a intelixencia artificial de Anthropic. O programa non está afiliado a Anthropic. Claude e Anthropic son marcas de Anthropic, PBC.
 
-**Novidades desta versión (1.3.0):**
+**Novidades desta versión (1.4.0):**
+O código fonte do Reductor de tokens está agora no seu propio repositorio (ligazón en «Acerca de»), onde tamén están a súa política de privacidade e as súas condicións de uso. Ao converter follas de cálculo anonimizando, os avisos din agora con claridade que o contido agochado (follas, filas ou columnas) e as filas que agochaba un filtro van á vista no .md, anonimizados. As persoas xa rexistradas conservan o seu código. Revisa sempre o resultado: ningunha detección automática o atopa todo.
+
+**Novidades da versión 1.3.0:**
 As follas de cálculo (.xlsx, .ods, .csv) agora tamén se converten anonimizando, cela a cela. As súas follas, filas e columnas agochadas van entón ao .md, anonimizadas, e o programa avisa do principal que non pasa ao .md (gráficos, imaxes, ligazóns…). Ao anonimizar, unha folla grande vai enteira ao .md, sen .csv á parte. No modo anonimizado tamén se tapa o nome de usuario nas rutas de ficheiro (C:\Users\…). As notas ao pé e finais, os cadros de texto e os controis de contido dos .docx, que antes non pasaban ao .md, agora si pasan (ao anonimizar, anonimizados). Revisa sempre o resultado: ningunha detección automática o atopa todo.
-
-**Novidades da versión 1.2.0:**
-Un .zip dentro dun cartafol tamén se converte (só ese nivel, ata 2 GiB descomprimidos por conversión), e os seus .md quedan nun cartafol «<nome>-md» ao seu carón. En modo anonimizado automático a conversión xa non se detén: ao final verás os documentos con posibles fugas e poderás revisalos un a un co botón «Revisar». Correccións na detección de datos persoais (por exemplo, nas táboas de titulares do Catastro).
-
 **Características do produto** (ata 20, unha por liña):
 - Converte a Markdown (.md) no teu ordenador: nada sae a internet
 - PDF (tamén escaneados), .docx, .odt, .txt e imaxes

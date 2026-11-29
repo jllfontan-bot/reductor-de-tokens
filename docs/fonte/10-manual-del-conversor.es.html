@@ -133,7 +133,7 @@ PERSONA_000001, con DNI PERSONA_000001 y teléfono [TELÉFONO], vecina de Lugo, 
 <h2 class="sec">08 · Privacidad y datos que guarda</h2>
 <ul>
   <li>Todo se hace en el ordenador: ni los documentos ni los <code>.md</code> salen a internet, y el programa no abre ningún puerto.</li>
-  <li>En <code>Documentos\Anonimizador</code> se guarda <code>preferencias.json</code> (idioma y modo de revisión) y, solo si conviertes anonimizando, el registro cifrado <code>datos_rexistro</code>, con la clave en el Administrador de credenciales de Windows. Nada de eso se borra al desinstalar: sin el registro no se podría saber a quién corresponde cada código.</li>
+  <li>En <code>Documentos\Anonimizador</code> (la misma carpeta que usa otra aplicación del mismo desarrollador, si la tienes instalada) se guarda <code>preferencias.json</code> (idioma y modo de revisión) y, solo si conviertes anonimizando, el registro cifrado <code>datos_rexistro</code>, con la clave en el Administrador de credenciales de Windows (si no estuviera disponible, en un archivo <code>clave.key</code> dentro del registro: quien tenga la carpeta tiene también la clave). Nada de eso se borra al desinstalar: sin el registro no se podría saber a quién corresponde cada código. Si borras la carpeta, borras también los datos de la otra aplicación.</li>
   <li>El enlace <strong>«Acerca de»</strong>, abajo, muestra la versión, la autoría, la doble licencia (EUPL v1.2 o AGPL-3.0, con los textos completos) y el enlace al código fuente.</li>
 </ul>
 <figure><img src="img/es/conversor/acerca.png" alt="Acerca de" style="max-width:340px"><figcaption>«Acerca de»: versión, licencias, autoría y código fuente.</figcaption></figure>
@@ -148,6 +148,7 @@ PERSONA_000001, con DNI PERSONA_000001 y teléfono [TELÉFONO], vecina de Lugo, 
     <tr><td>¿El programa lee los .md que ya generó?</td><td>No: los <code>.md</code> de otras conversiones y los documentos ya anonimizados (<code>.anonimizado</code>) quedan fuera, listados como «resultado de una conversión o anonimización anterior».</td></tr>
     <tr><td>¿Los adjuntos de un correo se convierten?</td><td>No: el <code>.md</code> del correo lista los adjuntos con su nombre y tamaño, y un aviso te recuerda guardarlos y convertirlos aparte.</td></tr>
     <tr><td>¿Puedo cambiar el idioma?</td><td>Sí, con los botones «Galego | Español» de arriba a la derecha. Se recuerda al cerrar el programa y cambia también las etiquetas de la cabecera de los .md.</td></tr>
+    <tr><td>El programa dice que el registro lo guardó una versión más nueva. ¿Qué hago?</td><td>Actualiza el programa desde la Microsoft Store. Pasa si la otra aplicación que comparte el registro es de una versión más nueva y lo guardó con un formato que esta versión no conoce: para no estropearlo, esta versión no lo abre (ni lo lee ni lo cambia) y el registro queda intacto. Mientras tanto puedes convertir sin anonimizar.</td></tr>
   </tbody>
 </table>
 
