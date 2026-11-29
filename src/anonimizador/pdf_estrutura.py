@@ -43,7 +43,7 @@ import fitz  # PyMuPDF
 import numpy as np
 import pytesseract
 
-from . import sen_consola, taboas_pdf
+from . import idioma, sen_consola, taboas_pdf
 
 # Sen consolas que parpadeen en Windows (ver `sen_consola.py`).
 sen_consola.aplicar()
@@ -905,6 +905,39 @@ def _extraer_paxina(pagina: "fitz.Page") -> _PaxinaPdf:
     return _PaxinaPdf(texto=texto, palabras=palabras)
 
 
+def _e_estrutura_rota(erro: Exception) -> bool:
+    """Erro de MuPDF por un PDF coa estrutura estragada (formato, sintaxe ou
+    unha referencia a un obxecto que non existe). Segundo por onde saia, chega
+    coma excepción de MuPDF, `RuntimeError` ou `ValueError`. Os demais erros
+    (memoria, PDF con contrasinal...) non son isto."""
+    if isinstance(erro, (fitz.mupdf.FzErrorFormat, fitz.mupdf.FzErrorSyntax)):
+        return True
+    return isinstance(erro, (RuntimeError, ValueError)) and str(erro).startswith(("code=7:", "code=8:", "bad xref"))
+
+
+def _abrir_e_preparar(ruta: str) -> tuple:
+    """O PDF de `ruta`, xa pasado por `_preparar_documento`. Se non é un PDF
+    de verdade ou está estragado, `fitz.FileDataError`, co aviso de ficheiro
+    danado no idioma do programa. Unha imaxe, un SVG ou un HTML renomeados a
+    `.pdf` PyMuPDF ábreos igual, como documento NON PDF, e o programa
+    pechábase enteiro cun fallo de segmento ao ler os obxectos PDF dunha
+    páxina (`_redactar_fora_do_cropbox`): hai que comprobalo ANTES."""
+    # Enteiro en memoria: cun PDF aberto dende disco, Windows non deixa
+    # mover nin borrar o orixinal mentres o contexto siga vivo (un ciclo
+    # de referencias alóngao ata que pasa o recolledor de lixo).
+    with open(ruta, "rb") as ficheiro:
+        datos = ficheiro.read()
+    try:
+        documento = fitz.open(stream=datos, filetype="pdf")
+        if not documento.is_pdf or not len(documento):  # un PDF estragado pode abrirse sen ningunha páxina
+            raise fitz.FileDataError(idioma.t("web.ficheiro_danado"))
+        return _preparar_documento(documento)
+    except Exception as e:
+        if _e_estrutura_rota(e):
+            raise fitz.FileDataError(idioma.t("web.ficheiro_danado")) from e  # a causa queda no log
+        raise
+
+
 def cargar_pdf_estruturado(ruta: str | None, documento: "fitz.Document | None" = None) -> tuple:
     """Devolve (texto_conxunto, contexto). `contexto["paxinas"]` garda,
     para cada páxina, o seu texto e as posicións exactas de cada palabra
@@ -913,13 +946,7 @@ def cargar_pdf_estruturado(ruta: str | None, documento: "fitz.Document | None" =
     pásase por `_preparar_documento` (contido oculto, anotacións,
     formularios, sinaturas -- ver alí). `documento` (en vez de `ruta`): un
     PDF xa aberto en memoria, ex. o que `imaxes.py` constrúe dunha imaxe."""
-    if documento is None:
-        # Enteiro en memoria: cun PDF aberto dende disco, Windows non deixa
-        # mover nin borrar o orixinal mentres o contexto siga vivo (un ciclo
-        # de referencias alóngao ata que pasa o recolledor de lixo).
-        with open(ruta, "rb") as ficheiro:
-            documento = fitz.open(stream=ficheiro.read(), filetype="pdf")
-    documento, sinaturas = _preparar_documento(documento)
+    documento, sinaturas = _abrir_e_preparar(ruta) if documento is None else _preparar_documento(documento)
     paxinas = []
     papeis_herdados = None  # papeis das columnas dunha táboa que pode continuar
     filas = 0
