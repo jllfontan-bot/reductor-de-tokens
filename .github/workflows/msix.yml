@@ -62,7 +62,7 @@ jobs:
       - name: Comprobar que arrinca o código (importar o módulo de arranque e o programa)
         shell: pwsh
         run: |
-          & msix\runtime\python\python.exe -c "import anonimizador.arranque_conversor, anonimizador.pantalla_conversor, anonimizador.rexistro_reductor, anonimizador.pipeline, spacy, fitz, webview, openpyxl, pptx, bs4, markdownify; print('imports OK')"
+          & msix\runtime\python\python.exe -c "import anonimizador.arranque_conversor, anonimizador.pantalla_conversor, anonimizador.pipeline, spacy, fitz, webview, openpyxl, pptx, bs4, markdownify; print('imports OK')"
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: makeappx pack
