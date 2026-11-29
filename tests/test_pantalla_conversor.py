@@ -551,6 +551,37 @@ class TestAnonimizando(_Base):
         self.assertEqual(datos["fugas_docs"], [])
 
 
+class TestErrosNaPantalla(_Base):
+    """O rexistro lanza as mensaxes en galego: á pantalla van no idioma
+    escollido e sen o nome da excepción diante."""
+
+    def setUp(self):
+        super().setUp()
+        entorno = mock.patch.dict(os.environ, {"ANONIMIZADOR_IDIOMA": "es"})
+        entorno.start()
+        self.addCleanup(entorno.stop)
+        self.erro = RuntimeError(idioma.t("msx.rexistro_formato_novo", "gl", formato=2))
+        self.agardada = idioma.t("msx.rexistro_formato_novo", "es", formato=2)
+
+    def _converter_con_erro(self, erro: Exception) -> str:
+        ficheiro = _docx(self.dir / "escrito.docx")
+        with mock.patch.object(conversor, "converter", side_effect=erro):
+            self.assertNotIn("erro", self.api.converter({"rutas": [str(ficheiro)]}))
+            return self._agardar("erro")["mensaxe"]
+
+    def test_erro_ao_converter(self):
+        self.assertEqual(self._converter_con_erro(self.erro), self.agardada)
+
+    def test_erro_ao_confirmar_unha_revision_despois(self):
+        self.api._revision_despois = mock.Mock()
+        with mock.patch.object(self.api, "_aplicar_decisions", side_effect=self.erro):
+            resposta = self.api.confirmar_revision({"anonimizar": [], "fragmentos": ""})
+        self.assertEqual(resposta, {"erro": self.agardada})
+
+    def test_erro_sen_mensaxe_di_polo_menos_o_tipo(self):
+        self.assertEqual(self._converter_con_erro(MemoryError()), "MemoryError")
+
+
 class TestXanelaSenServidor(unittest.TestCase):
     def test_carga_o_html_directamente_sen_servidor(self):
         """`html=` (nunca unha URL nin un ficheiro local) e `http_server=False`:

@@ -334,8 +334,7 @@ class Api:
             self._recoller_parcial(e, total, rutas)
             self._candidatos.clear()
             self._ultimo_evento = "erro"
-            self._emitir("erro", {"mensaxe": idioma.traducir_mensaxe(f"{type(e).__name__}: {e}"),
-                                  **self._resumo(total, anonimizar)})
+            self._emitir("erro", {"mensaxe": _mensaxe_de_erro(e), **self._resumo(total, anonimizar)})
             return
         self._ultimo_evento = "rematado"
         self._emitir("rematado", self._resumo(total, anonimizar))
@@ -422,7 +421,7 @@ class Api:
             antigas, novas = conversor.substituir_revisado(
                 doc.resultado, doc.orixe, texto_final, substitucions, doc.contexto)
         except Exception as e:  # noqa: BLE001 -- que a pantalla o diga e deixe volver intentalo
-            return {"erro": idioma.traducir_mensaxe(f"{type(e).__name__}: {e}")}
+            return {"erro": _mensaxe_de_erro(e)}
         total = self._total
         restantes = [s for s in total.saidas if s not in antigas]
         total.saidas = restantes + [s for s in novas if s not in restantes]
@@ -488,6 +487,11 @@ class Api:
                                       for r in d.informe.get("risco_residual", []) if r["confianza"] == "alta"]}
                            for i, d in self._fugas.items()],
         }
+
+
+def _mensaxe_de_erro(erro: Exception) -> str:
+    """A mensaxe no idioma escollido; o nome da excepción só se non trae texto."""
+    return idioma.traducir_mensaxe(str(erro)) or type(erro).__name__
 
 
 @dataclass

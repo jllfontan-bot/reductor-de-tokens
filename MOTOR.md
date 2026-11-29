@@ -87,6 +87,12 @@ src/anonimizador/titulos_pdf.py
   Mesmo ficheiro no Anonimizador 1.2.0: commit `e571d71` (rama `claude/envio-partner-center-91ddbe`).
 - `src/anonimizador/textos/es.json` e `gl.json` (B3): `msx.servizo_descoñecido` e `msx.rexistro_sen_clave` (tamén en
   `e571d71`); `msx.rexistro_formato_novo` (número de formato, D7).
+- `src/anonimizador/pdf_estrutura.py` e `tests/test_pdf_estrutura.py` (C2): corrección `846627d` do repo do
+  Anonimizador (xa en `main`): `cargar_pdf_estruturado` le o PDF enteiro en memoria para que Windows non deixe
+  bloqueado o orixinal. Das probas novas pasan as dúas do motor; a da interface web non se trae.
+- Revisado o 29/11 con `git log fbfd6ae..main -- src tests` no outro repo (`main` en `51420c4`): `846627d`,
+  `e571d71` e `6f1437b` (número de formato, xa en `main`). O código dos tres está aquí; de `e571d71` non se trae
+  `tests/test_servizo_chaveiro.py` (proba a reversión desde o Anonimizador, descartada por D6).
 
 ## Contrato do rexistro (D6)
 
@@ -142,3 +148,6 @@ anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
   spaCy impórtao sen declaralo e antes só chegaba con Flask. `README.md`, `AVISOS-TERCEIROS.md`,
   `instalador/README.md` e `docs/TECNICO.gl.md` do Reductor; ficha, política e condicións da 1.4.0 como borrador;
   manual, capturas (sen rutas do equipo) e PDF.
+- `pantalla_conversor.py` (C2): os erros ao converter e ao confirmar unha revisión van á pantalla no idioma
+  escollido e sen o nome da excepción diante (só se amosa se a excepción non trae texto). Proba:
+  `test_pantalla_conversor.TestErrosNaPantalla`. No repo do Anonimizador non se cambiou nesta fase.
