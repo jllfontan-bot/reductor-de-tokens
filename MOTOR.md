@@ -116,6 +116,10 @@ anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
   subir o formato ten que contar con que aínda poidan estar instaladas. Proba: `test_formato_rexistro.py`, igual
   nos dous repos.
 
+- `src/anonimizador/pdf_estrutura.py` e `tests/test_pdf_fugas_criticas.py` (30/11/2026, 1.4.1): fuga coas
+  palabras convertidas nun só camiño; commit de orixe `50ab3fd` do repo do Anonimizador
+  (`fuga-trazos-vectoriais`). No Reductor non saían datos: faltaba ese texto no `.md`.
+
 ## Cambios fóra do motor respecto ao commit de orixe
 
 - `arranque_conversor.py`: arranque propio; leva `NOME_CARTAFOL`, `raiz_instalacion`, `cartafol_documentos` e

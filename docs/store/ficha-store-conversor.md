@@ -11,24 +11,11 @@ ficha para cada uno.
 1. Identidad del paquete (*Product identity* de Partner Center), ya en el manifiesto:
    `JosLuisLpezFontn.ConversordearchivosparaIA`, `CN=D4ECC9E2-BE4E-46B0-A68D-EF12B55919C3`,
    «José Luis López Fontán»; PFN `JosLuisLpezFontn.ConversordearchivosparaIA_90j83w49ny88e`.
-2. Las tres URL de abajo (repositorio propio) **todavía no existen**: crear el repositorio público con el código
-   fuente y comprobar que abren **antes** de distribuir el paquete o enviar la ficha (AGPL-3.0 §6, por PyMuPDF;
-   la ficha y «Acerca de» lo prometen).
-3. Compilar el paquete con el workflow «Paquete MSIX (Microsoft Store)» (etiqueta `msix-v1.4.0`) y probar en
-   Windows la copia firmada de prueba, actualizando desde la 1.3.0 con un registro ya usado: las personas
-   registradas conservan su código.
-4. Subir `Reductor-de-tokens-1.4.0.0-x64.msix` (artefacto `paquete-msix-store`).
-5. Al publicar, poner la nota de remisión al principio de las dos URL antiguas (repo `anonimizador-juridico`,
-   `main`, `docs/store/politica-privacidad-conversor.md` y `condiciones-de-uso-reductor.md`, es y gl), con permiso
-   para subirla:
-   - (es) «*Desde la versión 1.4.0, la política de privacidad vigente del Reductor de tokens está en
-     https://github.com/jllfontan-bot/reductor-de-tokens/blob/main/docs/store/politica-privacidad-conversor.md. Este
-     texto sigue aplicándose a las versiones hasta la 1.3.0.*» (en las condiciones: «las condiciones de uso vigentes
-     del Reductor de tokens están en …/condiciones-de-uso-reductor.md»).
-   - (gl) «*Desde a versión 1.4.0, a política de privacidade vixente do Reductor de tokens está en
-     https://github.com/jllfontan-bot/reductor-de-tokens/blob/main/docs/store/politica-privacidad-conversor.md. Este
-     texto segue aplicándose ás versións ata a 1.3.0.*» (nas condicións: «as condicións de uso vixentes do Reductor de
-     tokens están en …/condiciones-de-uso-reductor.md»).
+2. Las URL de abajo (repositorio propio) tienen que abrir y el código fuente de esta versión estar en `main`
+   **antes** de distribuir el paquete o enviar la ficha (AGPL-3.0 §6, por PyMuPDF).
+3. Compilar el paquete con el workflow «Paquete MSIX (Microsoft Store)» (etiqueta `msix-v1.4.1`) y probar en
+   Windows la copia firmada de prueba, actualizando desde la 1.4.0 con un registro ya usado.
+4. Subir `Reductor-de-tokens-1.4.1.0-x64.msix` (artefacto `paquete-msix-store`).
 
 ## Pricing and availability
 - Precio: **Gratis**. Sin compras dentro de la aplicación.
@@ -92,7 +79,10 @@ Interfaz en castellano o gallego. Software libre con doble licencia, a tu elecci
 
 Desarrollado con la ayuda de Claude, la inteligencia artificial de Anthropic. El programa no está afiliado a Anthropic. Claude y Anthropic son marcas de Anthropic, PBC.
 
-**Novedades de esta versión (1.4.0):**
+**Novedades de esta versión (1.4.1):**
+Corrección importante en PDF: en los documentos cuyas letras están dibujadas como trazos (por ejemplo, algunos certificados, diplomas o documentos de diseño) y que además tienen algo de texto normal, parte del contenido podía faltar en el .md sin ningún aviso. Ahora ese texto se lee con reconocimiento de texto (OCR) y, si conviertes anonimizando, se anonimiza como el resto. Si convertiste archivos PDF de ese tipo con una versión anterior, vuelve a convertirlos. El reconocimiento de texto puede no leer algunos rótulos o titulares: revisa siempre el resultado, ninguna detección automática lo encuentra todo.
+
+**Novedades de la versión 1.4.0:**
 El código fuente, la política de privacidad y las condiciones de uso están ahora en un repositorio propio (enlace en «Acerca de»). En las hojas de cálculo, el texto que no se ve (por ejemplo, letra del color del fondo o celdas tapadas) cuenta ahora como contenido oculto: sin anonimizar queda fuera del .md y, anonimizando, se incluye y el programa avisa. Un archivo .pdf que no es un PDF ya no cierra el programa. En castellano, los errores del registro ya no aparecen en gallego. Las personas ya registradas conservan su código. Revisa siempre el resultado: ninguna detección automática lo encuentra todo.
 
 **Novedades de la versión 1.3.0:**
@@ -164,7 +154,10 @@ Interface en castelán ou galego. Software libre con dobre licenza, á túa esco
 
 Desenvolvido coa axuda de Claude, a intelixencia artificial de Anthropic. O programa non está afiliado a Anthropic. Claude e Anthropic son marcas de Anthropic, PBC.
 
-**Novidades desta versión (1.4.0):**
+**Novidades desta versión (1.4.1):**
+Corrección importante en PDF: nos documentos coas letras debuxadas como trazos (por exemplo, algúns certificados, diplomas ou documentos de deseño) e que ademais teñen algo de texto normal, parte do contido podía faltar no .md sen ningún aviso. Agora ese texto lese con recoñecemento de texto (OCR) e, se convertes anonimizando, anonimízase coma o resto. Se converteches ficheiros PDF dese tipo cunha versión anterior, volve convertelos. O recoñecemento de texto pode non ler algúns rótulos ou titulares: revisa sempre o resultado, ningunha detección automática o atopa todo.
+
+**Novidades da versión 1.4.0:**
 O código fonte, a política de privacidade e as condicións de uso están agora nun repositorio propio (ligazón en «Acerca de»). Nas follas de cálculo, o texto que non se ve (por exemplo, letra da cor do fondo ou celas tapadas) conta agora como contido agochado: sen anonimizar queda fóra do .md e, anonimizando, inclúese e o programa avisa. Un ficheiro .pdf que non é un PDF xa non pecha o programa. En castelán, os erros do rexistro xa non aparecen en galego. As persoas xa rexistradas conservan o seu código. Revisa sempre o resultado: ningunha detección automática o atopa todo.
 
 **Novidades da versión 1.3.0:**

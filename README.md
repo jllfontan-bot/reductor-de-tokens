@@ -3,8 +3,8 @@
 Converte documentos a Markdown (`.md`), no propio equipo, para gastar menos tokens ao usalos cunha intelixencia
 artificial. Opcionalmente anonimízaos antes. O programa non envía nada fóra do equipo nin abre ningún porto.
 
-Está na Microsoft Store (Store ID `9NMM4DRL6FCC`). As versións ata a 1.3.0 saen doutro repositorio; a **1.4.0**,
-a primeira deste, aínda non está publicada.
+Está na Microsoft Store (Store ID `9NMM4DRL6FCC`). As versións ata a 1.3.0 saíron doutro repositorio; dende a
+**1.4.0** saen deste.
 
 ## Que converte
 
