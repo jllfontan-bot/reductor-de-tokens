@@ -62,6 +62,7 @@ src/anonimizador/registry.py
 src/anonimizador/resolution.py
 src/anonimizador/risco_residual.py
 src/anonimizador/sen_consola.py
+src/anonimizador/sinaturas_manuscritas.py
 src/anonimizador/taboas_pdf.py
 src/anonimizador/temporales.py
 src/anonimizador/textos/es.json
@@ -119,6 +120,9 @@ anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
 - `src/anonimizador/pdf_estrutura.py` e `tests/test_pdf_fugas_criticas.py` (30/11/2026, 1.4.1): fuga coas
   palabras convertidas nun só camiño; commit de orixe `50ab3fd` do repo do Anonimizador
   (`fuga-trazos-vectoriais`). No Reductor non saían datos: faltaba ese texto no `.md`.
+- `pdf_estrutura.py`, `sinaturas_manuscritas.py` (novo) e as súas probas (30/11/2026): segunda pasada de OCR
+  (`99e73f8`), que si afecta ao `.md`, e sinaturas manuscritas (`19b3998`), que só actúa ao gardar un PDF: o
+  Reductor non escribe PDF e tráese para que o motor non diverxa.
 
 ## Cambios fóra do motor respecto ao commit de orixe
 
