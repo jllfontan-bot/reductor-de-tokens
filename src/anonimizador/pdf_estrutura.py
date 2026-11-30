@@ -501,19 +501,88 @@ def progreso_paxinas(callback):
         _PROGRESO_PAXINAS.reset(token)
 
 
-def _ocr_do_render(pagina: "fitz.Page", matriz: "fitz.Matrix", clip) -> tuple:
-    pix = pagina.get_pixmap(matrix=matriz, clip=clip)
-    if pix.width < 2 or pix.height < 2:
-        return None, None
+# Segunda pasada (30/11/2026) nas páxinas con palabras debuxadas: con
+# `--psm 6` algúns titulares de certificado quedaban sen ler (un nome
+# impreso igual escaparíase). `--psm 11` busca texto solto por toda a imaxe.
+_CONFIG_SEGUNDA_PASADA = "--oem 1 --psm 11"
+
+
+def _ler_render(pix: "fitz.Pixmap", config: str) -> dict:
     imaxe_proc = _preprocesar(Image.frombytes("RGB", (pix.width, pix.height), pix.samples))
-    return pix, pytesseract.image_to_data(
-        imaxe_proc, lang=_idioma_dispoñible(), config=_CONFIG_TESSERACT,
+    return pytesseract.image_to_data(
+        imaxe_proc, lang=_idioma_dispoñible(), config=config,
         output_type=Output.DICT, timeout=_TIMEOUT_OCR_PAXINA,
     )
 
 
+def _ocr_do_render(pagina: "fitz.Page", matriz: "fitz.Matrix", clip) -> tuple:
+    pix = pagina.get_pixmap(matrix=matriz, clip=clip)
+    if pix.width < 2 or pix.height < 2:
+        return None, None
+    return pix, _ler_render(pix, _CONFIG_TESSERACT)
+
+
+def _items_de_datos(pagina: "fitz.Page", pix: "fitz.Pixmap", matriz: "fitz.Matrix", datos: dict,
+                    rotacion: int, bloque: tuple, confianza_minima: float) -> list:
+    """[(item, confianza)] a partir da saída de `image_to_data`."""
+    items = []
+    for i in range(len(datos["text"])):
+        texto = datos["text"][i].strip()
+        if not texto:
+            continue
+        try:
+            confianza = float(datos["conf"][i])
+        except (TypeError, ValueError):
+            confianza = None
+        if confianza is not None and confianza < confianza_minima:
+            continue
+        x0px, y0px = datos["left"][i], datos["top"][i]
+        x1px, y1px = x0px + datos["width"][i], y0px + datos["height"][i]
+        rect = _rect_pixmap_a_paxina(pagina, pix, matriz, x0px, y0px, x1px, y1px)
+        item = (
+            texto, (*bloque, datos["block_num"][i]),
+            f"{datos['par_num'][i]}-{datos['line_num'][i]}", tuple(rect), rotacion,
+        )
+        items.append((item, confianza))
+    return items
+
+
+def _engadir_segunda_pasada(primeira: list, segunda: list) -> list:
+    """Xunta as dúas lecturas ([(item, confianza)]). Da segunda só entran as
+    liñas con algunha palabra que a primeira non lera con confianza, e entran
+    ENTEIRAS (un nome lido a medias partiríase en dous anacos); as palabras
+    da primeira que esa liña repite quítanse."""
+    fiables = [
+        fitz.Rect(item[3]) for item, confianza in primeira
+        if confianza is None or confianza >= _CONFIANZA_OCR_MINIMA
+    ]
+
+    def nova(item) -> bool:
+        rect = fitz.Rect(item[3])
+        return (
+            sum(c.isalnum() for c in item[0]) >= _LONGO_PALABRA_FIABLE
+            and not any(_area(rect & f) >= _SOLAPE_DUPLICADO * _area(rect) for f in fiables)
+        )
+
+    engadidas = []
+    for liña in _por_liñas([item for item, _confianza in segunda]):
+        if any(nova(item) for item in liña):
+            engadidas.extend(liña)
+
+    def repetida(item) -> bool:
+        rect, clave = fitz.Rect(item[3]), _clave_comparacion(item[0])
+        for outra in engadidas:
+            r = fitz.Rect(outra[3])
+            menor = min(_area(rect), _area(r))
+            if _clave_comparacion(outra[0]) == clave and menor > 0 and _area(rect & r) >= _SOLAPE_DUPLICADO * menor:
+                return True
+        return False
+
+    return [item for item, _confianza in primeira if not repetida(item)] + engadidas
+
+
 def _items_ocr(pagina: "fitz.Page", zona: "fitz.Rect | None" = None, id_zona: int = 0,
-               confianza_minima: float = 0) -> list:
+               confianza_minima: float = 0, segunda_pasada: bool = False) -> list:
     """OCR (Tesseract, `image_to_data`, con coordenadas de cada palabra)
     do render da páxina enteira ou só de `zona` (coordenadas SEN rotar).
     Devolve items coma os de `_items_nativos`, xa en coordenadas SEN rotar
@@ -569,24 +638,15 @@ def _items_ocr(pagina: "fitz.Page", zona: "fitz.Rect | None" = None, id_zona: in
     # a rotación visual da páxina (0 se non ten /Rotate) máis o xiro que
     # tivemos que darlle ao render para poder lelo.
     rotacion = (_rotacion_visual(pagina) + xiro) % 360
-    items = []
-    for i in range(len(datos["text"])):
-        texto = datos["text"][i].strip()
-        if not texto:
-            continue
-        try:
-            if float(datos["conf"][i]) < confianza_minima:
-                continue
-        except (TypeError, ValueError):
-            pass
-        x0px, y0px = datos["left"][i], datos["top"][i]
-        x1px, y1px = x0px + datos["width"][i], y0px + datos["height"][i]
-        rect = _rect_pixmap_a_paxina(pagina, pix, matriz, x0px, y0px, x1px, y1px)
-        items.append((
-            texto, ("ocr", id_zona, datos["block_num"][i]),
-            f"{datos['par_num'][i]}-{datos['line_num'][i]}", tuple(rect), rotacion,
-        ))
-    return items
+    primeira = _items_de_datos(pagina, pix, matriz, datos, rotacion, ("ocr", id_zona), confianza_minima)
+    if not segunda_pasada:
+        return [item for item, _confianza in primeira]
+    # Sobre o mesmo render (e o mesmo xiro) ca a primeira.
+    segunda = _items_de_datos(
+        pagina, pix, matriz, _ler_render(pix, _CONFIG_SEGUNDA_PASADA), rotacion,
+        ("ocr2", id_zona), _CONFIANZA_OCR_MINIMA,
+    )
+    return _engadir_segunda_pasada(primeira, segunda)
 
 
 # Fuga atopada nunha auditoría (A4): unha páxina con texto nativo abondo
@@ -940,7 +1000,7 @@ def _extraer_paxina(pagina: "fitz.Page") -> _PaxinaPdf:
         # Consérvase tamén o texto nativo (aínda que sexa lixo): pode
         # levar contido invisible que o OCR non ve (A6), e o lixo á vista
         # na pantalla de revisión é a pista de que esta páxina viña rota.
-        ocr = _items_ocr(pagina)
+        ocr = _items_ocr(pagina, segunda_pasada=bool(_camiños_de_texto(pagina)))
     else:
         ocr = []
         zonas_imaxe = _zonas_con_imaxe(pagina)
@@ -959,7 +1019,10 @@ def _extraer_paxina(pagina: "fitz.Page") -> _PaxinaPdf:
             if (so_debuxos and not any(zona.intersects(c) for c in camiños)
                     and sum(fitz.Rect(n[3]).intersects(zona) for n in nativos) >= _NATIVAS_MAXIMAS_ZONA_VECTORIAL):
                 continue
-            ocr.extend(_items_ocr(pagina, zona, i, _CONFIANZA_OCR_MINIMA if so_debuxos else 0))
+            ocr.extend(_items_ocr(
+                pagina, zona, i, _CONFIANZA_OCR_MINIMA if so_debuxos else 0,
+                segunda_pasada=any(zona.intersects(c) for c in camiños),
+            ))
     invisibles = _rects_texto_invisible(pagina) if ocr else []
     texto, palabras = _ensamblar_texto(_fusionar_ocr_con_nativos(nativos, ocr, invisibles))
     return _PaxinaPdf(texto=texto, palabras=palabras)

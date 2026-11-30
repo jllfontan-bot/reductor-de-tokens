@@ -43,6 +43,7 @@ import tempfile
 import unicodedata
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import cv2
 import fitz  # PyMuPDF
@@ -885,6 +886,63 @@ class TestA25TrazosVectoriais(_Base):
             self.assertEqual(pagina.get_text().strip(), "")
             pix = pagina.get_pixmap(clip=enteiro + (-3, -3, 3, 3), colorspace=fitz.csGRAY)
             self.assertGreater(min(pix.samples), 200, "asoma parte das letras do dato")
+
+    def test_o_que_a_primeira_pasada_non_le_cólleo_a_segunda(self):
+        """Nun certificado, `--psm 6` saltaba un titular enteiro: un nome
+        impreso igual escaparíase."""
+        from anonimizador import pdf_estrutura
+
+        orixinal = pdf_estrutura._ler_render
+
+        def sen_o_nome(pix, config):
+            datos = orixinal(pix, config)
+            if config == pdf_estrutura._CONFIG_TESSERACT:
+                datos["text"] = [
+                    "" if _normalizar(t).strip() in ("juan", "perez", "garcia") else t for t in datos["text"]
+                ]
+            return datos
+
+        documento = fitz.open()
+        pagina = documento.new_page()
+        pagina.insert_text((72, 60), BASE, fontsize=11)
+        for palabra, x0, x1 in (("Juan", 60, 140), ("Perez", 152, 252), ("Garcia", 264, 384)):
+            _debuxar_nun_so_camiño(pagina, palabra, fitz.Rect(x0, 100, x1, 126))
+        with mock.patch.object(pdf_estrutura, "_ler_render", sen_o_nome):
+            saida = self._procesar(documento, "segunda_pasada")
+
+        self.assertEqual(_trazos_negros(saida), [], "quedan os trazos do nome no ficheiro")
+        self._sen_datos_no_ocr(saida)
+
+    def test_sen_palabras_debuxadas_non_hai_segunda_pasada(self):
+        from anonimizador import pdf_estrutura
+
+        orixinal = pdf_estrutura._ler_render
+        configs = []
+
+        def anotar(pix, config):
+            configs.append(config)
+            return orixinal(pix, config)
+
+        with fitz.open() as documento, mock.patch.object(pdf_estrutura, "_ler_render", anotar):
+            pagina = documento.new_page()
+            pagina.insert_text((72, 60), BASE, fontsize=11)
+            pagina.insert_image(fitz.Rect(60, 100, 535, 220), stream=_png_texto(_LIÑAS_DATOS))
+            pdf_estrutura._extraer_paxina(pagina)
+
+        self.assertTrue(configs)
+        self.assertNotIn(pdf_estrutura._CONFIG_SEGUNDA_PASADA, configs)
+
+    def test_a_segunda_pasada_non_parte_nin_repite_un_nome_lido_a_medias(self):
+        from anonimizador.pdf_estrutura import _engadir_segunda_pasada
+
+        def item(texto, x0, bloque):
+            return (texto, bloque, "1-1", (x0, 10, x0 + 40, 22), 0)
+
+        primeira = [(item("Juan", 10, ("ocr", 0, 1)), 95.0)]
+        segunda = [(item("Juan", 11, ("ocr2", 0, 1)), 90.0), (item("Perez", 60, ("ocr2", 0, 1)), 90.0)]
+        self.assertEqual([i for i, _c in segunda], _engadir_segunda_pasada(primeira, segunda))
+        # o que xa se lera ben non se duplica
+        self.assertEqual([primeira[0][0]], _engadir_segunda_pasada(primeira, segunda[:1]))
 
     def test_unha_raia_descontinua_non_conta_como_texto(self):
         """Contrapeso: unha raia de puntos son moitos segmentos nun camiño
