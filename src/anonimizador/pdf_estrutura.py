@@ -697,10 +697,74 @@ def _grupos_de_trazos(pequenos: list) -> list:
     return grupos
 
 
-def _zonas_con_trazos_densos(pagina: "fitz.Page") -> list:
+# Fuga grave atopada o 30/11/2026 (certificado impreso con PDFium): cada
+# palabra, ou unha liña enteira, era UN SÓ camiño con moitos segmentos.
+# Máis ancho ca `_TRAZO_PEQUENO_LADO` non contaba coma trazo, os que si
+# eran pequenos non chegaban a `_TRAZOS_DENSOS_MINIMOS`, e coma a páxina
+# tiña algo de texto nativo (o selo da sinatura) tampouco se facía OCR
+# enteiro: o nome e o DNI saían á vista sen ningún aviso. Un camiño
+# RECHEO con moitos segmentos rectos ou curvos trátase coma texto: o
+# contorno das letras vai recheo, e as raias e reixas de táboa son trazos
+# sen recheo ou rectángulos (que non contan).
+_CAMIÑO_TEXTO_SEGMENTOS_MINIMOS = 20  # unha palabra
+_CAMIÑO_TEXTO_ALTURA_MINIMA = 3.0  # puntos: por debaixo non é unha letra
+# Un nome en letra grande (o titular dun certificado) pasa dos 40 puntos de
+# alto e en Helvética grosa apenas ten 60 segmentos por palabra: cun linde
+# máis esixente non se detectaba e saía á vista.
+_CAMIÑO_LIÑA_ALTURA_MAXIMA = 120.0  # puntos: unha liña de letra de ata uns 160 puntos
+_CAMIÑO_BLOQUE_SEGMENTOS_MINIMOS = 100  # máis alto ca iso: letreiros e parágrafos
+_MARXE_CAMIÑO_TEXTO = 4  # puntos: xunta nunha zona as palabras veciñas
+
+
+def _camiños_de_texto(pagina: "fitz.Page", debuxos: list | None = None) -> list:
+    """Rectángulos (SEN rotar, recortados á área visible) dos camiños
+    vectoriais que, soíños, poden ser unha ou varias palabras."""
+    visible = _rect_visible_sen_rotar(pagina)
+    camiños = []
+    for debuxo in pagina.get_drawings() if debuxos is None else debuxos:
+        if "f" not in (debuxo.get("type") or ""):
+            continue
+        rect = fitz.Rect(debuxo["rect"]).normalize() & visible
+        if rect.is_empty or min(rect.width, rect.height) < _CAMIÑO_TEXTO_ALTURA_MINIMA:
+            continue
+        minimo = (
+            _CAMIÑO_TEXTO_SEGMENTOS_MINIMOS
+            if min(rect.width, rect.height) <= _CAMIÑO_LIÑA_ALTURA_MAXIMA
+            else _CAMIÑO_BLOQUE_SEGMENTOS_MINIMOS
+        )
+        if sum(1 for elemento in debuxo["items"] if elemento[0] in ("l", "c")) >= minimo:
+            camiños.append(fitz.Rect(rect))
+    return camiños
+
+
+def _unir_se_son_demasiadas(zonas: list) -> list:
+    """Moitos grupos pequenos espallados (un formulario cheo de iconas,
+    por exemplo) sairían máis caros en chamadas a Tesseract ca unha soa
+    pasada que os cubra a todos."""
+    if len(zonas) <= _ZONAS_DENSAS_MAXIMAS:
+        return zonas
+    todo = fitz.Rect(zonas[0])
+    for zona in zonas[1:]:
+        todo |= zona
+    return [todo]
+
+
+def _zonas_con_trazos_densos(
+    pagina: "fitz.Page", debuxos: list | None = None, camiños: list | None = None,
+) -> list:
+    """Zonas con letras debuxadas: moitos trazos pequenos xuntos (A25) ou
+    camiños que por si sós son palabras (`_camiños_de_texto`)."""
+    marxe = (-_MARXE_CAMIÑO_TEXTO, -_MARXE_CAMIÑO_TEXTO, _MARXE_CAMIÑO_TEXTO, _MARXE_CAMIÑO_TEXTO)
+    debuxos = pagina.get_drawings() if debuxos is None else debuxos
+    camiños = _camiños_de_texto(pagina, debuxos) if camiños is None else camiños
+    palabras = [rect + marxe for rect in camiños]
+    return _unir_se_son_demasiadas(_fusionar_rects(_zonas_de_trazos_pequenos(pagina, debuxos) + palabras))
+
+
+def _zonas_de_trazos_pequenos(pagina: "fitz.Page", debuxos: list) -> list:
     visible = _rect_visible_sen_rotar(pagina)
     pequenos = []
-    for rect in _trazos_da_paxina(pagina):
+    for rect in _trazos_da_paxina(pagina, debuxos):
         recortado = rect & visible
         if not recortado.is_empty and max(recortado.width, recortado.height) <= _TRAZO_PEQUENO_LADO:
             pequenos.append(fitz.Rect(recortado))
@@ -717,16 +781,7 @@ def _zonas_con_trazos_densos(pagina: "fitz.Page") -> list:
         curto, longo = sorted((grupo.width, grupo.height))
         if curto >= _IMAXE_LADO_CURTO_MINIMO and longo >= _IMAXE_LADO_LONGO_MINIMO:
             zonas.append(grupo)
-
-    # Moitos grupos pequenos espallados (un formulario cheo de iconas,
-    # por exemplo) sairían máis caros en chamadas a Tesseract ca unha soa
-    # pasada que os cubra a todos.
-    if len(zonas) > _ZONAS_DENSAS_MAXIMAS:
-        todo = fitz.Rect(zonas[0])
-        for zona in zonas[1:]:
-            todo |= zona
-        zonas = [todo]
-    return zonas
+    return _unir_se_son_demasiadas(zonas)
 
 
 def _fusionar_rects(rects: list) -> list:
@@ -889,7 +944,9 @@ def _extraer_paxina(pagina: "fitz.Page") -> _PaxinaPdf:
     else:
         ocr = []
         zonas_imaxe = _zonas_con_imaxe(pagina)
-        zonas = _fusionar_rects(zonas_imaxe + _zonas_con_trazos_densos(pagina))
+        debuxos = pagina.get_drawings()
+        camiños = _camiños_de_texto(pagina, debuxos)
+        zonas = _fusionar_rects(zonas_imaxe + _zonas_con_trazos_densos(pagina, debuxos, camiños))
         for i, zona in enumerate(zonas):
             so_debuxos = not any(zona.intersects(z) for z in zonas_imaxe)
             # Unha zona SÓ de debuxos que xa leva texto nativo dentro é unha
@@ -897,7 +954,10 @@ def _extraer_paxina(pagina: "fitz.Page") -> _PaxinaPdf:
             # vectorizado (A25, que non ten texto nativo ningún): o OCR só le
             # a reixa coma lixo ("AAA IEA III", "SINO") e o NER tomábao por
             # persoas (corpus web, formulario do DOG).
-            if so_debuxos and sum(fitz.Rect(n[3]).intersects(zona) for n in nativos) >= _NATIVAS_MAXIMAS_ZONA_VECTORIAL:
+            # Se hai camiños que son palabras enteiras, léese igual: o texto
+            # nativo veciño (un selo de sinatura) non quita que o sexan.
+            if (so_debuxos and not any(zona.intersects(c) for c in camiños)
+                    and sum(fitz.Rect(n[3]).intersects(zona) for n in nativos) >= _NATIVAS_MAXIMAS_ZONA_VECTORIAL):
                 continue
             ocr.extend(_items_ocr(pagina, zona, i, _CONFIANZA_OCR_MINIMA if so_debuxos else 0))
     invisibles = _rects_texto_invisible(pagina) if ocr else []
@@ -1102,12 +1162,12 @@ _TRAZO_VECES_MAXIMAS = 3.0
 _TRAZO_LADO_MINIMO = 12.0  # puntos: unha letra normal cabe sempre aquí
 
 
-def _trazos_da_paxina(pagina: "fitz.Page") -> list:
+def _trazos_da_paxina(pagina: "fitz.Page", debuxos: list | None = None) -> list:
     """Rectángulos dos debuxos vectoriais da páxina, xa inflados co groso
     do trazo (o `rect` de `get_drawings` é o do camiño, e o trazo píntase
     medio groso para fóra del)."""
     trazos = []
-    for debuxo in pagina.get_drawings():
+    for debuxo in pagina.get_drawings() if debuxos is None else debuxos:
         # A inflación vai ANTES de mirar se está baleiro: unha raia
         # horizontal ou vertical ten un lado de longo cero (`is_empty`), e
         # descartala aquí era peor có problema que arranxa esta función --
@@ -1279,12 +1339,56 @@ def _sen_invadir_nativas(rect: "fitz.Rect", rotacion: int, palabras: list, propi
     return fitz.Rect(r0, p0, r1, p1)
 
 
+# Se o dato é un anaco dun camiño que é texto (30/11/2026), ningunha das
+# dúas pasadas vale: a agresiva leva a liña enteira, e a prudente deixa o
+# dato dentro do ficheiro baixo o recadro. A páxina convértese en imaxe
+# (o aspecto consérvase), bórranse os píxeles dos datos e substitúese todo
+# o seu contido por esa imaxe: non queda ningún trazo nin carácter do
+# orixinal. Perde o texto seleccionable desa páxina, coma un escaneo.
+_MARXE_PIXELES = 1.0  # puntos: o rectángulo do OCR vai moi xusto á tinta
+
+
+def _toca_un_camiño_de_texto(rects: list, camiños: list) -> bool:
+    return any(rect.intersects(camiño) for rect in rects for camiño in camiños)
+
+
+def _substituir_paxina_por_imaxe(pagina: "fitz.Page", rects: list) -> None:
+    rotacion = pagina.rotation
+    pagina.set_rotation(0)  # render e inserción nas mesmas coordenadas que `rects`
+    try:
+        # O texto nativo dos datos quítase ANTES de pintar: os recadros van
+        # recortados polas liñas veciñas, e na imaxe quedaría o que sobresae
+        # das letras (os rabos de "g" ou "p"). Os debuxos non se tocan aquí.
+        for rect in rects:
+            pagina.add_redact_annot(rect, fill=False)
+        pagina.apply_redactions(graphics=fitz.PDF_REDACT_LINE_ART_NONE)
+        escala = _DPI_OCR / 72
+        pix = pagina.get_pixmap(matrix=fitz.Matrix(escala, escala), alpha=False)
+        caixa = fitz.Rect(pagina.rect)
+        for rect in rects:
+            r = rect + (-_MARXE_PIXELES, -_MARXE_PIXELES, _MARXE_PIXELES, _MARXE_PIXELES)
+            zona = fitz.IRect(
+                int((r.x0 - caixa.x0) * escala), int((r.y0 - caixa.y0) * escala),
+                int((r.x1 - caixa.x0) * escala) + 1, int((r.y1 - caixa.y0) * escala) + 1,
+            ) & pix.irect
+            if not zona.is_empty:
+                pix.set_rect(zona, (255,) * pix.n)
+        documento = pagina.parent
+        for xref in pagina.get_contents():
+            documento.update_stream(xref, b" ")
+        documento.xref_set_key(pagina.xref, "Resources", "<<>>")
+        pagina.insert_image(caixa, pixmap=pix)
+    finally:
+        pagina.set_rotation(rotacion)
+
+
 def _redactar_e_reescribir_paxina(pagina: "fitz.Page", substitucions_locais: list, palabras: list) -> None:
     """Redacta e insire o código de substitución para cada substitución
     desta páxina -- as redaccións agrúpanse e aplícanse de vez (máis
     eficiente e evita reordenacións intermedias)."""
-    trazos = _trazos_da_paxina(pagina) if substitucions_locais else []
-    agresivos, prudentes = [], []
+    debuxos = pagina.get_drawings() if substitucions_locais else []
+    trazos = _trazos_da_paxina(pagina, debuxos)
+    agresivos, prudentes, datos = [], [], []
     rects_por_substitucion = []
     for inicio, fin, novo in substitucions_locais:
         tocadas = _rects_das_palabras_no_intervalo(palabras, inicio, fin)
@@ -1318,6 +1422,7 @@ def _redactar_e_reescribir_paxina(pagina: "fitz.Page", substitucions_locais: lis
             # substitúe (co ampliado sairía nunha letra desproporcionada).
             ampliado, hai_trazos_grandes = _ampliar_con_trazos(rect, trazos)
             (prudentes if hai_trazos_grandes else agresivos).append(ampliado)
+            datos.append(fitz.Rect(rect))
         rects_por_substitucion.append((rect_insercion, novo, rotacion, altura_veciña))
 
     if not rects_por_substitucion:
@@ -1326,7 +1431,10 @@ def _redactar_e_reescribir_paxina(pagina: "fitz.Page", substitucions_locais: lis
     # images=2 (por defecto en `apply_redactions`): tapa tamén píxeles de
     # imaxe superpostos -- imprescindible nunha páxina escaneada, onde o
     # "texto" é só imaxe.
-    _redactar_rects(pagina, agresivos, prudentes)
+    if _toca_un_camiño_de_texto(datos, _camiños_de_texto(pagina, debuxos)):
+        _substituir_paxina_por_imaxe(pagina, datos)
+    else:
+        _redactar_rects(pagina, agresivos, prudentes)
 
     for rect_total, novo, rotacion, altura_veciña in rects_por_substitucion:
         _inserir_texto_axustado(pagina, rect_total, novo, rotacion, altura_veciña)
