@@ -123,6 +123,8 @@ anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
 - `pdf_estrutura.py`, `sinaturas_manuscritas.py` (novo) e as súas probas (30/11/2026): segunda pasada de OCR
   (`99e73f8`), que si afecta ao `.md`, e sinaturas manuscritas (`19b3998`), que só actúa ao gardar un PDF: o
   Reductor non escribe PDF e tráese para que o motor non diverxa.
+- `pdf_estrutura.py` (30/11/2026): as palabras debuxadas dunha liña léense xuntas (`f6de18d`); no Reductor, o nome partido
+  quedaba sen anonimizar no `.md`.
 
 ## Cambios fóra do motor respecto ao commit de orixe
 
