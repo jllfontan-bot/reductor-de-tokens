@@ -43,7 +43,7 @@ import fitz  # PyMuPDF
 import numpy as np
 import pytesseract
 
-from . import idioma, sen_consola, taboas_pdf
+from . import idioma, sen_consola, sinaturas_manuscritas, taboas_pdf
 
 # Sen consolas que parpadeen en Windows (ver `sen_consola.py`).
 sen_consola.aplicar()
@@ -1976,6 +1976,26 @@ def _quitar_texto_alternativo(documento: "fitz.Document") -> bool:
     return modificado
 
 
+def _sinaturas_manuscritas_da_paxina(pagina: "fitz.Page", substitucions_locais: list, paxina: _PaxinaPdf) -> list:
+    """Pistas: as palabras de sinatura e os nomes de persoa que se tapan."""
+    palabras = paxina.palabras
+    pistas = [fitz.Rect(p.rect) for p in palabras
+              if sinaturas_manuscritas.e_palabra_de_sinatura(paxina.texto[p.inicio:p.fin])]
+    for inicio, fin, novo in substitucions_locais:
+        if novo.startswith(("PERSOA", "PERSONA")):
+            pistas.extend(fitz.Rect(p.rect) for p in _rects_das_palabras_no_intervalo(palabras, inicio, fin))
+    nativo = [fitz.Rect(p.rect) for p in palabras if not p.ocr]
+    return sinaturas_manuscritas.detectar(pagina, pistas, nativo)
+
+
+def _etiquetar_sinaturas_manuscritas(pagina: "fitz.Page", sinaturas: list) -> None:
+    for sinatura in sinaturas:
+        pagina.insert_textbox(
+            fitz.Rect(sinatura.rect), sinaturas_manuscritas.ETIQUETA, fontsize=8, fontname=_FONTE_SAIDA,
+            align=1, rotate=_rotacion_visual(pagina),
+        )
+
+
 def gardar_pdf_estruturado(contexto: dict, texto_final: str, ruta_saida: str, substitucions: list) -> None:
     """Escribe `texto_final` de volta no PDF orixinal, conservando
     formato e extensión. Lanza ValueError se o número de "páxinas" do
@@ -2006,8 +2026,14 @@ def gardar_pdf_estruturado(contexto: dict, texto_final: str, ruta_saida: str, su
             if _aplicar_substitucions_a_texto(paxina_info.texto, locais) == texto_novo:
                 substitucions_locais = locais
 
+        # Sinaturas manuscritas (ver `sinaturas_manuscritas`): búscanse na
+        # páxina aínda sen tocar e quítanse antes de tapar o texto.
+        sinaturas_man = _sinaturas_manuscritas_da_paxina(pagina, substitucions_locais or [], paxina_info)
+        sinaturas_manuscritas.retirar(pagina, sinaturas_man)
+
         if substitucions_locais is not None:
             _redactar_e_reescribir_paxina(pagina, substitucions_locais, paxina_info.palabras)
+            _etiquetar_sinaturas_manuscritas(pagina, sinaturas_man)
         else:
             _redactar_paxina_completa(pagina, texto_novo)
 
