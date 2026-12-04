@@ -599,6 +599,29 @@ class TestXanelaSenServidor(unittest.TestCase):
         self.assertFalse(arrincar.call_args.kwargs["http_server"])
 
 
+class TestIconaDaXanela(unittest.TestCase):
+    """Sen `icon=`, a xanela e a barra de tarefas amosan a icona de Python."""
+
+    def _icona_pasada(self, ficheiro: Path):
+        with mock.patch.object(pantalla_conversor, "_ICONA", ficheiro), \
+                mock.patch("webview.create_window"), mock.patch("webview.start") as arrincar:
+            pantalla_conversor.executar(rexistro_dir="/tmp/rexistro")
+        return arrincar.call_args.kwargs["icon"]
+
+    def test_pasa_a_icona_do_programa(self):
+        with tempfile.TemporaryDirectory() as d:
+            ico = Path(d) / "conversor.ico"
+            ico.write_bytes(b"ico")
+            self.assertEqual(self._icona_pasada(ico), str(ico))
+
+    def test_sen_ficheiro_de_icona_abre_igual(self):
+        self.assertIsNone(self._icona_pasada(Path("/nonexiste/conversor.ico")))
+
+    def test_a_icona_esta_na_raiz_do_paquete(self):
+        raiz = Path(pantalla_conversor.__file__).resolve().parents[3]
+        self.assertEqual(pantalla_conversor._ICONA, raiz / "conversor.ico")
+
+
 def _portos(pid: int) -> str:
     """Sockets de rede (TCP e UDP, escoitando ou non) do proceso `pid`."""
     return subprocess.run(["lsof", "-nP", "-a", "-p", str(pid), "-i"], capture_output=True, text=True).stdout.strip()

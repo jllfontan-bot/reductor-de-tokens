@@ -47,6 +47,8 @@ PREFERENCIA_MODO = "conversor_modo_anonimizado"
 MODOS = ("revisar", "automatico")
 _PLANTILLA = Path(__file__).resolve().parent / "templates" / "conversor.html"
 _LOGO = Path(__file__).resolve().parent / "logo" / "cabeceira.png"
+# Na raíz do programa instalado en Windows (`crear-paquetes.sh`); en desenvolvemento non existe.
+_ICONA = Path(__file__).resolve().parents[3] / "conversor.ico"
 _VISTA_PREVIA_MAXIMA = 200_000  # caracteres do texto anonimizado na revisión
 _RAIZ_CODIGO = Path(__file__).resolve().parents[2]
 URL_CODIGO = "https://github.com/jllfontan-bot/reductor-de-tokens"
@@ -569,7 +571,7 @@ def executar(rexistro_dir: str | None = None, usar_chaveiro: bool = True, oculta
                                    width=980, height=820, hidden=oculta)
     api._xanela = xanela
     xanela.events.loaded += lambda: _ao_cargar(xanela, api)
-    webview.start(http_server=False, private_mode=True)
+    webview.start(http_server=False, private_mode=True, icon=str(_ICONA) if _ICONA.is_file() else None)
 
 
 def main() -> None:
