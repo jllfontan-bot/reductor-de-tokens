@@ -13,9 +13,9 @@ ficha para cada uno.
    «José Luis López Fontán»; PFN `JosLuisLpezFontn.ConversordearchivosparaIA_90j83w49ny88e`.
 2. Las URL de abajo (repositorio propio) tienen que abrir y el código fuente de esta versión estar en `main`
    **antes** de distribuir el paquete o enviar la ficha (AGPL-3.0 §6, por PyMuPDF).
-3. Compilar el paquete con el workflow «Paquete MSIX (Microsoft Store)» (etiqueta `msix-v1.4.1`) y probar en
-   Windows la copia firmada de prueba, actualizando desde la 1.4.0 con un registro ya usado.
-4. Subir `Reductor-de-tokens-1.4.1.0-x64.msix` (artefacto `paquete-msix-store`).
+3. Compilar el paquete con el workflow «Paquete MSIX (Microsoft Store)» (etiqueta `msix-v1.4.2`) y probar en
+   Windows la copia firmada de prueba, actualizando desde la 1.4.1 con un registro ya usado.
+4. Subir `Reductor-de-tokens-1.4.2.0-x64.msix` (artefacto `paquete-msix-store`).
 
 ## Pricing and availability
 - Precio: **Gratis**. Sin compras dentro de la aplicación.
@@ -43,6 +43,9 @@ ficha para cada uno.
   internet ni abre ningún puerto; solo el enlace al código fuente de «Acerca de» se abre en el
   navegador del sistema, y únicamente si el usuario lo pulsa.
 - Resultado esperado: apta para todos los públicos (PEGI 3 / equivalente).
+
+**Logotipos de la ficha** (subir en cada idioma): `instalador/msix/logo/Store_ficha_300x300.png` (logotipo 1:1)
+y `instalador/msix/logo/Store_destacada_1920x1080.png` (imagen destacada 16:9).
 
 ## Store listing (es-ES)
 
@@ -79,7 +82,10 @@ Interfaz en castellano o gallego. Software libre con doble licencia, a tu elecci
 
 Desarrollado con la ayuda de Claude, la inteligencia artificial de Anthropic. El programa no está afiliado a Anthropic. Claude y Anthropic son marcas de Anthropic, PBC.
 
-**Novedades de esta versión (1.4.1):**
+**Novedades de esta versión (1.4.2):**
+Mejoras al anonimizar: en las tablas guardadas como texto o en .csv, y en las hojas de cálculo sin una cabecera reconocida, apellidos, nombres y DNI repartidos en columnas podían quedar a la vista; ahora esas columnas se detectan por la cabecera o por su contenido (sin una cabecera útil, con ayuda de las listas de nombres del INE). En las capturas de pantalla y otras imágenes digitales, solas o dentro de un PDF, podían quedar nombres sin anonimizar; ahora se leen con varias pasadas, que además leen mejor el texto también si conviertes sin anonimizar. Las fotos y los escaneos se leen como antes. Una captura tarda bastante más en convertirse. Si anonimizaste archivos de ese tipo con una versión anterior, vuelve a convertirlos. Además, icono y logotipo nuevos. Revisa siempre el resultado: ninguna detección automática lo encuentra todo.
+
+**Novedades de la versión 1.4.1:**
 Corrección importante en PDF: en los documentos cuyas letras están dibujadas como trazos (por ejemplo, algunos certificados, diplomas o documentos de diseño) y que además tienen algo de texto normal, parte del contenido podía faltar en el .md sin ningún aviso. Ahora ese texto se lee con reconocimiento de texto (OCR) y, si conviertes anonimizando, se anonimiza como el resto. Si convertiste archivos PDF de ese tipo con una versión anterior, vuelve a convertirlos. El reconocimiento de texto puede no leer algunos rótulos o titulares: revisa siempre el resultado, ninguna detección automática lo encuentra todo.
 
 **Novedades de la versión 1.4.0:**
@@ -154,7 +160,10 @@ Interface en castelán ou galego. Software libre con dobre licenza, á túa esco
 
 Desenvolvido coa axuda de Claude, a intelixencia artificial de Anthropic. O programa non está afiliado a Anthropic. Claude e Anthropic son marcas de Anthropic, PBC.
 
-**Novidades desta versión (1.4.1):**
+**Novidades desta versión (1.4.2):**
+Melloras ao anonimizar: nas táboas gardadas como texto ou en .csv, e nas follas de cálculo sen unha cabeceira recoñecida, apelidos, nomes e DNI repartidos en columnas podían quedar á vista; agora esas columnas detéctanse pola cabeceira ou polo seu contido (sen unha cabeceira útil, coa axuda das listas de nomes do INE). Nas capturas de pantalla e outras imaxes dixitais, soas ou dentro dun PDF, podían quedar nomes sen anonimizar; agora lense con varias pasadas, que ademais len mellor o texto tamén se convertes sen anonimizar. As fotos e os escaneos lense coma antes. Unha captura tarda bastante máis en converterse. Se anonimizaches ficheiros dese tipo cunha versión anterior, volve convertelos. Ademais, icona e logotipo novos. Revisa sempre o resultado: ningunha detección automática o atopa todo.
+
+**Novidades da versión 1.4.1:**
 Corrección importante en PDF: nos documentos coas letras debuxadas como trazos (por exemplo, algúns certificados, diplomas ou documentos de deseño) e que ademais teñen algo de texto normal, parte do contido podía faltar no .md sen ningún aviso. Agora ese texto lese con recoñecemento de texto (OCR) e, se convertes anonimizando, anonimízase coma o resto. Se converteches ficheiros PDF dese tipo cunha versión anterior, volve convertelos. O recoñecemento de texto pode non ler algúns rótulos ou titulares: revisa sempre o resultado, ningunha detección automática o atopa todo.
 
 **Novidades da versión 1.4.0:**

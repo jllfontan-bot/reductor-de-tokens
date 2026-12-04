@@ -99,7 +99,7 @@ from .arranque_conversor import NOME_CARTAFOL, cartafol_documentos
 if TYPE_CHECKING:
     from .registry import RexistroCorrespondencias
 
-VERSION = "1.4.1"
+VERSION = "1.4.2"
 
 LECTORES_EXTRA: dict[str, Callable] = {ext: formatos.convertir for ext in formatos.EXTENSIONS}
 POSPROCESADOS: list[Callable[[str], str]] = []
