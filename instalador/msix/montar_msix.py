@@ -15,7 +15,7 @@ Windows, ver .github/workflows/msix.yml):
   VERSION (a.b.c -> a.b.c.0: a Store esixe o cuarto número a 0) e as iconas
   en Assets/.
 
-Precisa Pillow (as iconas debúxanse con instalador/windows/xerar_icona.py).
+As iconas son as de instalador/msix/logo/.
 """
 import shutil
 import sys
@@ -23,13 +23,9 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
-sys.path.insert(0, str(RAIZ / "instalador" / "windows"))
-
-from PIL import Image  # noqa: E402
-
-from xerar_icona import debuxar_conversor  # noqa: E402
-
 MANIFESTO = AQUI / "AppxManifest-conversor.xml"
+_LOGO = AQUI / "logo"  # imaxes aprobadas (pórtico en branco, co nome)
+_ICONAS = ("Square44x44Logo.png", "Square150x150Logo.png", "StoreLogo.png", "Wide310x150Logo.png")
 # - o lanzador do instalador clásico;
 # - a plantilla DESEMPAQUETADA de python-docx (leva un `[Content_Types].xml`,
 #   nome reservado do propio formato do paquete: makeappx fallaba con
@@ -73,17 +69,8 @@ def nomes_invalidos(cartafol: Path) -> list[str]:
 
 def iconas(assets: Path) -> None:
     assets.mkdir(parents=True, exist_ok=True)
-    icona = debuxar_conversor()
-
-    def cadrada(nome, lado):
-        icona.resize((lado, lado), Image.LANCZOS).save(assets / nome)
-
-    cadrada("Square44x44Logo.png", 44)
-    cadrada("Square150x150Logo.png", 150)
-    cadrada("StoreLogo.png", 50)
-    ancha = Image.new("RGBA", (310, 150), (0, 0, 0, 0))
-    ancha.paste(icona.resize((130, 130), Image.LANCZOS), (90, 10))
-    ancha.save(assets / "Wide310x150Logo.png")
+    for nome in _ICONAS:
+        shutil.copyfile(_LOGO / nome, assets / nome)
 
 
 def main() -> None:

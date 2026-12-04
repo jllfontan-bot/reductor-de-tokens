@@ -30,6 +30,7 @@ volve ao resumo. Para iso, en automático gárdase na memoria o necesario
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -45,6 +46,7 @@ from . import aforro_ia, conversor, idioma
 PREFERENCIA_MODO = "conversor_modo_anonimizado"
 MODOS = ("revisar", "automatico")
 _PLANTILLA = Path(__file__).resolve().parent / "templates" / "conversor.html"
+_LOGO = Path(__file__).resolve().parent / "logo" / "cabeceira.png"
 _VISTA_PREVIA_MAXIMA = 200_000  # caracteres do texto anonimizado na revisión
 _RAIZ_CODIGO = Path(__file__).resolve().parents[2]
 URL_CODIGO = "https://github.com/jllfontan-bot/reductor-de-tokens"
@@ -71,7 +73,9 @@ def textos_da_pantalla(lingua: str | None = None) -> dict:
 def html() -> str:
     """A páxina enteira, cos textos dentro (sen pedir nada a ningún servidor)."""
     textos = json.dumps(textos_da_pantalla(), ensure_ascii=False).replace("</", "<\\/")
+    logo = base64.b64encode(_LOGO.read_bytes()).decode("ascii")
     return (_PLANTILLA.read_text(encoding="utf-8")
+            .replace("__LOGO__", "data:image/png;base64," + logo)
             .replace("__LINGUA__", idioma.actual())
             .replace("__TITULO__", idioma.t("conversor.nome"))
             .replace("__TEXTOS__", textos))
