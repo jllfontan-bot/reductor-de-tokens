@@ -61,6 +61,7 @@ probas).
 - Desinstalar borra só o que puxo a instalación. O rexistro e as preferencias (`Documentos\Anonimizador`, compartidos co
   Anonimizador xurídico) non se tocan.
 - O `.exe` non vai asinado: SmartScreen avisa antes de executalo.
+- Con Smart App Control (Control intelixente de aplicacións de Windows 11) activado, os binarios sen sinatura dependen da reputación de cada hash na nube de Microsoft: comprobado o 04/12/2026 no portátil MSI, SAC bloqueou o `.exe` do Anonimizador 1.2.2 enteiro e, no Reductor 1.4.2 instalado co seu `.exe`, o `runtime/tesseract/bin/archive.dll` (OCR), mentres que o `archive.dll` dunha compilación anterior de conda-forge (mesma libarchive 3.8.11, outro hash) pasaba. O `tesseract` de conda-forge non vai fixado, así que cada build pode cambiar ese hash. O paquete da Store funciona porque Microsoft o reasina; un MSIX asinado co certificado de proba tamén se bloquea. Solucións: certificado Authenticode dunha CA pública (OV) para asinar `.exe` e `.dll`, ou indicar que con SAC só vale a Store (o que fan a guía 02 e o LEEME do portátil).
 - A xanela usa Microsoft Edge WebView2 (vén con Windows 11); se falta, o instalador avísao.
 
 `windows/xerar_icona.py` xera `conversor.ico` e `asistente-conversor.bmp` (van versionados).
