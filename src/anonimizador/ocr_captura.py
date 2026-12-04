@@ -104,7 +104,8 @@ def _ten_cor(rgb) -> bool:
 
 def _coma_lida_coma_punto(anaco: list) -> list:
     """"Pereiro Souto. Brais" -> "Pereiro Souto, Brais": se non, a mesma
-    persoa recibía dous códigos."""
+    persoa recibía dous códigos. E "Vidal, lago" -> "Vidal, Iago": a "I"
+    maiúscula lida coma "l" deixaba o nome sen recoñecer e á vista."""
     apelidos, nomes = nomes_ine.apelidos(), nomes_ine.nomes()
     saida = list(anaco)
     for i, (p, seguinte) in enumerate(zip(anaco, anaco[1:])):
@@ -113,6 +114,11 @@ def _coma_lida_coma_punto(anaco: list) -> list:
                 and nomes_ine.normalizar(palabra[:-1]) in apelidos
                 and nomes_ine.normalizar(seguinte[5].rstrip(",.]|")) in nomes):
             saida[i] = p[:5] + (p[5][:-1] + ",",)
+    for i in range(1, len(saida)):
+        palabra = saida[i][5]
+        if (saida[i - 1][5].endswith(",") and palabra.startswith("l")
+                and nomes_ine.normalizar("I" + palabra[1:].rstrip(",.]|")) in nomes):
+            saida[i] = saida[i][:5] + ("I" + palabra[1:],)
     return saida
 
 

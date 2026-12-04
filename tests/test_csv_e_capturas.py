@@ -101,6 +101,13 @@ class TestCapturas(unittest.TestCase):
         anaco = [(90, 0, 0, 1, 1, "Pereiro."), (90, 2, 0, 3, 1, "Brais")]
         self.assertEqual([p[5] for p in ocr_captura._coma_lida_coma_punto(anaco)], ["Pereiro,", "Brais"])
 
+    def test_i_maiuscula_lida_coma_ele_tras_a_coma(self):
+        anaco = [(90, 0, 0, 1, 1, "Vidal,"), (90, 2, 0, 3, 1, "lago")]
+        self.assertEqual([p[5] for p in ocr_captura._coma_lida_coma_punto(anaco)], ["Vidal,", "Iago"])
+        for outro in (["Vidal,", "luns"], ["O", "lago"]):
+            anaco = [(90, n, 0, n + 1, 1, palabra) for n, palabra in enumerate(outro)]
+            self.assertEqual([p[5] for p in ocr_captura._coma_lida_coma_punto(anaco)], outro)
+
     def test_nome_sen_coma_e_columna_baixo_titulo(self):
         texto = "Brais Pereiro Souto\nApelidos\nLamas\nIES San Clemente"
         caixas = []
