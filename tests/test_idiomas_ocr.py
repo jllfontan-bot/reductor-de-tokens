@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from anonimizador import pdf
 
 # Bytes tal como saen en Windows: o «ó» é 0xF3, que non é UTF-8 válido.
-_SAIDA = (b'List of available languages in "C:\\3. Xesti\xf3n FP\\tessdata/" (3):\r\n'
+_SAIDA = (b'List of available languages in "C:\\Xesti\xf3n\\tessdata/" (3):\r\n'
           b'eng\r\nglg\r\nspa\r\n')
 
 
