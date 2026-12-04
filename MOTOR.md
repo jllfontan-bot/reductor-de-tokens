@@ -128,7 +128,7 @@ anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
   quedaba sen anonimizar no `.md`.
 - `ocr_captura.py` (novo), `pdf_estrutura.py`, `pipeline.py`, `taboas_pdf.py`, `follas_anonimizadas.py`, `ner.py`,
   `copia_md.py` e `tests/test_csv_e_capturas.py` (04/12/2026, 1.4.2): columnas de persoa e documento en táboas de
-  texto e .csv, e lectura reforzada das capturas; commits de orixe `d67e04f`, `9c7053b` e `4144b6b` do repo do
+  texto e .csv, e lectura reforzada das capturas; commits de orixe `d67e04f`, `9c7053b`, `4144b6b` e `dde9fd3` do repo do
   Anonimizador. No `.md`, as celas dunha fila dunha captura van na mesma liña. Os cambios de `pipeline.py` para as
   imaxes de .docx/.odt só actúan ao gardar ese formato: o Reductor non o fai.
 
