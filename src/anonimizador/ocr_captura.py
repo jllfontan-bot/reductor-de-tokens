@@ -41,6 +41,9 @@ _LETRA_PEQUENA = 16  # altura mediana de palabra, en píxeles
 # Con letra máis alta redúcese antes de ler: sen isto perdíanse datos en
 # texto corrido (21 de 25 a 200 ppp; 25 de 25 normalizado).
 _LETRA_NORMALIZADA = 14
+_GROSOR_DE_TRAZO = 5  # píxeles, coa letra xa normalizada
+_LADO_DE_LETRA = 15
+_FONDO_ESCURO_MINIMO = 0.01  # fracción da imaxe
 
 
 def _sen_liñas(imaxe, k: int):
@@ -54,13 +57,32 @@ def _sen_liñas(imaxe, k: int):
     return 255 - cv2.subtract(inversa, cv2.max(horizontais, verticais))
 
 
+def _fondos_en_claro(gris):
+    """`gris` coas zonas de fondo escuro invertidas (letra branca sobre a
+    barra de cor dunha táboa ou dunha aplicación), ou None se case non as
+    hai. Son as manchas macizas: os trazos das letras e as liñas finas
+    desaparecen na apertura, e o peche recheo despois as letras brancas."""
+    escuro = (gris < 150).astype(np.uint8)
+    for operacion, lado in ((cv2.MORPH_OPEN, _GROSOR_DE_TRAZO), (cv2.MORPH_CLOSE, _LADO_DE_LETRA)):
+        escuro = cv2.morphologyEx(escuro, operacion, cv2.getStructuringElement(cv2.MORPH_RECT, (lado, lado)))
+    if escuro.mean() < _FONDO_ESCURO_MINIMO:
+        return None
+    return np.where(escuro > 0, 255 - gris, gris)
+
+
 def _pasadas(gris):
     """(imaxe, escala, modo de segmentación de Tesseract)."""
     dobre = cv2.resize(gris, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
     fixo = cv2.threshold(dobre, 185, 255, cv2.THRESH_BINARY)[1]
     adaptativo = cv2.adaptiveThreshold(
         dobre, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 31, 12)
-    return ((gris, 1, 3), (gris, 1, 11), (_sen_liñas(fixo, 2), 2, 6), (_sen_liñas(adaptativo, 2), 2, 11))
+    pasadas = [(gris, 1, 3), (gris, 1, 11), (_sen_liñas(fixo, 2), 2, 6), (_sen_liñas(adaptativo, 2), 2, 11)]
+    claro = _fondos_en_claro(gris)
+    if claro is not None:
+        claro = cv2.resize(claro, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+        # En branco e negro: en gris, Tesseract non atopaba o texto da barra.
+        pasadas.append((_sen_liñas(cv2.threshold(claro, 130, 255, cv2.THRESH_BINARY)[1], 2), 2, 6))
+    return pasadas
 
 
 def _tesseract(imaxe, modo: int) -> dict:

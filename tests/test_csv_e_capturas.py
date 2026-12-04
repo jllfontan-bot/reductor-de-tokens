@@ -116,6 +116,35 @@ class TestCapturas(unittest.TestCase):
         self.assertEqual(_valores(texto, ocr_captura.celas(texto, caixas)), ["Brais Pereiro Souto", "Lamas"])
 
 
+class TestCabeceiraSobreCor(unittest.TestCase):
+    def test_a_cabeceira_en_branco_lese_e_non_se_tapa(self):
+        fonte, negra = ImageFont.load_default(14), ImageFont.load_default(14)
+        imaxe = Image.new("RGB", (760, 170), "white")
+        d = ImageDraw.Draw(imaxe)
+        d.rectangle((20, 20, 740, 52), fill=(30, 100, 60))
+        filas = (("Apelidos, Nome", "DNI", "Ciclo"), ("Pereiro Souto, Brais", "00000000T", "Sanidade"),
+                 ("Lamas Rey, Uxía", "00000001R", "Informática"))
+        for i, fila in enumerate(filas):
+            for x, valor in zip((30, 330, 500), fila):
+                d.text((x, 28 + 36 * i), valor, font=negra if i else fonte, fill="black" if i else "white")
+            d.line((20, 52 + 36 * i, 740, 52 + 36 * i), fill=(170, 170, 170))
+        for x in (20, 320, 490, 740):
+            d.line((x, 20, x, 124), fill=(170, 170, 170))
+        anacos = ocr_captura.ler(np.array(imaxe))
+        lido = [" ".join(p[5] for p in a) for a in anacos]
+        self.assertEqual(lido[:3], ["Apelidos, Nome", "DNI", "Ciclo"])
+
+    def test_fondos_en_claro_só_toca_as_manchas_escuras(self):
+        gris = np.full((200, 400), 255, np.uint8)
+        gris[100:102, 20:300] = 0  # unha liña fina: queda igual
+        self.assertIsNone(ocr_captura._fondos_en_claro(gris))
+        gris[20:60, 20:380] = 75
+        gris[35:37, 100:130] = 255  # un trazo branco dentro da barra
+        claro = ocr_captura._fondos_en_claro(gris)
+        self.assertEqual((int(claro[30, 50]), int(claro[35, 110]), int(claro[100, 50]), int(claro[150, 50])),
+                         (180, 0, 0, 255))
+
+
 class TestImaxesIncrustadas(unittest.TestCase):
     def test_nome_nunha_imaxe_dun_docx(self):
         import docx
