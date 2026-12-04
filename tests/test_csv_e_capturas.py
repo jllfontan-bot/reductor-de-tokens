@@ -1,0 +1,134 @@
+"""Columnas de dato persoal en .csv e lectura de capturas de pantalla (datos
+inventados)."""
+
+import io
+import re
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+import numpy as np  # noqa: E402
+import pytesseract  # noqa: E402
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+
+from anonimizador import ner, ocr_captura, pipeline  # noqa: E402
+from anonimizador.taboas_pdf import celas_de_texto_delimitado  # noqa: E402
+
+CSV = (
+    "COD,NUMEROIDENTIFICADOR,APELIDO1,APELIDO2,NOME,CENTRO,OBS\n"
+    '1,X000111,Pereiro,Souto,Brais,CIFP de Proba,"OK, borrar notas"\n'
+    "2,00000000T,Lamas,,Uxía,CIFP de Proba,\n"
+)
+
+
+def _valores(texto, celas):
+    return [texto[a:b] for c in celas for a, b in c.pezas]
+
+
+class TestCsv(unittest.TestCase):
+    def test_columnas_de_persoa_e_documento(self):
+        self.assertEqual(
+            _valores(CSV, celas_de_texto_delimitado(CSV)),
+            ["X000111", "Pereiro", "Souto", "Brais", "00000000T", "Lamas", "Uxía"],
+        )
+
+    def test_punto_e_coma_e_comiñas(self):
+        texto = '"APELIDOS";"NOME";"NOTA"\r\n"Pereiro Souto";"Brais";"5"\r\n'
+        self.assertEqual(_valores(texto, celas_de_texto_delimitado(texto)), ["Pereiro Souto", "Brais"])
+
+    def test_sen_cabeceira_persoal_non_hai_celas(self):
+        for texto in ("Nome,Prezo,Unidades\nParafuso,2,3\n",
+                      "O demandante, veciño de Lugo, de profesión, comparece.\n"):
+            self.assertEqual(celas_de_texto_delimitado(texto), [])
+
+    def test_ningún_apelido_nin_identificador_á_vista(self):
+        entidades, _ = ner.detectar(CSV)
+        tapado = {i for e in entidades for i in range(e.inicio, e.fin)}
+        for dato in ("X000111", "Pereiro", "Souto", "Brais", "Lamas", "Uxía"):
+            inicio = CSV.index(dato)
+            self.assertTrue(set(range(inicio, inicio + len(dato))) <= tapado, dato)
+
+
+class TestCapturas(unittest.TestCase):
+    def test_celas_pola_forma_do_anaco(self):
+        texto = ("Pereiro Souto, Brais\nAlumno/a [Lamas Rey, Uxía\n| DNI/Pas. [000000000\n"
+                 "CONSELLERÍA DE EDUCACIÓN,\nMódulos 2 ano - Módulos optativos")
+        self.assertEqual(_valores(texto, ocr_captura.celas(texto)),
+                         ["Pereiro Souto, Brais", "Lamas Rey, Uxía", "000000000"])
+
+    def test_columnas_veciñas_non_se_xuntan_nin_se_entrelazan(self):
+        def palabra(x, y, texto):
+            return (90, x, y, x + 8 * len(texto), y + 10, texto)
+
+        anacos = ocr_captura._anacos([
+            palabra(5, 100, "Rey"), palabra(36, 100, "Lamas,"), palabra(95, 100, "Brais"),
+            palabra(300, 106, "Itinerario"),
+        ])
+        self.assertEqual([" ".join(p[5] for p in a) for a in anacos],
+                         ["Rey Lamas, Brais", "Itinerario"])
+
+    def test_so_as_imaxes_dixitais_van_pola_lectura_reforzada(self):
+        ruido = np.random.default_rng(1).integers(200, 256, (300, 400, 3), np.uint8)
+        self.assertFalse(ocr_captura._e_dixital(ruido))
+        self.assertTrue(ocr_captura._e_dixital(np.full((300, 400, 3), 255, np.uint8)))
+
+    def test_coma_lida_coma_punto(self):
+        anaco = [(90, 0, 0, 1, 1, "Pereiro."), (90, 2, 0, 3, 1, "Brais")]
+        self.assertEqual([p[5] for p in ocr_captura._coma_lida_coma_punto(anaco)], ["Pereiro,", "Brais"])
+
+    def test_nome_sen_coma_e_columna_baixo_titulo(self):
+        texto = "Brais Pereiro Souto\nApelidos\nLamas\nIES San Clemente"
+        caixas = []
+        for y, liña in zip((0, 100, 112, 400), re.finditer(r"[^\n]+", texto)):
+            caixas.append((liña.start(), liña.end(), (0, y, 80, y + 10)))
+        self.assertEqual(_valores(texto, ocr_captura.celas(texto, caixas)), ["Brais Pereiro Souto", "Lamas"])
+
+
+class TestImaxesIncrustadas(unittest.TestCase):
+    def test_nome_nunha_imaxe_dun_docx(self):
+        import docx
+
+        imaxe = Image.new("RGB", (700, 120), "white")
+        ImageDraw.Draw(imaxe).text(
+            (20, 40), "DNI 00000000T de Brais Pereiro Souto", fill="black", font=ImageFont.load_default(26))
+        datos = io.BytesIO()
+        imaxe.save(datos, "PNG")
+        documento = docx.Document()
+        documento.add_picture(io.BytesIO(datos.getvalue()))
+        pipeline._redactar_imaxes_docx(documento, {})
+        novos = [p.blob for p in documento.part.package.iter_parts() if p.content_type == "image/png"]
+        self.assertEqual(len(novos), 1)
+        self.assertNotEqual(novos[0], datos.getvalue())
+        with Image.open(io.BytesIO(novos[0])) as saida:
+            self.assertEqual(saida.size, (700, 120))
+            self.assertNotIn("00000000", pytesseract.image_to_string(saida))
+
+    def test_o_mesmo_nome_en_calquera_orde(self):
+        self.assertEqual(pipeline._clave_de_mencion("Pereiro Souto, Brais"),
+                         pipeline._clave_de_mencion("Brais Pereiro Souto"))
+
+
+class TestTablasSenCabeceirasCoñecidas(unittest.TestCase):
+    def _celas(self, texto):
+        return _valores(texto, celas_de_texto_delimitado(texto))
+
+    def test_outros_titulos(self):
+        texto = "Apelidos do alumno;DNI do alumno;Centro\nPereiro Souto;00000000T;CPR Santiago Apóstol\n"
+        self.assertEqual(self._celas(texto), ["Pereiro Souto", "00000000T"])
+
+    def test_titulos_que_non_din_nada(self):
+        texto = "c1,c2,c3,c4\n1000,X000111,Pereiro,Brais\n1001,00000000T,Souto,Uxía\n"
+        self.assertEqual(self._celas(texto), ["X000111", "Pereiro", "Brais", "00000000T", "Souto", "Uxía"])
+
+    def test_sen_cabeceira(self):
+        texto = "1000\tBrais Pereiro Souto\n1001\tUxía Lamas Rey\n"
+        self.assertEqual(self._celas(texto), ["Brais Pereiro Souto", "Uxía Lamas Rey"])
+
+    def test_concellos_non_son_persoas(self):
+        self.assertEqual(self._celas("Concello,Habitantes,Superficie\nLugo,98000,300\nVigo,290000,109\n"), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
