@@ -84,7 +84,7 @@ def _ler_palabras(gris) -> list:
         datos = _tesseract(imaxe, modo)
         for i, texto in enumerate(datos["text"]):
             confianza = float(datos["conf"][i])
-            if not texto.strip() or confianza < _CONFIANZA_MINIMA:
+            if not texto.strip(" |") or confianza < _CONFIANZA_MINIMA:  # "|": bordo dunha reixa
                 continue
             x, y, ancho, alto = (datos[c][i] / k for c in ("left", "top", "width", "height"))
             if _ALTURA_PALABRA[0] <= alto <= _ALTURA_PALABRA[1]:
@@ -177,7 +177,24 @@ def _anacos(palabras: list) -> list:
             mellor[1].append(palabra)
         else:
             anacos.append([palabra])
-    return sorted(anacos, key=lambda a: ((a[0][2] + a[0][4]) // 2, a[0][1]))
+    return _en_orde_de_lectura(anacos)
+
+
+def _en_orde_de_lectura(anacos: list) -> list:
+    """Fila a fila e, dentro de cada fila, de esquerda a dereita. As celas
+    dunha fila non rematan á mesma altura exacta (acentos, letras con rabo):
+    ordenando só pola altura saían trocadas."""
+    def centro(anaco):
+        return float(np.median([(p[2] + p[4]) / 2 for p in anaco]))
+
+    filas = []  # (centro da primeira, anacos)
+    for anaco in sorted(anacos, key=centro):
+        altura = float(np.median([p[4] - p[2] for p in anaco]))
+        if filas and centro(anaco) - filas[-1][0] <= 0.5 * altura:
+            filas[-1][1].append(anaco)
+        else:
+            filas.append((centro(anaco), [anaco]))
+    return [a for _, fila in filas for a in sorted(fila, key=lambda a: a[0][1])]
 
 
 # -- nomes e documentos pola forma do anaco ----------------------------------

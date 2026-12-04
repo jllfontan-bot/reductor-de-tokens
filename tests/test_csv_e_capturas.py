@@ -6,6 +6,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -13,7 +14,7 @@ import numpy as np  # noqa: E402
 import pytesseract  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
-from anonimizador import ner, ocr_captura, pipeline  # noqa: E402
+from anonimizador import copia_md, ner, ocr_captura, pipeline  # noqa: E402
 from anonimizador.taboas_pdf import celas_de_texto_delimitado  # noqa: E402
 
 CSV = (
@@ -68,6 +69,28 @@ class TestCapturas(unittest.TestCase):
         ])
         self.assertEqual([" ".join(p[5] for p in a) for a in anacos],
                          ["Rey Lamas, Brais", "Itinerario"])
+
+    def test_celas_dunha_fila_en_orde_aínda_que_non_midan_igual(self):
+        def palabra(x, y0, y1, texto):
+            return (90, x, y0, x + 8 * len(texto), y1, texto)
+
+        anacos = ocr_captura._anacos([
+            palabra(300, 99, 108, "Informática"), palabra(5, 101, 113, "Rey,"), palabra(150, 100, 110, "00000000T"),
+            palabra(5, 130, 140, "Souto"), palabra(500, 100, 110, "|"),
+        ])
+        self.assertEqual([a[0][5] for a in anacos], ["Rey,", "00000000T", "Informática", "|", "Souto"])
+
+    def test_no_md_cada_fila_da_captura_vai_nunha_liña(self):
+        texto = "Pereiro Souto, Brais\n00000000T\nLamas Rey, Uxía"
+        caixas = [((0, 0, 50, 10), 0, 20), ((80, 0, 120, 10), 21, 30), ((0, 20, 50, 30), 31, 46)]
+        info = SimpleNamespace(texto=texto, palabras=[
+            SimpleNamespace(inicio=a, fin=b, rect=r, captura=True) for r, a, b in caixas])
+        self.assertEqual(copia_md._xuntar_filas_de_captura(info, texto, None),
+                         "Pereiro Souto, Brais 00000000T\nLamas Rey, Uxía")
+        locais = [(0, 20, "PERSOA_000001"), (21, 30, "[DNI_NIE]")]
+        self.assertEqual(
+            copia_md._xuntar_filas_de_captura(info, "PERSOA_000001\n[DNI_NIE]\nLamas Rey, Uxía", locais),
+            "PERSOA_000001 [DNI_NIE]\nLamas Rey, Uxía")
 
     def test_so_as_imaxes_dixitais_van_pola_lectura_reforzada(self):
         ruido = np.random.default_rng(1).integers(200, 256, (300, 400, 3), np.uint8)
