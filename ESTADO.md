@@ -133,7 +133,7 @@ manual y con una traducción de cortesía de los textos legales.
   - Pendiente para F2: `aforro_ia.py` sigue con los textos `copia_md.*` en `en`=copia de `es` hasta traducir;
     el selector de idioma de la pantalla (`conversor.html`, `pantalla_conversor.py:208`) aún no ofrece English.
 - 12/12/2026 — **F2 hecha** (pantalla, CLI y salida):
-  - `textos/en.json`: las 237 claves traducidas (borrador de Sonnet; **pendiente repaso con Opus**).
+  - `textos/en.json`: las 237 claves traducidas (borrador de Sonnet; repasado con Opus, ver abajo).
     Cabecera del `.md`, índice y marcas de página salen del mismo fichero. Clave nueva
     `conversor.anonimizado` (en los tres idiomas; antes la cabecera llevaba `anonimizado:` fijo) y
     `pantalla_conversor.aviso_idiomas_anon` (aviso junto a «Convertir anonimizando», en en/es/gl).
@@ -151,4 +151,17 @@ manual y con una traducción de cortesía de los textos legales.
     probar un escaneo real en castellano en F6.
   - Pantalla probada con el navegador (página real con `api` simulada) en en, gl y es.
   - Tests: 1.335, solo fallan los 2 de `test_copia_md_sen_debuxos` (pymupdf/`find_tables()`, previos).
-  - Pendiente: repaso de `en.json` con Opus; F3 (manual en inglés y PDF en `docs/en/`).
+  - Pendiente: F3 (manual en inglés y PDF en `docs/en/`).
+- 12/12/2026 — **Repaso de `en.json` con Opus** (35 de 239 claves; huecos, HTML y saltos iguales a `es.json`):
+  - Terminología fijada para F3 y F5: «registro de correspondencias» → *mapping register*
+    (antes *correspondence register*, que en inglés suena a registro de cartas); «tapar» → *hide*;
+    «índice» → *Contents* / *table of contents* (en inglés *index* es el índice alfabético);
+    «cargo» → *office*; «número suelto» → *Stray number*; ortografía británica con -ize
+    (*licence*, *cancelled*, *anonymize*).
+  - AEPD explicada (*Spanish Data Protection Agency (AEPD, …)*); aviso de idiomas: *names and ID
+    numbers (DNI, NIE) in Spanish and Galician texts*. Licencia: *at your option* (fórmula habitual);
+    sin cambios de sentido en los textos legales y de privacidad.
+  - El nombre de la app sigue «Reductor de tokens» en `conversor.nome` (decisión de F4).
+  - Los nombres de fichero `.incompleto.md` e `.indice.md` y la opción `--rexistro` siguen en gallego/
+    castellano porque están fijos en el código.
+  - Tests: 1.335, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
