@@ -1,0 +1,112 @@
+# ESTADO — Inglés como idioma preferente del Reductor de tokens
+
+> **Datos de Partner Center (12/12/2026):** cerca del 50 % de las descargas son de España, y la
+> mayoría de las demás de países de habla hispana. **Esto no indica falta de interés:** la ficha y
+> la app solo están en castellano y gallego, así que quien habla inglés no la encuentra o no la
+> entiende. Las descargas no pueden medir una demanda en inglés que hoy no se atiende.
+> Por eso se sigue adelante con la opción A (ver Decisiones).
+
+Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). Sin commits todavía.
+Sin push ni etiquetas `msix-v*` sin permiso del usuario.
+
+## Decisiones (12/12/2026)
+
+- **Alcance: todo.** Pantalla, CLI, mensajes, manual, instaladores, ficha de la Store,
+  notas de Partner Center y textos legales.
+- **Idioma según el sistema.** Si hay una preferencia guardada (`preferencias.json` o
+  `ANONIMIZADOR_IDIOMA`), se usa esa. Si no, la app usa castellano cuando el sistema está
+  en castellano, gallego cuando está en gallego, e inglés en cualquier otro caso
+  (`POR_DEFECTO = "en"`).
+- **El motor no trata documentos en inglés** (comprobado el 12/12/2026):
+  - Anonimizar usa el modelo spaCy `es_core_news_md` (`ner.py`), las listas del INE, los
+    patrones de DNI/NIE y las palabras funcionales en castellano y gallego. Los nombres
+    ingleses y los identificadores extranjeros no se detectan de forma fiable.
+  - OCR: `pdf.py:26` prueba primero `spa+glg`. El paquete trae `eng.traineddata`, pero
+    solo se usa si no está `spa`.
+  - Reducir tokens funciona con cualquier texto, aunque las heurísticas de `aforro_ia.py`
+    (contadores de página, abreviaturas) son las del castellano y el gallego.
+- **Opción A, decidida por el usuario.** Interfaz y documentación en inglés, con el motor
+  igual. Dos mejoras pequeñas: OCR `spa+glg+eng` y la heurística «Page N of M». La pantalla y
+  la ficha de la Store dirán claramente que anonimizar es solo para documentos en castellano
+  y gallego. La opción B (motor en inglés) queda descartada: excede lo que se puede mantener.
+- **Misma app en la Store, no una nueva.** Los usuarios actuales conservan su idioma (ver F1 y F5).
+- `idioma.py` y `textos/*.json` dejan de ser iguales a los del Anonimizador. Hay que
+  apuntarlo en `MOTOR.md`. El Anonimizador comparte `preferencias.json`: si lee `"en"`, pasa
+  a `es` (`idioma.py:69`), así que no se rompe, pero hay que comprobarlo en la fase 6.
+
+## Fases — opción A completa (decidido por el usuario el 12/12/2026)
+
+Se hacen las seis fases, F1 a F6, sin nada aplazado: la primera versión en inglés sale con el
+manual y con una traducción de cortesía de los textos legales.
+
+### F1 — Núcleo de idiomas · Modelo: Sonnet · Esfuerzo: medio
+- `src/anonimizador/idioma.py`:
+  - `IDIOMAS` pasa a `{"en","es","gl"}` y `POR_DEFECTO` a `"en"`.
+  - Detección del idioma del sistema:
+    - Windows: `GetUserDefaultUILanguage` con ctypes.
+    - Mac: `AppleLanguages`.
+    - Si no se puede: `LANG` o `locale`.
+  - La cadena de respaldo (`:109`, `:118`) deja de estar fijada a gl/es: será idioma → en → es.
+- `formatos/_comun.py:24-82`: añadir la tabla `en`, y que `t()` no falle con un idioma desconocido.
+- Otros puntos con es/gl fijos: `aforro_ia.py:49`, `pipeline.py:650`.
+- Tests:
+  - `test_idioma.py:40-41`: el defecto pasa a `en`, y se prueba la detección con el sistema simulado.
+  - La paridad de claves y huecos (`:129-135`) cubre los tres idiomas.
+- En esta fase, `en.json` puede ser provisional (copia de `es.json`).
+- **Usuarios actuales:** si no hay preferencia guardada pero la app ya se usó antes (existe
+  `Documentos\Anonimizador` o un rexistro previo), guardar el idioma con el que venían
+  funcionando (`es` o `gl`) en vez de detectar el del sistema. Así nadie la ve cambiar de
+  idioma al actualizar, aunque su Windows esté en inglés.
+- **Hecho:** tests verdes con `PYTHONPATH=src python3 -m unittest discover -s tests` y commit.
+- **Corte:** tras el commit.
+
+### F2 — Traducir pantalla, CLI y salida · Modelo: Sonnet (repaso con Opus) · Esfuerzo: medio
+- `textos/en.json`: las 237 claves, unas 2.200 palabras.
+- Textos que el motor escribe en el `.md` (portada, marcas de página, índice).
+- Heurísticas en inglés en `aforro_ia.py:217-310`: «Page N of M» y abreviaturas.
+- `templates/conversor.html:112-115`: botón English primero, y el JS (`:225`, `:556-559`).
+- `pantalla_conversor.py:55,90`: mapa del manual con `en` (el PDF llega en F3).
+- Aviso junto a la casilla de anonimizar (en los tres idiomas): detecta nombres y
+  documentos de identidad solo en textos en castellano y gallego.
+- OCR: `pdf.py:26` pasa a `spa+glg+eng`. Hay que probar que no empeora los escaneos en castellano.
+- **Hecho:** pantalla probada en los tres idiomas, tests verdes y commit.
+
+### F3 — Manual en inglés · Modelo: Sonnet · Esfuerzo: medio
+- `docs/fonte/10-…en.html`, a partir del castellano (unas 2.100 palabras).
+- Capturas en `docs/fonte/img/en/conversor/`: añadir `en` a `capturar_pantallas_conversor.py`
+  y a `datos_exemplo.py`.
+- PDF en `docs/en/`: añadir `en` a `xerar_pdfs.py:28-31`.
+- **Hecho:** PDF generado y enlazado desde la pantalla, y commit.
+
+### F4 — Instaladores · Modelo: Sonnet · Esfuerzo: medio
+- `instalador/msix/AppxManifest-conversor.xml:33-48`: `en-US` como primer recurso (el
+  idioma por defecto del paquete) y descripción en inglés.
+- `montar_msix.py:89`.
+- `instalador/windows/instalador-conversor.nsi:89-127`: las 22 macros `TEXTO` con versión en inglés.
+- **Decisión pendiente del usuario:** el nombre de la app en inglés (¿«Token Reducer»?, ¿se mantiene «Reductor de tokens»?).
+- **Hecho:** paquetes de prueba generados y commit.
+
+### F5 — Store y textos legales · Modelo: Opus · Esfuerzo: alto
+- **Misma app, no una nueva** (lo decidió el usuario el 12/12/2026). La Store enseña a cada usuario la ficha
+  en su idioma: las de es y gl no cambian. Las novedades en castellano y gallego dirán «ahora
+  también en inglés; si usas la app en castellano o gallego, no cambia nada». Antes de publicar,
+  comprobar en la documentación de Partner Center qué ficha ve quien tiene Windows en otro
+  idioma (francés, alemán…).
+- Ficha en-US en `docs/store/ficha-store-conversor.md`, sin mover ni renombrar `docs/store/*`.
+- La ficha en inglés tiene que dejar claro que anonimizar es solo para documentos en castellano y gallego.
+- `politica-privacidad-conversor.md` y `condiciones-de-uso-reductor.md` en inglés, como
+  traducción de cortesía: el texto dirá que manda la versión en castellano. El usuario tiene
+  que aprobar la traducción.
+- Notas de Partner Center y JOINUP (en el pendrive: `continuar-20261204/documentos/…`) y
+  capturas de la ficha en inglés.
+- **Hecho:** textos aprobados por el usuario y commit.
+
+### F6 — Prueba en Windows y versión · Modelo: Sonnet · Esfuerzo: medio
+- Subir la versión (¿1.5.0?), montar el MSIX y el .exe de prueba y probar:
+  - con el sistema en inglés, en castellano y en gallego;
+  - con una preferencia ya guardada;
+  - que el Anonimizador sigue bien con `"en"` en `preferencias.json`.
+- **Hecho:** pruebas anotadas. Push y envío a la Store solo con permiso del usuario.
+
+## Hecho
+- 12/12/2026: exploración. Clon local actualizado (`main` 49d57d2 → d0151ce), rama creada y este plan.
