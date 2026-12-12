@@ -647,7 +647,7 @@ def _redactar_texto_da_imaxe(datos: bytes, codigos_do_documento: dict) -> bytes 
             substitucions = []
             for e in entidades:
                 if e.etiqueta == "PERSOA":
-                    etiqueta = "PERSONA" if lingua == "es" else "PERSOA"
+                    etiqueta = "PERSOA" if lingua == "gl" else "PERSONA"
                 elif e.etiqueta == "DNI_NIE":
                     etiqueta = "DNI_NIE"
                 elif e.etiqueta in _ETIQUETA_REDACCION:

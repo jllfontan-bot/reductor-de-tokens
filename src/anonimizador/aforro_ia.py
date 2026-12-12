@@ -46,7 +46,7 @@ _MINIMO_PAXINAS = 3
 _FRACCION_ANCHO = 0.6
 _ANCHO_MAXIMO = 150
 
-_MARCAS_PAXINA = ("gl", "es")
+_MARCAS_PAXINA = ("gl", "es", "en")
 
 
 @dataclass(frozen=True)
@@ -186,9 +186,12 @@ def _limpar_espazos(texto: str) -> str:
 
 def _patron_marca() -> re.Pattern:
     """Marca de páxina nos dous idiomas (`<!-- páxina 3 -->` / `<!-- página 3 -->`)."""
-    modelos = []
+    modelos, vistos = [], set()
     for lingua in _MARCAS_PAXINA:
         modelo = idioma.t("copia_md.paxina", lingua, n="NNN")
+        if modelo in vistos:  # en provisional = es: sen alternativas repetidas
+            continue
+        vistos.add(modelo)
         modelos.append(re.escape(modelo).replace("NNN", r"(\d+)"))
     return re.compile(r"^<!-- (?:" + "|".join(modelos) + r") -->[ \t]*$", re.M)
 

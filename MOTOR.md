@@ -95,6 +95,14 @@ src/anonimizador/titulos_pdf.py
 - Revisado o 29/11 con `git log fbfd6ae..main -- src tests` no outro repo (`main` en `51420c4`): `846627d`,
   `e571d71` e `6f1437b` (número de formato, xa en `main`). O código dos tres está aquí; de `e571d71` non se trae
   `tests/test_servizo_chaveiro.py` (proba a reversión desde o Anonimizador, descartada por D6).
+- **Idiomas (opción A, F1, 12/12/2026): `idioma.py` e `textos/*.json` xa NON son iguais aos do Anonimizador.**
+  `idioma.py`: `IDIOMAS = {en, es, gl}`, `POR_DEFECTO = "en"`, detección do idioma do sistema
+  (`idioma_do_sistema`), regra dos usuarios antigos (`datos_rexistro` sen idioma decidido -> `es`, gardado) e
+  cadea de respaldo idioma -> en -> es. `textos/en.json` (novo; en F1 copia provisional de `es.json`) e a táboa
+  `en` de `formatos/_comun.py`. Tamén tocan `aforro_ia.py` (`_MARCAS_PAXINA` con `en`) e `pipeline.py` (prefixo
+  `PERSOA` só en galego). `preferencias.json` pode levar `idioma_auto: true` e `idioma: "en"`; o Anonimizador
+  le `en` como `es` (`idioma.py` de alá). Ao pasar correccións que toquen estes ficheiros, `git am --reject` e
+  repasar a man; non copiar `idioma.py` nin `textos/*.json` enteiros desde o outro repo.
 
 ## Contrato do rexistro (D6)
 

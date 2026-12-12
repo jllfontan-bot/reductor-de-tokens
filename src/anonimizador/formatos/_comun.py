@@ -22,6 +22,36 @@ class Conversion:
 
 
 _TEXTOS = {
+    "en": {
+        "folla_oculta": "Hidden sheet skipped: «{nome}».",
+        "filas_ocultas": "Sheet «{nome}»: {n} hidden rows skipped.",
+        "columnas_ocultas": "Sheet «{nome}»: {n} hidden columns skipped.",
+        "celas_invisibles": ("Sheet «{nome}»: {n} cell(s) with text that cannot be seen (font the same color as the background, "
+                             "format that displays nothing, or text covered by merged cells) skipped."),
+        "folla_grande": ("Sheet «{nome}» has {n} rows (more than {max}): a Markdown table that "
+                         "large uses a lot of tokens; better to keep it in a separate .csv."),
+        "folla_a_csv": ("Sheet of {n} rows and {m} columns, saved separately as «{ficheiro}» "
+                        "(a table that large uses a lot of tokens). Columns: {columnas}."),
+        "aviso_a_csv": "Sheet «{nome}» ({n} rows) was saved separately as «{ficheiro}».",
+        "comentarios": "Cell comments:",
+        "diapositiva": "Slide {n}",
+        "diapositiva_oculta": "Hidden slide {n} skipped.",
+        "notas_orador": "Speaker notes:",
+        "imaxes_omitidas": "{n} images without alternative text skipped.",
+        "imaxe_alt": "[image: {alt}]",
+        "grafico": "[chart]",
+        "obxecto": "[object not converted]",
+        "correo_de": "From",
+        "correo_para": "To",
+        "correo_cc": "CC",
+        "correo_cco": "BCC",
+        "correo_responder_a": "Reply-To",
+        "correo_data": "Date",
+        "correo_anexos": "Attachments:",
+        "correo_anexos_sen_converter": ("{n} attachments not converted (listed at the end of the .md): "
+                                        "save them and convert them separately."),
+        "correo_imaxes_incrustadas": "{n} images embedded in the email skipped (signatures, logos...).",
+    },
     "es": {
         "folla_oculta": "Hoja oculta omitida: «{nome}».",
         "filas_ocultas": "Hoja «{nome}»: {n} filas ocultas omitidas.",
@@ -86,7 +116,14 @@ _TEXTOS = {
 
 
 def t(clave: str, **valores) -> str:
-    return _TEXTOS[idioma.actual()][clave].format(**valores)
+    """Texto en el idioma actual; si el idioma no tiene tabla o le falta la
+    clave, cae a en y luego a es (mismo orden que `idioma.t`)."""
+    lingua = idioma.actual()
+    for i in dict.fromkeys((lingua, "en", "es")):
+        texto = _TEXTOS.get(i, {}).get(clave)
+        if texto is not None:
+            return texto.format(**valores)
+    raise KeyError(clave)
 
 
 def formatar_numero(valor: float) -> str:

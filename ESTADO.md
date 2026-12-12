@@ -6,7 +6,7 @@
 > entiende. Las descargas no pueden medir una demanda en inglés que hoy no se atiende.
 > Por eso se sigue adelante con la opción A (ver Decisiones).
 
-Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). Sin commits todavía.
+Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1 hecha; sigue F2.
 Sin push ni etiquetas `msix-v*` sin permiso del usuario.
 
 ## Decisiones (12/12/2026)
@@ -110,3 +110,21 @@ manual y con una traducción de cortesía de los textos legales.
 
 ## Hecho
 - 12/12/2026: exploración. Clon local actualizado (`main` 49d57d2 → d0151ce), rama creada y este plan.
+- 12/12/2026 — **F1 hecha** (núcleo de idiomas):
+  - `idioma.py`: `IDIOMAS={en,es,gl}`, `POR_DEFECTO="en"`, `idioma_do_sistema()` (Windows
+    `GetUserDefaultUILanguage`, Mac `AppleLanguages`, si no `LANG`/`locale`; cacheada), respaldo
+    idioma → en → es en `t()` y `textos_con_prefixo()`, `textos()` devuelve `{}` con idioma desconocido.
+    Código de persona `PERSONA_` también en inglés (el motor solo anonimiza es/gl).
+  - Usuarios actuales: sin `idioma` guardado y con `datos_rexistro` en la carpeta de trabajo → se guarda
+    `es` (era el único defecto de las versiones anteriores; el gallego ya lo guardó quien lo eligió).
+    **Detalle de diseño:** `main()` crea `Documentos\Anonimizador` antes de arrancar, así que esa carpeta
+    existe siempre y no sirve de señal; se usa `datos_rexistro`. Para que un usuario nuevo no pase por
+    «antiguo» cuando se cree su registro, la primera decisión escribe `idioma_auto: true` en
+    `preferencias.json` (un usuario nuevo sigue el idioma del sistema, no se le guarda `idioma`).
+  - `formatos/_comun.py`: tabla `en` y `t()` con respaldo; `aforro_ia.py`: marcas de página también `en`;
+    `pipeline.py`: prefijo `PERSOA` solo en gallego.
+  - `textos/en.json`: provisional (copia de `es.json`); la traducción es de F2.
+  - Tests: `test_idioma.py` (defecto `en`, detección simulada en Windows/Mac/locale, regla de usuarios
+    actuales, paridad de los tres idiomas). `MOTOR.md` anota que `idioma.py` y `textos/*.json` divergen.
+  - Pendiente para F2: `aforro_ia.py` sigue con los textos `copia_md.*` en `en`=copia de `es` hasta traducir;
+    el selector de idioma de la pantalla (`conversor.html`, `pantalla_conversor.py:208`) aún no ofrece English.
