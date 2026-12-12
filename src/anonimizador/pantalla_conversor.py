@@ -52,7 +52,9 @@ _ICONA = Path(__file__).resolve().parents[3] / "conversor.ico"
 _VISTA_PREVIA_MAXIMA = 200_000  # caracteres do texto anonimizado na revisión
 _RAIZ_CODIGO = Path(__file__).resolve().parents[2]
 URL_CODIGO = "https://github.com/jllfontan-bot/reductor-de-tokens"
-MANUAL = {"gl": "10-Manual-do-conversor.pdf", "es": "es/10-Manual-del-conversor.pdf"}
+# `en`: o PDF en inglés chega na F3; mentres tanto, o castelán.
+MANUAL = {"gl": "10-Manual-do-conversor.pdf", "es": "es/10-Manual-del-conversor.pdf",
+          "en": "es/10-Manual-del-conversor.pdf"}
 
 
 def modo_anonimizado() -> str:
@@ -87,7 +89,7 @@ def manual_de_uso() -> Path | None:
     """O PDF do manual do conversor no idioma escollido (no paquete, `docs/`
     vai canda o código; no repositorio, na súa raíz)."""
     for docs in (_RAIZ_CODIGO.parent / "docs", _RAIZ_CODIGO / "docs"):
-        pdf = docs / MANUAL["es" if idioma.actual() == "es" else "gl"]
+        pdf = docs / MANUAL.get(idioma.actual(), MANUAL["es"])
         if pdf.is_file():
             return pdf
     return None

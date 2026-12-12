@@ -235,5 +235,7 @@
  "follas.aviso.macros": "Macros: borradas.",
  "follas.aviso.miniatura": "Miniatura do documento: borrada.",
  "follas.aviso.configuracion": "Configuración de impresión e da vista (área de impresión, títulos, axustes): borrada.",
- "conversor.folla_grande_anonimizada": "Unha folla ten {n} filas (máis de {max}): anonimizando vai enteira no .md, sen .csv á parte."
+ "conversor.folla_grande_anonimizada": "Unha folla ten {n} filas (máis de {max}): anonimizando vai enteira no .md, sen .csv á parte.",
+ "conversor.anonimizado": "anonimizado",
+ "pantalla_conversor.aviso_idiomas_anon": "Anonimizar só detecta nomes e documentos de identidade (DNI, NIE) en textos en castelán e galego. Noutros idiomas non é fiable: revisa o resultado a man."
 }

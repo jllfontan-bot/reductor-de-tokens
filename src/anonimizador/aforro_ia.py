@@ -302,12 +302,16 @@ _ELEMENTO_DE_LISTA = re.compile(r"^(?:[-*+•–—]\s|\(?\d+[.)]\s|\(?[A-Za-zª
 _COMEZO_DE_BLOQUE = re.compile(
     r"(?i)^(?:art[íi]culo|artigo|cap[íi]tulo|t[íi]tulo|secci[óo]n|sec[cç][ãa]o|disposici[óo]n|anexo|"
     r"anexe|exposici[óo]n|preámbulo|pre[aá]mbulo|primero|segundo|tercero|cuarto|quinto|sexto|primeiro|terceiro|"
-    r"cuarto|quinto|sexto|xeral|resolvo|resuelvo|dispoño|dispongo|acordo|acuerdo|fdo\.?|asdo\.?)\b"
+    r"cuarto|quinto|sexto|xeral|resolvo|resuelvo|dispoño|dispongo|acordo|acuerdo|fdo\.?|asdo\.?|"
+    r"(?-i:Chapter|CHAPTER|Section|SECTION|Appendix|APPENDIX|Schedule|SCHEDULE|Clause|CLAUSE|Whereas|WHEREAS))\b"
 )
 _ABREVIATURAS = {
     "art.", "arts.", "núm.", "nº.", "n.º", "apdo.", "p.", "pp.", "sr.", "sra.", "srta.", "d.", "dª.", "dña.", "ud.",
     "uds.", "excmo.", "excma.", "ilmo.", "ilma.", "c/", "vid.", "cfr.", "ref.", "pág.", "págs.", "páx.", "páxs.",
     "tel.", "etc.", "dto.", "dpto.", "ctra.", "avda.", "pza.", "cap.", "disp.", "ex.", "vol.", "fol.", "sec.",
+    # inglés (sen «no.»: choca coa palabra «no» que remata frases en castelán)
+    "mr.", "mrs.", "ms.", "dr.", "prof.", "st.", "inc.", "ltd.", "corp.", "vs.", "e.g.", "i.e.", "cf.", "fig.",
+    "approx.", "dept.", "para.",
 }
 # Palabra antes do guión + palabra despois: o guión é de verdade, non de corte.
 _GUION_FIXO = {("decreto", "ley"), ("decreto", "lei"), ("decreto", "legislativo"), ("decreto", "lexislativo")}

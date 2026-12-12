@@ -6,7 +6,7 @@
 > entiende. Las descargas no pueden medir una demanda en inglés que hoy no se atiende.
 > Por eso se sigue adelante con la opción A (ver Decisiones).
 
-Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1 hecha; sigue F2.
+Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1 y F2 hechas; sigue F3.
 Sin push ni etiquetas `msix-v*` sin permiso del usuario.
 
 ## Decisiones (12/12/2026)
@@ -30,6 +30,10 @@ Sin push ni etiquetas `msix-v*` sin permiso del usuario.
   la ficha de la Store dirán claramente que anonimizar es solo para documentos en castellano
   y gallego. La opción B (motor en inglés) queda descartada: excede lo que se puede mantener.
 - **Misma app en la Store, no una nueva.** Los usuarios actuales conservan su idioma (ver F1 y F5).
+- **Usuarios actuales (aprobado por el usuario el 12/12/2026, implementado en F1):** si existe
+  `datos_rexistro` y no hay idioma guardado, se guarda `es`, para que nadie vea cambiar el idioma al
+  actualizar. La marca `idioma_auto: true` en `preferencias.json` evita que un usuario nuevo pase por
+  antiguo cuando se le cree su registro.
 - `idioma.py` y `textos/*.json` dejan de ser iguales a los del Anonimizador. Hay que
   apuntarlo en `MOTOR.md`. El Anonimizador comparte `preferencias.json`: si lee `"en"`, pasa
   a `es` (`idioma.py:69`), así que no se rompe, pero hay que comprobarlo en la fase 6.
@@ -128,3 +132,23 @@ manual y con una traducción de cortesía de los textos legales.
     actuales, paridad de los tres idiomas). `MOTOR.md` anota que `idioma.py` y `textos/*.json` divergen.
   - Pendiente para F2: `aforro_ia.py` sigue con los textos `copia_md.*` en `en`=copia de `es` hasta traducir;
     el selector de idioma de la pantalla (`conversor.html`, `pantalla_conversor.py:208`) aún no ofrece English.
+- 12/12/2026 — **F2 hecha** (pantalla, CLI y salida):
+  - `textos/en.json`: las 237 claves traducidas (borrador de Sonnet; **pendiente repaso con Opus**).
+    Cabecera del `.md`, índice y marcas de página salen del mismo fichero. Clave nueva
+    `conversor.anonimizado` (en los tres idiomas; antes la cabecera llevaba `anonimizado:` fijo) y
+    `pantalla_conversor.aviso_idiomas_anon` (aviso junto a «Convertir anonimizando», en en/es/gl).
+  - `aforro_ia.py`: «Page N of M» ya lo cubría `_CONTADOR_PAXINA` desde F1; se añaden abreviaturas
+    inglesas (sin «no.», que choca con «no» al final de frase en castellano) y comienzos de bloque
+    `Chapter/Section/Appendix/Schedule/Clause/Whereas` (solo con mayúscula inicial, para no romper
+    frases que continúan). Tests nuevos en `test_aforro_ia.py`.
+  - `conversor.html`: botón English primero; `pantalla_conversor.py`: `MANUAL["en"]` apunta al PDF en
+    castellano hasta F3 (respaldo) y `manual_de_uso()` usa `MANUAL.get(idioma, es)`.
+  - OCR: `_IDIOMAS_PREFERIDOS = ("spa+glg+eng", "spa+glg", "spa", "eng")`. Comprobación: 36 páginas
+    sintéticas (castellano, gallego e inglés; 4 tipografías × 3 niveles de ruido/desenfoque/giro),
+    word-accuracy con tesseract 5, `spa+glg` frente a `spa+glg+eng`: es 0,918 → 0,921; gl 0,920 →
+    0,918; en 0,863 → 0,868. Las diferencias son de ±1 palabra por página, sin degradación sistemática
+    (los casos ilegibles lo son con ambas). **Límite:** texto sintético, no escaneos reales; conviene
+    probar un escaneo real en castellano en F6.
+  - Pantalla probada con el navegador (página real con `api` simulada) en en, gl y es.
+  - Tests: 1.335, solo fallan los 2 de `test_copia_md_sen_debuxos` (pymupdf/`find_tables()`, previos).
+  - Pendiente: repaso de `en.json` con Opus; F3 (manual en inglés y PDF en `docs/en/`).

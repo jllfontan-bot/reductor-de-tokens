@@ -461,7 +461,7 @@ def _cabeceira(orixe: str, anonimizado: bool, data: datetime.date, paxinas: int 
         liñas.append(f"{idioma.t('conversor.paxinas')}: {paxinas}")
     if ficheiros is not None:
         liñas.append(f"{idioma.t('conversor.ficheiros')}: {ficheiros}")
-    liñas.append(f"anonimizado: {idioma.t('conversor.si' if anonimizado else 'conversor.non')}")
+    liñas.append(f"{idioma.t('conversor.anonimizado')}: {idioma.t('conversor.si' if anonimizado else 'conversor.non')}")
     if anonimizado:
         liñas.append(f"{idioma.t('conversor.revisado')}: {idioma.t('conversor.si' if revisado else 'conversor.non')}")
         if posibles_fugas:
