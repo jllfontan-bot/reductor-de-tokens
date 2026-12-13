@@ -20,9 +20,9 @@
  "msx.contrasinal_actual": "the current password does not match",
  "msx.contrasinal_curta": "the reversal password must be at least {n} characters long",
  "msx.contrasinal_incorrecta": "incorrect reversal password",
- "msx.dni_distintos": "{a} and {b} have different confirmed DNI numbers: they cannot be merged",
- "msx.homonimo": "possible namesake: the name '{nome}' matches {codigos} with no DNI to confirm it",
- "msx.homonimo_antigo": "possible namesake: the name '{nome}' matches {codigos} with no DNI to confirm it",
+ "msx.dni_distintos": "{a} and {b} have different confirmed “DNI” numbers: they cannot be merged",
+ "msx.homonimo": "possible namesake: the name '{nome}' matches {codigos} with no “DNI” to confirm it",
+ "msx.homonimo_antigo": "possible namesake: the name '{nome}' matches {codigos} with no “DNI” to confirm it",
  "msx.listado_motivo": "the full listing requires a reason; it is recorded in the audit log",
  "msx.liñas": "the text has {n} line(s) but the original document expects {m} (counting manual line breaks inside each paragraph, in {p} paragraph(s)): {resto} cannot be preserved",
  "msx.modelo": "the language model {modelo} {version} needs spaCy {esixido}, but {instalada} is installed: name detection gets worse without warning (letterheads marked as people, surnames slipping through). Reinstall the program with a package where the two versions match.",
@@ -38,7 +38,7 @@
  "revisar.cargo_detectado": "office detected:",
  "revisar.categoria_texto": "Health, religion or beliefs, sexual orientation or trade union membership. The person already has a code, but this data is sensitive in itself and, together with other details, can help to re-identify them. It is not removed automatically: if it is not needed, generalize it in “Add or generalize”, below.",
  "revisar.categoria_titulo": "Special category data (GDPR art. 9)",
- "revisar.engadir_texto": "One line for each item the program has not hidden. The text alone (<code>John Doe</code>) is replaced by a person code wherever it appears; with <code>=&gt;</code> it is replaced by whatever you write (<code>Calle Real, 5 =&gt; [ADDRESS]</code>, <code>67 years old =&gt; [AGE]</code>); with <code>=&gt;</code> and nothing after it, it is deleted (<code>Internal note. =&gt;</code>). Write it exactly as it appears in the document.",
+ "revisar.engadir_texto": "One line for each item the program has not hidden. The text alone (<code>John Doe</code>) is replaced by a person code wherever it appears; with <code>=&gt;</code> it is replaced by whatever you write (labels such as “<code>[DIRECCIÓN]</code>” or “<code>[TELÉFONO]</code>”: <code>Calle Real, 5 =&gt; [DIRECCIÓN]</code>, <code>654 321 987 =&gt; [TELÉFONO]</code>); with <code>=&gt;</code> and nothing after it, it is deleted (<code>Internal note. =&gt;</code>). Write it exactly as it appears in the document.",
  "revisar.engadir_titulo": "Add or generalize",
  "revisar.exentos_resumo": "{n} person(s) NOT anonymized because they hold public office (judge, magistrate, court clerk/LAJ or forensic doctor): check that the exemption is correct",
  "revisar.exentos_texto": "Criterion of the Spanish Data Protection Agency (AEPD, Legal Office, N/REF 0049/2023): these officials, acting in the exercise of their public duties, do not need to be anonymized. This is an automatic detection based on what appears next to the name: if any of them does NOT really hold that office (or is an expert witness, a party or another participant who SHOULD be anonymized), write their name in “Add or generalize”, below.",
@@ -83,7 +83,7 @@
  "conversor.posibles_fugas": "possible_leaks",
  "conversor.etapa.detectar": "Detecting personal data",
  "conversor.etapa.axustar": "Adjusting the detected names",
- "conversor.etapa.agrupar": "Matching people and DNI numbers",
+ "conversor.etapa.agrupar": "Matching people and “DNI” numbers",
  "conversor.etapa.codigos": "Assigning codes",
  "conversor.etapa.riscos": "Looking for possible leaks",
  "conversor.etapa.markdown": "Generating the Markdown",
@@ -237,5 +237,5 @@
  "follas.aviso.configuracion": "Print and view settings (print area, titles, adjustments): deleted.",
  "conversor.folla_grande_anonimizada": "A sheet has {n} rows (more than {max}): when anonymizing, it goes whole into the .md, with no separate .csv.",
  "conversor.anonimizado": "anonymized",
- "pantalla_conversor.aviso_idiomas_anon": "Anonymization only detects names and ID numbers (DNI, NIE) in Spanish and Galician texts. In other languages it is not reliable: check the result by hand."
+ "pantalla_conversor.aviso_idiomas_anon": "Anonymization only detects names and ID numbers (“DNI”, “NIE”) in Spanish and Galician texts. In other languages it is not reliable: check the result by hand."
 }

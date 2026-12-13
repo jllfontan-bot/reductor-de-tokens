@@ -43,6 +43,9 @@ Sin push ni etiquetas `msix-v*` sin permiso del usuario.
   *cancelled*, *anonymize*, *untick*), en la app, el manual y la ficha de la Store.
 - **Nombre de la app en inglés (decidido por el usuario el 13/12/2026):** se mantiene «Reductor de
   tokens», sin traducir, también en el paquete MSIX en-US y en el instalador. No se entrecomilla.
+- **«DNI» y «NIE» (decidido por el usuario el 13/12/2026):** sueltos, entre comillas (“DNI”); la primera
+  vez que sale en el manual, con una explicación breve. Etiquetas en ejemplos: las que escribe de verdad
+  el programa, entrecomilladas.
 - **Términos sin traducción al inglés (decidido por el usuario el 13/12/2026):** donde no hay
   traducción, el término en castellano va entre comillas tipográficas (“…”, las de `en.json`):
   términos jurídicos o administrativos españoles sin equivalente y etiquetas que el programa escribe
@@ -209,9 +212,11 @@ manual y con una traducción de cortesía de los textos legales.
     regenerado; las capturas no cambian). Dejados tal cual: nombres de fichero/carpeta literales
     (`.anonimizado`, `.incompleto.md`, `Documents\Anonimizador`, `preferencias.json`…), «LAJ» (ya
     explicado: *court clerk/LAJ*), AEPD, y los ejemplos «Calle Real, 5» y `[ADDRESS]`/`[AGE]`.
-    **Dudas pendientes de preguntar al usuario:** (1) «DNI» suelto sin explicar en `en.json`
-    (`msx.dni_distintos`, `msx.homonimo*`, `conversor.etapa.agrupar`) y en el manual; (2) si
-    `[ADDRESS]`/`[AGE]` de `revisar.engadir_texto` deben ser etiquetas en castellano como las del programa.
+    Dudas resueltas por el usuario el 13/12/2026: «DNI» (y «NIE») suelto va entre comillas, “DNI”, en
+    `en.json` y en el manual; la primera vez en el manual lleva explicación (*Spanish national ID card*).
+    El ejemplo de `revisar.engadir_texto` usa etiquetas que el programa escribe de verdad
+    (`idioma.etiqueta`): “[DIRECCIÓN]” y “[TELÉFONO]”. **No existe etiqueta de edad** (`[EDAD]` solo
+    aparece en el ejemplo de `es.json`, `revisar.engadir_texto`): pendiente de avisar al usuario.
   - MSIX: `en-US` primer `<Resource>` (idioma por defecto) y `Description` en inglés
     (`AppxManifest-conversor.xml`). Límite: el manifiesto sin `resources.pri` solo admite una
     descripción, así que es la inglesa para todos; DisplayName «Reductor de tokens» igual.

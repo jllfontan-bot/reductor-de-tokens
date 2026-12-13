@@ -26,7 +26,7 @@
 <p>Windows Start menu → <em>Reductor de tokens</em>. The program opens in its own window; to close it, close that window. It does not connect to the internet or open any port on the computer: the window talks to the program directly.</p>
 <div class="aviso">
   <h4>Anonymization works only on Spanish and Galician documents</h4>
-  <p>Converting to Markdown and the token savings work with documents in any language. <strong>Anonymizing does not</strong>: it only detects names and ID numbers (DNI, NIE) in texts written in <strong>Spanish and Galician</strong>. In English or any other language, names are not detected reliably, so do not rely on it: check the result by hand. The program shows the same warning next to the “Convert and anonymize” button. For that reason, the examples in this manual use a Spanish case file.</p>
+  <p>Converting to Markdown and the token savings work with documents in any language. <strong>Anonymizing does not</strong>: it only detects names and ID numbers (“DNI”, the Spanish national ID card, and “NIE”, the Spanish foreigner identification number) in texts written in <strong>Spanish and Galician</strong>. In English or any other language, names are not detected reliably, so do not rely on it: check the result by hand. The program shows the same warning next to the “Convert and anonymize” button. For that reason, the examples in this manual use a Spanish case file.</p>
 </div>
 <figure><img src="img/en/conversor/inicio.png" alt="Start screen" style="max-width:340px"><figcaption>Start screen: the documents chosen, the output folder and the two buttons, “Convert” and “Convert and anonymize”.</figcaption></figure>
 
@@ -93,9 +93,9 @@ Juzgado de Primera Instancia. Notificación. Por medio de la presente se comunic
 <h2 class="sec">06 · Converting and anonymizing</h2>
 <div class="aviso">
   <h4>Only for documents in Spanish and Galician</h4>
-  <p>Anonymization only detects names and ID numbers (DNI, NIE) in texts written in <strong>Spanish and Galician</strong>. In English or other languages, names are not detected reliably: check the result by hand, or do not use it for those documents.</p>
+  <p>Anonymization only detects names and ID numbers (“DNI”, “NIE”) in texts written in <strong>Spanish and Galician</strong>. In English or other languages, names are not detected reliably: check the result by hand, or do not use it for those documents.</p>
 </div>
-<p>The <strong>“Convert and anonymize”</strong> button detects the personal data: names, DNI numbers, phone numbers, addresses and other personal data are replaced by codes (“<code>PERSONA_000001</code>”, “<code>[TELÉFONO]</code>”…) before the <code>.md</code> is written. The codes and labels are in Spanish, like the documents the program can anonymize. The link between each code and the real person is kept in an <strong>encrypted mapping register</strong> on your computer (<code>Documents\Anonimizador</code>), so a person always gets the same code.</p>
+<p>The <strong>“Convert and anonymize”</strong> button detects the personal data: names, “DNI” numbers, phone numbers, addresses and other personal data are replaced by codes (“<code>PERSONA_000001</code>”, “<code>[TELÉFONO]</code>”…) before the <code>.md</code> is written. The codes and labels are in Spanish, like the documents the program can anonymize. The link between each code and the real person is kept in an <strong>encrypted mapping register</strong> on your computer (<code>Documents\Anonimizador</code>), so a person always gets the same code.</p>
 <div class="paso"><div class="n">1</div><div class="corpo">
   <p class="t">Review each document (recommended, the default)</p>
   <p>Before each <code>.md</code> is saved, the review screen appears: the people detected (untick any that are not a person) and a box to hide anything that has slipped through or to generalize a piece of data.</p>
@@ -150,7 +150,7 @@ PERSONA_000001, con DNI PERSONA_000001 y teléfono [TELÉFONO], vecina de Lugo, 
 <table>
   <thead><tr><th style="width:30%">Question</th><th>Answer</th></tr></thead>
   <tbody>
-    <tr><td>Can I anonymize documents written in English?</td><td>Not reliably. Anonymization only detects names and ID numbers (DNI, NIE) in Spanish and Galician texts. You can convert English documents to Markdown and use the token savings, but if you anonymize them, check every <code>.md</code> by hand.</td></tr>
+    <tr><td>Can I anonymize documents written in English?</td><td>Not reliably. Anonymization only detects names and ID numbers (“DNI”, “NIE”) in Spanish and Galician texts. You can convert English documents to Markdown and use the token savings, but if you anonymize them, check every <code>.md</code> by hand.</td></tr>
     <tr><td>Why Markdown and not plain text?</td><td>Because it keeps the structure (headings, lists, tables) with very few characters, and AIs read it very well. A PDF or a Word document costs many more tokens to convert.</td></tr>
     <tr><td>Is the .md the same size as the original’s text?</td><td>Somewhat smaller with “AI savings”, especially for PDFs with repeated headers and footers. The final summary gives the token estimate before and after.</td></tr>
     <tr><td>What happens if I convert the same document twice?</td><td>The previous <code>.md</code> is overwritten. When anonymizing, the same person gets the same code.</td></tr>
