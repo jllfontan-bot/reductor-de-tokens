@@ -127,6 +127,17 @@ class TestSistema(unittest.TestCase):
                     idioma.idioma_do_sistema.cache_clear()
                     self.assertEqual(idioma.idioma_do_sistema(), esperado)
 
+    def test_windows_en_ingles_con_formato_regional_castellano(self):
+        """UI en inglés (o francés) pero formato regional es_ES: manda el idioma de la interfaz."""
+        for langid in (0x0409, 0x040C):
+            ctypes_falso = mock.MagicMock()
+            ctypes_falso.windll.kernel32.GetUserDefaultUILanguage.return_value = langid
+            with mock.patch.object(idioma.sys, "platform", "win32"), \
+                    mock.patch.dict(sys.modules, {"ctypes": ctypes_falso}), \
+                    mock.patch.dict(os.environ, {"LANG": "es_ES.UTF-8"}):
+                idioma.idioma_do_sistema.cache_clear()
+                self.assertEqual(idioma.idioma_do_sistema(), "en")
+
     def test_mac(self):
         for saida, esperado in (('(\n    "gl-ES",\n    "en-ES"\n)\n', "gl"), ('(\n    "es-ES"\n)\n', "es"),
                                 ('(\n    "fr-FR",\n    "es-ES"\n)\n', "en"), ('(\n    "en-US"\n)\n', "en")):

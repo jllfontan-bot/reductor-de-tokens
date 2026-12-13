@@ -15,6 +15,9 @@ Unicode true
 !include "LogicLib.nsh"
 !include "x64.nsh"
 !include "WinMessages.nsh"
+!ifdef PROBA
+  !include "FileFunc.nsh"
+!endif
 
 Var RutaPS1
 
@@ -22,7 +25,7 @@ Var RutaPS1
   !define VERSION "dev"
 !endif
 !ifndef VERSION_NUM
-  !define VERSION_NUM "1.4.2.0"
+  !define VERSION_NUM "1.5.0.0"
 !endif
 !ifndef RECURSOS
   !define RECURSOS "."
@@ -240,6 +243,21 @@ Function .onInit
     MessageBox MB_OK|MB_ICONSTOP "$(TXT_SO_64)"
     Abort
   ${EndIf}
+  !ifdef PROBA
+    ; SO nas builds de proba (nunca nas que se publican): /IDIOMA=en|gl|es forza o idioma
+    ; do instalador para probalo sen cambiar o idioma de Windows.
+    ${GetParameters} $R0
+    ${GetOptions} $R0 "/IDIOMA=" $R1
+    ${If} $R1 == "en"
+      StrCpy $LANGUAGE ${LANG_ENGLISH}
+    ${ElseIf} $R1 == "es"
+      StrCpy $LANGUAGE ${LANG_SPANISH}
+    !ifdef GALEGO
+    ${ElseIf} $R1 == "gl"
+      StrCpy $LANGUAGE ${LANG_GALICIAN}
+    !endif
+    ${EndIf}
+  !endif
 FunctionEnd
 
 Function LanzarPrograma

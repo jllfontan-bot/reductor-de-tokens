@@ -88,7 +88,11 @@ def _normalizar(codigo: str) -> str:
 def _idioma_windows() -> str:
     import ctypes
     langid = ctypes.windll.kernel32.GetUserDefaultUILanguage()
-    return _LANGID_PRIMARIO.get(langid & 0x3FF, "")
+    if not langid:
+        return ""
+    # Cun idioma de interface coñecido que non é es/gl devólvese "en" (non "" para non
+    # caer en `_idioma_locale`: un Windows en inglés con formato rexional español abriríase en español).
+    return _LANGID_PRIMARIO.get(langid & 0x3FF, "en")
 
 
 def _idioma_mac() -> str:

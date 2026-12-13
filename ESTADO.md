@@ -6,7 +6,7 @@
 > entiende. Las descargas no pueden medir una demanda en inglés que hoy no se atiende.
 > Por eso se sigue adelante con la opción A (ver Decisiones).
 
-Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1 a F5 hechas; sigue F6 (en Windows).
+Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1 a F6 hechas (versión 1.5.0). Pendiente solo: push, etiqueta `msix-v1.5.0`, envío a la Store (con permiso del usuario) y mirar la ficha en UK/FR/DE tras publicar.
 Sin push ni etiquetas `msix-v*` sin permiso del usuario.
 
 ## Decisiones (12/12/2026)
@@ -135,7 +135,7 @@ manual y con una traducción de cortesía de los textos legales.
 - **Hecho:** textos aprobados por el usuario y commit.
 
 ### F6 — Prueba en Windows y versión · Modelo: Sonnet · Esfuerzo: medio
-- Subir la versión (¿1.5.0?), montar el MSIX y el .exe de prueba y probar:
+- Subir la versión (1.5.0, decidida por el usuario el 13/12/2026), montar el MSIX y el .exe de prueba y probar:
   - con el sistema en inglés, en castellano y en gallego;
   - con una preferencia ya guardada;
   - que el Anonimizador sigue bien con `"en"` en `preferencias.json`.
@@ -268,3 +268,38 @@ manual y con una traducción de cortesía de los textos legales.
     (`capturas-ficha/reductor/en/`) y logotipos de la ficha. **F6:** la captura `acerca.png` muestra «Version 1.4.2»;
     regenerar las capturas de los tres idiomas tras subir la versión.
   - Tests: 1.336, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
+- 13/12/2026 — **F6 hecha** (versión 1.5.0 y prueba en Windows):
+  - **Versión 1.5.0** (decidida por el usuario): `VERSION`, `conversor.py`, `VERSION_NUM` del `.nsi`, «converted:» del manual en
+    inglés, novedades de la ficha (en/es/gl, «versión 1.5.0») y nota de JOINUP del pendrive (versión, fecha y etiqueta
+    `msix-v1.5.0`). Capturas de «About» regeneradas en los tres idiomas (las demás solo cambiaban por ruido de render y se
+    dejaron como estaban), PDF de los tres manuales regenerados, `acerca.png` de la ficha en inglés (pendrive) regenerada.
+  - **Paquetes** (en `build/`, sin versionar): `.exe` de prueba `build/proba/…-PROBA.exe` y árbol `build/msix` (versión
+    1.5.0.0). El `.msix` firmado lo genera CI con la etiqueta `msix-v*` (no creada). **Solo en builds de prueba** (`-DPROBA`),
+    el instalador admite `/IDIOMA=en|gl|es` para forzar su idioma sin cambiar el de Windows; el `.exe` que se publique no lo lleva.
+  - **Error encontrado y corregido en las pruebas:** con la interfaz de Windows en inglés (o francés…) pero formato regional
+    es_ES, `_idioma_windows` devolvía «» y se caía a `locale`, así que la app abría en castellano. Ahora un idioma de interfaz
+    conocido que no es es/gl da `en` (`idioma.py`; test nuevo en `test_idioma.py`). Los tests unitarios no lo veían porque
+    el `locale` del Mac no es es_ES.
+  - **Cómo se probó** (por decisión del usuario: VM Parallels «Windows 11», en castellano, idioma simulado; no se cambió el
+    idioma de Windows ni se usó el portátil). La VM comparte `Documentos` con el Mac, así que se redirigió temporalmente `Personal`
+    (HKCU, carpeta local) para no tocar datos reales; restaurado, y los hashes de `~/Documents/Anonimizador` del Mac iguales
+    antes y después. La VM se dejó apagada y con «pause-idle» como estaba; restos de prueba borrados.
+  - **Resultados en Windows:**
+    - Instalador (`/IDIOMA`), instalación silenciosa: `en` → accesos «Reductor de tokens», «User manual» (→ `docs\en\10-User-manual.pdf`),
+      «Uninstall»; `es` → «Manual de uso» (→ `docs\es\…`), «Desinstalar»; `gl` → «Manual de uso» (→ `docs\10-Manual-do-conversor.pdf`),
+      «Desinstalar». Los tres con versión de paquete 20261213-… en «Aplicaciones instaladas» (es el comportamiento de siempre).
+    - Desinstalar tras instalar en cada idioma (`/S`): carpeta de instalación, clave del registro y carpeta del menú Inicio
+      desaparecen; sin accesos huérfanos (los `.lnk` que quedan son de otros programas).
+    - Idioma de la app con el idioma de interfaz simulado (`GetUserDefaultUILanguage`) sobre el Python instalado: usuario nuevo
+      0409→`en`, 0C0A→`es`, 0456→`gl`, 040C→`en`; con `datos_rexistro` y sin preferencia → `es` (y se guarda `idioma: es`), también
+      con interfaz inglesa o gallega; preferencia `gl` con interfaz inglesa → `gl`; `idioma_auto` sigue al sistema, con o sin registro.
+      La app instalada arranca (ventana «Reductor de tokens») y crea `preferencias.json` con `idioma_auto`.
+    - Anonimizador (instalado en la VM, versión de 25/10) con `"idioma": "en"` en `preferencias.json`: cae a `es` y anonimiza
+      bien (nombre, DNI y dirección); no reescribe el fichero.
+    - OCR (`runtime\tesseract`, idiomas eng, glg, spa) con un escaneo real en castellano de una página (del pendrive; solo se
+      miraron cifras, no el contenido): 421 palabras con `spa+glg` frente a 422 con `spa+glg+eng`, similitud 0,985, mismo
+      porcentaje de palabras funcionales castellanas (14,3 % / 14,2 %), mismo tiempo (4,5 s); `pdf.py` elige `spa+glg+eng`.
+  - **No probado:** el `.msix` en Windows (no se puede firmar aquí; lo hace CI), el instalador con Windows realmente en inglés
+    o gallego (solo simulado con `/IDIOMA`; NSIS decide por el idioma de interfaz, como cualquier instalador MUI2), ni la Store.
+    Partner Center y la web de la UE no son accesibles desde estas sesiones (dicho por el usuario el 13/12/2026).
+  - Tests en el Mac: 1.337, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
