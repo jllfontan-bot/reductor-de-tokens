@@ -142,6 +142,11 @@ class TestAcercaEManual(_Base):
         self.assertEqual(datos["version"], conversor.VERSION)
         self.assertIn("GNU AFFERO GENERAL PUBLIC LICENSE", datos["licenza"])
         self.assertIn("v. 1.2", datos["licenza_eupl"])
+        # Só o texto oficial en castelán; en inglés avísase dese idioma e do art. 13 da EUPL
+        self.assertIn("idéntico valor", datos["licenza_eupl"])
+        aviso = pantalla_conversor.textos_da_pantalla("en")["acerca.ver_licenza_eupl"]
+        self.assertIn("official text in Spanish", aviso)
+        self.assertIn("Article 13", aviso)
         self.assertEqual(datos["url_codigo"], "https://github.com/jllfontan-bot/reductor-de-tokens")
         textos = pantalla_conversor.textos_da_pantalla("gl")
         self.assertIn("EUPL-1.2 OR AGPL-3.0-only", textos["acerca.licenza"])
@@ -156,6 +161,13 @@ class TestAcercaEManual(_Base):
         with mock.patch.object(pantalla_conversor, "_abrir_fora") as abrir:
             self.assertEqual(self.api.abrir_codigo(), {"ok": True})
         abrir.assert_called_once_with(pantalla_conversor.URL_CODIGO)
+
+    def test_abrir_eupl_ingles_so_abre_a_paxina_oficial_da_ue(self):
+        with mock.patch.object(pantalla_conversor, "_abrir_fora") as abrir:
+            self.assertEqual(self.api.abrir_eupl_ingles(), {"ok": True})
+        abrir.assert_called_once_with(pantalla_conversor.URL_EUPL_EN)
+        self.assertTrue(pantalla_conversor.URL_EUPL_EN.startswith("https://interoperable-europe.ec.europa.eu/"))
+        self.assertEqual(self.api.acerca()["url_eupl_en"], pantalla_conversor.URL_EUPL_EN)
 
     def test_manual_no_idioma_escollido_ou_aviso_se_non_esta(self):
         raiz = self.dir / "paquete" / "anonimizador-xuridico"

@@ -2,9 +2,11 @@
 
 *[Versión en galego más abajo.](#política-de-privacidade--reductor-de-tokens-aplicación-de-escritorio)*
 
+*[English version below.](#privacy-policy--reductor-de-tokens-desktop-application)*
+
 *Este texto se aplica desde la versión 1.4.0. El de las versiones anteriores sigue en https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/politica-privacidad-conversor.md.*
 
-**Última actualización:** 28 de noviembre de 2026
+**Última actualización:** 13 de diciembre de 2026
 **Desarrollador:** José Luis López Fontán (desarrollador particular). Aplicación gratuita y de código abierto (EUPL-1.2 o AGPL-3.0), sin ánimo de lucro.
 **Contacto:** jllfontan@gmail.com
 
@@ -19,7 +21,7 @@ Convierte a Markdown (`.md`) los documentos que el usuario elige, con o sin anon
 - La lectura de los documentos, el reconocimiento de texto (OCR) y, en el modo anonimizado, la detección de datos personales funcionan sin conexión: todo lo necesario va dentro del paquete instalado.
 - La interfaz es una ventana propia del programa (componente Microsoft Edge WebView2 de Windows) que llama directamente al programa, **sin servidor**: no hay ningún puerto abierto al que pueda conectarse otro programa o equipo.
 - La aplicación no envía a internet ni los documentos, ni su contenido, ni los `.md` resultantes, ni ningún otro dato.
-- Lo único que se abre fuera del programa, y solo si el usuario lo pulsa, es: el enlace al código fuente de «Acerca de», en su navegador; el manual de uso (un PDF del propio paquete), en el visor de PDF del sistema; y la carpeta de los resultados («Abrir carpeta»), en el Explorador de Windows.
+- Lo único que se abre fuera del programa, y solo si el usuario lo pulsa, es: el enlace al código fuente de «Acerca de» y, con la pantalla en inglés, el del texto oficial de la EUPL en inglés (web de la Comisión Europea), en su navegador; el manual de uso (un PDF del propio paquete), en el visor de PDF del sistema; y la carpeta de los resultados («Abrir carpeta»), en el Explorador de Windows.
 
 ## Datos que puede recibir el desarrollador
 
@@ -38,7 +40,7 @@ La aplicación lee únicamente los archivos, carpetas y `.zip` que el usuario le
 
 - **Los `.md`**, junto al original o en la carpeta de salida que elija el usuario. El documento original nunca se modifica ni se borra.
 - En la carpeta **`Documentos\Anonimizador`** del usuario:
-  - `preferencias.json`: el idioma elegido y si el modo anonimizado revisa cada documento o es automático.
+  - `preferencias.json`: el idioma de la pantalla, si el usuario lo elige (si no, la aplicación usa el del sistema, que consulta en el propio ordenador, y guarda solo una marca que lo indica; en un equipo donde ya se usaba el programa guarda el castellano, el idioma de las versiones anteriores), y si el modo anonimizado revisa cada documento o es automático.
   - Solo si se usa el modo anonimizado, `datos_rexistro`: el **registro de correspondencias** entre cada código y la persona real y su **auditoría**, **cifrados**. Otra aplicación del mismo desarrollador instalada en el equipo puede usar esa misma carpeta y la misma clave, de modo que una persona reciba en ella el mismo código.
 - La **clave de cifrado** del registro, en el **Administrador de credenciales de Windows**, separada de lo que cifra. Si no estuviera disponible (o en un registro antiguo que ya la guardaba así), la clave queda en un archivo `clave.key` dentro de la carpeta del registro: quien tenga entonces esa carpeta tiene también la clave.
 
@@ -68,7 +70,7 @@ Cualquier cambio de esta política se publicará en esta misma dirección, con s
 
 *Este texto aplícase desde a versión 1.4.0. O das versións anteriores segue en https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/politica-privacidad-conversor.md.*
 
-**Última actualización:** 28 de novembro de 2026
+**Última actualización:** 13 de decembro de 2026
 **Desenvolvedor:** José Luis López Fontán (desenvolvedor particular). Aplicación gratuíta e de código aberto (EUPL-1.2 ou AGPL-3.0), sen ánimo de lucro.
 **Contacto:** jllfontan@gmail.com
 
@@ -83,7 +85,7 @@ Converte a Markdown (`.md`) os documentos que o usuario escolle, con ou sen anon
 - A lectura dos documentos, o recoñecemento de texto (OCR) e, no modo anonimizado, a detección de datos persoais funcionan sen conexión: todo o necesario vai dentro do paquete instalado.
 - A interface é unha xanela propia do programa (compoñente Microsoft Edge WebView2 de Windows) que chama directamente ao programa, **sen servidor**: non hai ningún porto aberto ao que se poida conectar outro programa ou equipo.
 - A aplicación non envía a internet nin os documentos, nin o seu contido, nin os `.md` resultantes, nin ningún outro dato.
-- O único que se abre fóra do programa, e só se o usuario o preme, é: a ligazón ao código fonte de «Acerca de», no seu navegador; o manual de uso (un PDF do propio paquete), no visor de PDF do sistema; e o cartafol dos resultados («Abrir cartafol»), no Explorador de Windows.
+- O único que se abre fóra do programa, e só se o usuario o preme, é: a ligazón ao código fonte de «Acerca de» e, coa pantalla en inglés, a do texto oficial da EUPL en inglés (web da Comisión Europea), no seu navegador; o manual de uso (un PDF do propio paquete), no visor de PDF do sistema; e o cartafol dos resultados («Abrir cartafol»), no Explorador de Windows.
 
 ## Datos que pode recibir o desenvolvedor
 
@@ -102,7 +104,7 @@ A aplicación le unicamente os ficheiros, cartafoles e `.zip` que o usuario lle 
 
 - **Os `.md`**, canda o orixinal ou no cartafol de saída que escolla o usuario. O documento orixinal nunca se modifica nin se borra.
 - No cartafol **`Documentos\Anonimizador`** do usuario:
-  - `preferencias.json`: o idioma escollido e se o modo anonimizado revisa cada documento ou é automático.
+  - `preferencias.json`: o idioma da pantalla, se o usuario o escolle (se non, a aplicación usa o do sistema, que consulta no propio ordenador, e garda só unha marca que o indica; nun equipo onde xa se usaba o programa garda o castelán, o idioma das versións anteriores), e se o modo anonimizado revisa cada documento ou é automático.
   - Só se se usa o modo anonimizado, `datos_rexistro`: o **rexistro de correspondencias** entre cada código e a persoa real e a súa **auditoría**, **cifrados**. Outra aplicación do mesmo desenvolvedor instalada no equipo pode usar ese mesmo cartafol e a mesma clave, de modo que unha persoa reciba nela o mesmo código.
 - A **clave de cifrado** do rexistro, no **Administrador de credenciais de Windows**, separada do que cifra. Se non estivese dispoñible (ou nun rexistro antigo que xa a gardaba así), a clave queda nun ficheiro `clave.key` dentro do cartafol do rexistro: quen teña entón ese cartafol ten tamén a clave.
 
@@ -125,3 +127,69 @@ A aplicación é unha ferramenta profesional e non está dirixida a menores. Non
 ## Cambios
 
 Calquera cambio desta política publicarase neste mesmo enderezo, coa súa data. Se unha versión futura engadise algunha función que se conecte a internet, esta política actualizarase antes de publicala, indicando que se envía, a quen e cando.
+
+---
+
+# Privacy policy — Reductor de tokens (desktop application)
+
+*This English version is a courtesy translation. The Spanish version above is the one that applies: if this translation differs from it in any way, the Spanish version prevails.*
+
+*This text applies from version 1.4.0 onwards. The text for earlier versions remains at https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/politica-privacidad-conversor.md.*
+
+**Last updated:** 13 December 2026
+**Developer:** José Luis López Fontán (individual developer). Free, open-source application (EUPL-1.2 or AGPL-3.0), not for profit.
+**Contact:** jllfontan@gmail.com
+
+## Summary
+
+The application **does not collect, send or sell personal data**. It has no user accounts, no advertising, no analytics and no telemetry, it does not connect to the internet and it does not open any port on the computer. The application does not send the developer any data about the person using it or about the documents it converts (see “Data the developer may receive”).
+
+## What the application does
+
+It converts the documents chosen by the user to Markdown (`.md`), with or without anonymizing them. The whole process takes place **on the user’s own computer**:
+
+- Reading the documents, text recognition (OCR) and, in anonymized mode, the detection of personal data work offline: everything needed is included in the installed package.
+- The interface is the program’s own window (the Microsoft Edge WebView2 component of Windows), which calls the program directly, **without a server**: there is no open port that another program or computer could connect to.
+- The application does not send to the internet the documents, their content, the resulting `.md` files or any other data.
+- The only things opened outside the program, and only if the user clicks on them, are: the link to the source code in “About” and, with the interface in English, the link to the official English text of the EUPL (European Commission website), in the user’s browser; the user manual (a PDF included in the package), in the system’s PDF viewer; and the results folder (“Open folder”), in Windows File Explorer.
+
+## Data the developer may receive
+
+The application sends nothing to the developer. The developer can only receive:
+
+- **What the user writes** to the contact email address: the address and the content of the message. They are used only to reply and are deleted when they are no longer needed for that purpose. Whoever writes may request, in that same email, access to, rectification or erasure of their data, object to its processing or ask for it to be restricted, and may lodge a complaint with the Spanish Data Protection Agency (AEPD, www.aepd.es). Please do not send documents or data about other people.
+- **What Microsoft makes available to publishers in the Microsoft Store:** aggregate statistics (downloads, countries, public ratings and reviews) and error reports collected by Windows according to the diagnostic settings of each computer. They are collected and processed by Microsoft under its privacy statement; the application adds nothing to those reports.
+
+## .md files that are not anonymized
+
+In the mode **without anonymizing**, the `.md` file keeps the personal data of the original document, and the program warns about this. If the user gives that `.md` file to an online artificial intelligence service, the data leaves the computer for that service: this is decided and done by the user, outside this application, and is governed by the terms of that service.
+
+## What is stored on the computer
+
+The application only reads the files, folders and `.zip` files that the user points it to, and stores:
+
+- **The `.md` files**, next to the original or in the output folder chosen by the user. The original document is never modified or deleted.
+- In the user’s **`Documents\Anonimizador`** folder:
+  - `preferencias.json`: the interface language, if the user chooses one (otherwise the application uses the system language, which it checks on the computer itself, and only stores a flag saying so; on a computer where the program was already in use, it stores Spanish, the language of earlier versions), and whether the anonymized mode reviews each document or is automatic.
+  - Only if the anonymized mode is used, `datos_rexistro`: the **mapping register** between each code and the real person, and its **audit log**, both **encrypted**. Another application from the same developer installed on the computer may use that same folder and the same key, so that a person receives the same code in that other application.
+- The register’s **encryption key**, in the **Windows Credential Manager**, separate from what it encrypts. If that is not available (or in an old register that already stored it this way), the key is kept in a `clave.key` file inside the register folder: anyone who then has that folder also has the key.
+
+To read a `.zip` file, and to prepare the `.csv` files for large sheets, the program uses a temporary system folder that it deletes when it finishes. If a chosen folder contains a `.zip` file, it is opened too (only that level: a `.zip` inside another one is not opened, and one conversion decompresses at most 2 GiB), and its `.md` files are saved in a `<zip name>-md` folder next to it.
+
+If the user’s Documents folder is synchronized with OneDrive or another cloud service, that service will also copy these files: this is done by the system, not by the application, and the register travels encrypted (the key is not in that folder, except in the case of the `clave.key` file).
+
+This data is **not deleted when the application is uninstalled**, on purpose: without the register it would no longer be possible to know who each code refers to. To remove it, the user can delete the `Documents\Anonimizador` folder and, in the Windows Credential Manager (Windows Credentials), the entries that have “anonimizador-xuridico” in their name. That folder and those entries are the same ones used by the other application from the same developer, if it is installed: deleting them also removes its data (its register and its preferences), and it will no longer be possible to know who each code refers to in the documents anonymized with either of the two.
+
+## Responsibility for the data in the documents
+
+The documents that are converted may contain personal data of third parties. **The user (or the organization they work for) is the controller** of that data under Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD): they decide which documents to convert, in which mode, to whom they give the `.md` files and how long they keep them. The developer does not access that data or process it on anyone’s behalf.
+
+In anonymized mode, as long as the register is kept, the `.md` files are **pseudonymized** (Article 4(5) GDPR), not irreversibly anonymized. In addition, no automatic system detects all the personal data in a real document: the final review is the user’s responsibility.
+
+## Minors
+
+The application is a professional tool and is not aimed at minors. It does not collect anyone’s data.
+
+## Changes
+
+Any change to this policy will be published at this same address, with its date. If a future version were to add any feature that connects to the internet, this policy will be updated before that version is published, stating what is sent, to whom and when.

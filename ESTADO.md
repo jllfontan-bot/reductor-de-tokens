@@ -6,7 +6,7 @@
 > entiende. Las descargas no pueden medir una demanda en inglés que hoy no se atiende.
 > Por eso se sigue adelante con la opción A (ver Decisiones).
 
-Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1 a F4 hechas; sigue F5.
+Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1 a F5 hechas; sigue F6 (en Windows).
 Sin push ni etiquetas `msix-v*` sin permiso del usuario.
 
 ## Decisiones (12/12/2026)
@@ -46,12 +46,24 @@ Sin push ni etiquetas `msix-v*` sin permiso del usuario.
 - **«DNI» y «NIE» (decidido por el usuario el 13/12/2026):** sueltos, entre comillas (“DNI”); la primera
   vez que sale en el manual, con una explicación breve. Etiquetas en ejemplos: las que escribe de verdad
   el programa, entrecomilladas.
+- **Ficha es-ES bilingüe (decidido por el usuario el 13/12/2026):** la Store enseña hoy la ficha en castellano en
+  Reino Unido, Francia y Alemania, y Microsoft no documenta qué ficha usa de respaldo. La descripción es-ES lleva
+  debajo un bloque «ENGLISH» con la descripción en-US (texto plano: Partner Center no admite columnas). Las fichas es y
+  gl dicen «Interfaz en inglés, castellano o gallego».
 - **Términos sin traducción al inglés (decidido por el usuario el 13/12/2026):** donde no hay
   traducción, el término en castellano va entre comillas tipográficas (“…”, las de `en.json`):
   términos jurídicos o administrativos españoles sin equivalente y etiquetas que el programa escribe
   en castellano (`PERSONA_000001`, `[TELÉFONO]`). Las siglas ya explicadas en inglés («Spanish Data
   Protection Agency (AEPD…)») quedan como están; huecos y claves no se tocan. Si hay duda de si un
   término «tiene traducción», se hace una lista y se pregunta antes de cambiarlo.
+
+- **EUPL solo en castellano (decidido por el usuario el 13/12/2026; sustituye a la decisión anterior de incluir el
+  texto inglés):** no se incluye el texto oficial en inglés. «About» en inglés sigue enseñando `LICENCIA-EUPL-1.2.txt`
+  (castellano), y `acerca.ver_licenza_eupl` avisa de que es el texto oficial en castellano y de que, según el art. 13
+  de la EUPL, todas las versiones lingüísticas aprobadas por la Comisión tienen idéntico valor (frase comprobada en
+  `LICENCIA-EUPL-1.2.txt`, art. 13). Dentro de ese desplegable, en inglés, antes del texto castellano, un enlace a la
+  página oficial de la UE con el texto en inglés (`URL_EUPL_EN`, `abrir_eupl_ingles`); la política de privacidad lo
+  cuenta entre lo que se abre en el navegador (decidido por el usuario el 13/12/2026).
 
 ## Fases — opción A completa (decidido por el usuario el 12/12/2026)
 
@@ -120,9 +132,6 @@ manual y con una traducción de cortesía de los textos legales.
   que aprobar la traducción.
 - Notas de Partner Center y JOINUP (en el pendrive: `continuar-20261204/documentos/…`) y
   capturas de la ficha en inglés.
-- EUPL 1.2 en inglés (decidido por el usuario el 13/12/2026): incluir el texto oficial en inglés y
-  enlazarlo desde la pantalla en inglés (hoy `acerca.ver_licenza_eupl` abre `LICENCIA-EUPL-1.2.txt`,
-  en castellano, y lo avisa con «official text in Spanish»).
 - **Hecho:** textos aprobados por el usuario y commit.
 
 ### F6 — Prueba en Windows y versión · Modelo: Sonnet · Esfuerzo: medio
@@ -235,3 +244,27 @@ manual y con una traducción de cortesía de los textos legales.
     textos y acceso al manual), instalar/desinstalar y que no queden accesos huérfanos, y el MSIX
     con descripción y manual en inglés.
   - Tests: 1.335, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
+- 13/12/2026 — **F5 hecha** (Store y textos legales; textos aprobados por el usuario el 13/12/2026):
+  - **Ficha en-US** en `docs/store/ficha-store-conversor.md` (descripción 3.573 caracteres, corta 252, 17
+    características, novedades, capturas con pies, copyright y términos de licencia en inglés). Deja claro en un
+    apartado propio, en la descripción corta, en una característica y en las novedades que anonimizar es solo para
+    documentos en castellano y gallego. Novedades es/gl: «Ahora también en inglés… si usas la app en castellano o
+    gallego, no cambia nada». Fichas es/gl: «Interfaz en inglés, castellano o gallego»; la es-ES lleva además el
+    bloque «ENGLISH» (6.613 de 10.000 caracteres; ver Decisiones).
+  - **Qué ficha ve quien tiene la Store en otro idioma:** la documentación de Partner Center no lo dice (fuentes
+    citadas en la ficha). Comprobado el 13/12/2026 en apps.microsoft.com: Francia (`hl=fr-FR`), Alemania y Reino Unido
+    (`hl=en-GB`) ven la ficha en castellano. **F6/tras publicar:** volver a mirarlo con la ficha en-US ya publicada.
+    La `Description` del MSIX (única, en inglés) no es la de la ficha: no afecta a la Store.
+  - **Textos legales:** traducción de cortesía al inglés al final de `politica-privacidad-conversor.md` y
+    `condiciones-de-uso-reductor.md` (manda la versión en castellano; enlace «English version below» arriba).
+    La política se actualiza en los tres idiomas (fecha 13/12/2026): qué guarda `preferencias.json` (idioma elegido
+    o del sistema, marca `idioma_auto`, castellano para usuarios antiguos) y el enlace a la EUPL en inglés entre lo
+    que se abre en el navegador. Las condiciones no cambian en castellano/gallego (siguen con fecha 29/11/2026).
+  - **EUPL:** solo el texto castellano en el paquete; en inglés, aviso del art. 13 y enlace a la página oficial de
+    la UE (`URL_EUPL_EN`, `abrir_eupl_ingles`, clave `acerca.eupl_ingles` en los tres idiomas). Probado en la
+    pantalla real (el enlace abre la página de la UE).
+  - **Pendrive** (`…/continuar-20261204/documentos/reductor-ingles/`): `TEXTOS-PARTNER-CENTER.md`, `TEXTOS-JOINUP.md`
+    (-ize, «anonymization»; versión y etiqueta por rellenar en F6), capturas en inglés de 1920×1080
+    (`capturas-ficha/reductor/en/`) y logotipos de la ficha. **F6:** la captura `acerca.png` muestra «Version 1.4.2»;
+    regenerar las capturas de los tres idiomas tras subir la versión.
+  - Tests: 1.336, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.

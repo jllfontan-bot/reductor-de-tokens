@@ -528,7 +528,15 @@ function pintarAcerca(d) {
         el("a", {href: "#", onclick: (e) => { e.preventDefault(); api().abrir_codigo(); }}, d.url_codigo))),
     el("div", {class: "tarxeta"}, el("p", {}, t("acerca.privacidade")), conHtml("acerca.terceiros")));
   for (const [texto, clave] of [[d.licenza_eupl, "acerca.ver_licenza_eupl"], [d.licenza, "acerca.ver_licenza"]]) {
-    if (texto) s.append(el("details", {class: "tarxeta"}, el("summary", {}, t(clave)), el("pre", {class: "licenza"}, texto)));
+    if (!texto) continue;
+    const detalles = el("details", {class: "tarxeta"}, el("summary", {}, t(clave)));
+    // En inglés, antes do texto oficial en castelán, a ligazón ao texto oficial en inglés (páxina da UE)
+    if (clave === "acerca.ver_licenza_eupl" && document.documentElement.lang === "en" && d.url_eupl_en) {
+      detalles.append(el("p", {}, t("acerca.eupl_ingles") + " ",
+        el("a", {href: "#", onclick: (e) => { e.preventDefault(); api().abrir_eupl_ingles(); }}, d.url_eupl_en)));
+    }
+    detalles.append(el("pre", {class: "licenza"}, texto));
+    s.append(detalles);
   }
   s.append(el("p", {}, el("button", {type: "button", class: "boton-secundario",
     onclick: () => amosar(seccionAntesDeAcerca)}, "← " + t("acerca.volver"))));
