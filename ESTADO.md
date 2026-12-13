@@ -6,7 +6,7 @@
 > entiende. Las descargas no pueden medir una demanda en inglés que hoy no se atiende.
 > Por eso se sigue adelante con la opción A (ver Decisiones).
 
-Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1 y F2 hechas; sigue F3.
+Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1, F2 y F3 hechas; sigue F4.
 Sin push ni etiquetas `msix-v*` sin permiso del usuario.
 
 ## Decisiones (12/12/2026)
@@ -89,7 +89,9 @@ manual y con una traducción de cortesía de los textos legales.
 ### F4 — Instaladores · Modelo: Sonnet · Esfuerzo: medio
 - `instalador/msix/AppxManifest-conversor.xml:33-48`: `en-US` como primer recurso (el
   idioma por defecto del paquete) y descripción en inglés.
-- `montar_msix.py:89`.
+- `montar_msix.py:89` y `crear-paquetes.sh:403-404,473-475`: copiar también `docs/en/10-*.pdf`
+  (el manual en inglés de F3) y añadirlo a `test_montar_msix.py:54`. En el `.nsi:273-275`, acceso
+  directo al manual en inglés.
 - `instalador/windows/instalador-conversor.nsi:89-127`: las 22 macros `TEXTO` con versión en inglés.
 - **Decisión pendiente del usuario:** el nombre de la app en inglés (¿«Token Reducer»?, ¿se mantiene «Reductor de tokens»?).
 - **Hecho:** paquetes de prueba generados y commit.
@@ -175,3 +177,21 @@ manual y con una traducción de cortesía de los textos legales.
 - 13/12/2026 — Dudas del repaso decididas por el usuario: aviso «solo para documentos en castellano y
   gallego» también en `conversor.cli.axuda_anonimizar` de es/gl; nombres fijos y ortografía en
   Decisiones; EUPL en inglés a la F5. El nombre de la app sigue pendiente (F4).
+- 13/12/2026 — **F3 hecha** (manual en inglés):
+  - `docs/fonte/10-user-manual.en.html` (a partir del castellano, unas 2.400 palabras) → PDF
+    `docs/en/10-User-manual.pdf` (10 páginas). `MANUAL["en"]` apunta a él.
+  - El manual avisa en tres sitios (sección 01, sección 06 y preguntas frecuentes) de que anonimizar
+    solo detecta nombres y números de identidad (DNI, NIE) en textos en castellano y gallego. Por eso
+    los ejemplos usan el expediente en castellano: `datos_exemplo.TEXTOS["en"] = TEXTOS["es"]`.
+  - Capturas en `docs/fonte/img/en/conversor/` con `capturar_pantallas_conversor.py en` (pantalla en
+    inglés, documentos en castellano, `locale` en-GB); `xerar_pdfs.py 10en`.
+  - Los códigos y etiquetas de lo anonimizado siguen en castellano en inglés (`PERSONA_000001`,
+    `[TELÉFONO]`, `idioma.etiqueta()`): el manual lo explica. El sufijo `.anonimizado` es fijo.
+  - Errores claros encontrados en las capturas y corregidos: `en.json` «1 people» →
+    `{persoas} person(s)` (`doc_resumo`) y `{n} possible undetected leak(s)` (`doc_fugas`);
+    `formatos/_comun.py` (tabla `en`): comillas «» → “”, plurales con «(s)» (filas, columnas, imágenes,
+    adjuntos: salía «1 attachments») y *colour*.
+  - Visto y no cambiado: la barra de progreso escribe «25 %» con espacio en todos los idiomas
+    (`conversor.html:302`); en inglés lo normal es «25%».
+  - Pendiente para F4: meter `docs/en/` en los paquetes (ver F4).
+  - Tests: 1.335, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.

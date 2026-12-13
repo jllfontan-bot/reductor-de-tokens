@@ -23,21 +23,21 @@ class Conversion:
 
 _TEXTOS = {
     "en": {
-        "folla_oculta": "Hidden sheet skipped: «{nome}».",
-        "filas_ocultas": "Sheet «{nome}»: {n} hidden rows skipped.",
-        "columnas_ocultas": "Sheet «{nome}»: {n} hidden columns skipped.",
-        "celas_invisibles": ("Sheet «{nome}»: {n} cell(s) with text that cannot be seen (font the same color as the background, "
+        "folla_oculta": "Hidden sheet skipped: “{nome}”.",
+        "filas_ocultas": "Sheet “{nome}”: {n} hidden row(s) skipped.",
+        "columnas_ocultas": "Sheet “{nome}”: {n} hidden column(s) skipped.",
+        "celas_invisibles": ("Sheet “{nome}”: {n} cell(s) with text that cannot be seen (font the same colour as the background, "
                              "format that displays nothing, or text covered by merged cells) skipped."),
-        "folla_grande": ("Sheet «{nome}» has {n} rows (more than {max}): a Markdown table that "
+        "folla_grande": ("Sheet “{nome}” has {n} rows (more than {max}): a Markdown table that "
                          "large uses a lot of tokens; better to keep it in a separate .csv."),
-        "folla_a_csv": ("Sheet of {n} rows and {m} columns, saved separately as «{ficheiro}» "
+        "folla_a_csv": ("Sheet of {n} rows and {m} columns, saved separately as “{ficheiro}” "
                         "(a table that large uses a lot of tokens). Columns: {columnas}."),
-        "aviso_a_csv": "Sheet «{nome}» ({n} rows) was saved separately as «{ficheiro}».",
+        "aviso_a_csv": "Sheet “{nome}” ({n} rows) was saved separately as “{ficheiro}”.",
         "comentarios": "Cell comments:",
         "diapositiva": "Slide {n}",
         "diapositiva_oculta": "Hidden slide {n} skipped.",
         "notas_orador": "Speaker notes:",
-        "imaxes_omitidas": "{n} images without alternative text skipped.",
+        "imaxes_omitidas": "{n} image(s) without alternative text skipped.",
         "imaxe_alt": "[image: {alt}]",
         "grafico": "[chart]",
         "obxecto": "[object not converted]",
@@ -48,9 +48,9 @@ _TEXTOS = {
         "correo_responder_a": "Reply-To",
         "correo_data": "Date",
         "correo_anexos": "Attachments:",
-        "correo_anexos_sen_converter": ("{n} attachments not converted (listed at the end of the .md): "
+        "correo_anexos_sen_converter": ("{n} attachment(s) not converted (listed at the end of the .md): "
                                         "save them and convert them separately."),
-        "correo_imaxes_incrustadas": "{n} images embedded in the email skipped (signatures, logos...).",
+        "correo_imaxes_incrustadas": "{n} image(s) embedded in the email skipped (signatures, logos...).",
     },
     "es": {
         "folla_oculta": "Hoja oculta omitida: «{nome}».",

@@ -9,9 +9,11 @@ cola e pásanse á páxina dende o fío principal. Documentos SINTÉTICOS
 (textos de `datos_exemplo.py`), nunca reais; rexistro e chaveiro de proba.
 
 Uso (dende a raíz do repo, co Python do proxecto, que ten Playwright):
-    .venv/bin/python docs/fonte/capturar_pantallas_conversor.py [gl|es] [cartafol-base]
+    .venv/bin/python docs/fonte/capturar_pantallas_conversor.py [gl|es|en] [cartafol-base]
 As capturas van a docs/fonte/img/conversor/ (galego) ou
-docs/fonte/img/es/conversor/ (castelán). O cartafol-base (por defecto
+docs/fonte/img/es/conversor/ (castelán) ou docs/fonte/img/en/conversor/
+(inglés: pantalla en inglés, documentos en castelán, porque o anonimizado só
+trata castelán e galego). O cartafol-base (por defecto
 /tmp/Conversor) bórrase ao empezar. Deixa tamén alí os .md de exemplo que cita
 o manual. Nas imaxes ese cartafol amósase sempre coma /tmp/Conversor: nunca sae
 a ruta real do equipo (que pode levar o nome do usuario).
@@ -73,7 +75,9 @@ T = {
            "asunto": "Documentación del expediente 0142", "corpo": "Buenos días:\n\nEnvío la documentación pendiente del expediente.\n\nUn saludo,\nMarta",
            "concepto": "Concepto", "importe": "Importe", "taxas": "Tasas judiciales", "perito": "Informe pericial",
            "interna": "Notas internas", "revisar": "Revisar"},
-}[LINGUA]
+}
+T["en"] = {**T["es"], "revisar": "Review"}  # documentos en castelán; o botón, en inglés
+T = T[LINGUA]
 
 
 def crear_documentos(exp: Path) -> list:
@@ -132,7 +136,8 @@ def crear_documentos_con_fugas(cartafol: Path) -> Path:
         "es": {"a": "Comparece don Antón Seoane Rilo, en nombre de la comunidad. Referencia 48210377 del expediente.",
                "b": "Según el informe, Varela Doval, Carme, entregó los planos. Número de registro 71500234.",
                "c": "El juzgado cita a las partes para el día diez de diciembre."},
-    }[LINGUA]
+    }
+    textos = textos["es" if LINGUA == "en" else LINGUA]
     for nome, texto in (("escrito_comunidade", textos["a"]), ("informe_planos", textos["b"]), ("citacion", textos["c"])):
         datos_exemplo.crear_docx(cartafol / f"{nome}.docx", texto)
     return cartafol
@@ -189,7 +194,7 @@ def main() -> None:
     with sync_playwright() as p:
         navegador = p.chromium.launch(channel="chrome")  # o Chrome instalado (coma xerar_pdfs.py)
         contexto = navegador.new_context(viewport={"width": ANCHO, "height": ALTO}, device_scale_factor=ESCALA,
-                                         bypass_csp=True, locale="gl-ES" if LINGUA == "gl" else "es-ES")
+                                         bypass_csp=True, locale={"gl": "gl-ES", "es": "es-ES", "en": "en-GB"}[LINGUA])
         paxina = contexto.new_page()
         paxina.expose_function("__api", lambda metodo, args: getattr(api, metodo)(*args))
         paxina.set_content(pantalla_conversor.html())

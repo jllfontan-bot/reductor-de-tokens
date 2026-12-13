@@ -3,8 +3,10 @@ DNI e teléfonos inventados) para facer as capturas da documentación.
 Nunca se usan documentos reais.
 
 Uso (co Python do proxecto, que ten python-docx e PyMuPDF):
-    .venv/bin/python docs/fonte/datos_exemplo.py <cartafol-base> [gl|es]
-Crea <cartafol-base>/Expediente_0142/ cos documentos de proba."""
+    .venv/bin/python docs/fonte/datos_exemplo.py <cartafol-base> [gl|es|en]
+Crea <cartafol-base>/Expediente_0142/ cos documentos de proba. En inglés
+(`en`) os documentos son os do castelán: o anonimizado só trata castelán e
+galego, e o manual en inglés expón iso cun expediente español."""
 import sys
 from pathlib import Path
 
@@ -57,6 +59,9 @@ Asisten Marta Lourenzo Vidal y Xosé Antón Pereiro Neira. Se acuerda remitir la
 """,
     },
 }
+# O manual en inglés usa os documentos en castelán (ver arriba).
+TEXTOS["en"] = TEXTOS["es"]
+
 
 def crear_docx(ruta: Path, texto: str) -> None:
     d = docx.Document()
