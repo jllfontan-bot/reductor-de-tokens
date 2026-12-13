@@ -51,7 +51,7 @@ class TestMontarMsix(unittest.TestCase):
         self.assertEqual(paquete.find("m:Properties/m:DisplayName", _NS).text, "Reductor de tokens")
         for nome in ("Square44x44Logo.png", "Square150x150Logo.png", "StoreLogo.png", "Wide310x150Logo.png"):
             self.assertTrue((self.destino / "Assets" / nome).is_file(), nome)
-        for manual in ("10-Manual-do-conversor.pdf", "es/10-Manual-del-conversor.pdf"):
+        for manual in ("10-Manual-do-conversor.pdf", "es/10-Manual-del-conversor.pdf", "en/10-User-manual.pdf"):
             self.assertTrue((self.destino / "docs" / manual).is_file(), manual)
         self.assertFalse((self.destino / "Iniciar-Conversor.vbs").exists())
         pth = self.destino / "runtime" / "python" / "Lib" / "site-packages" / "anonimizador.pth"

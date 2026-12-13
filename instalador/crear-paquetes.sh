@@ -401,7 +401,7 @@ montar_staging_windows() {
     rm -rf "$stage/runtime/python/Lib/idlelib" "$stage/runtime/python/Lib/turtledemo"
     copiar_fonte_limpa "$stage"
     cp "$DOCS/"10-*.pdf "$stage/docs/"
-    mkdir -p "$stage/docs/es"; cp "$DOCS/es/"10-*.pdf "$stage/docs/es/"
+    mkdir -p "$stage/docs/es" "$stage/docs/en"; cp "$DOCS/es/"10-*.pdf "$stage/docs/es/"; cp "$DOCS/en/"10-*.pdf "$stage/docs/en/"
     cp "$INSTALADOR/windows/Iniciar-Conversor.vbs" "$INSTALADOR/windows/conversor.ico" "$stage/"
 }
 
@@ -470,9 +470,9 @@ xerar_mac() {
 
     local nome="$NOME" scripts="$INSTALADOR/mac-conversor"
     local paquete="$BUILD/$nome-mac"
-    rm -rf "$paquete"; mkdir -p "$paquete/runtime" "$paquete/wheels" "$paquete/docs/es"
+    rm -rf "$paquete"; mkdir -p "$paquete/runtime" "$paquete/wheels" "$paquete/docs/es" "$paquete/docs/en"
     cp "$scripts/"* "$paquete/"
-    cp "$DOCS/"10-*.pdf "$paquete/docs/"; cp "$DOCS/es/"10-*.pdf "$paquete/docs/es/"
+    cp "$DOCS/"10-*.pdf "$paquete/docs/"; cp "$DOCS/es/"10-*.pdf "$paquete/docs/es/"; cp "$DOCS/en/"10-*.pdf "$paquete/docs/en/"
     cp "$CACHE/wheels/mac-x64/"* "$CACHE/wheels/mac-arm64/"* "$CACHE/wheels/_odfpy/"* "$CACHE/wheels/_proxy_tools/"* "$CACHE/wheels/_pywebview/"* "$CACHE/wheels/_modelo/"* "$paquete/wheels/"
     copiar_fonte_limpa "$paquete"
     cp -R "$CACHE/runtime/python-mac-x64" "$paquete/runtime/python-x64"

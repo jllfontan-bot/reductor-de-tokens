@@ -31,6 +31,8 @@
   </Dependencies>
 
   <Resources>
+    <!-- en-US primeiro: é o idioma por defecto do paquete -->
+    <Resource Language="en-US" />
     <Resource Language="es-ES" />
     <Resource Language="gl-ES" />
   </Resources>
@@ -45,7 +47,7 @@
       uap10:Parameters="-m anonimizador.arranque_conversor">
       <uap:VisualElements
         DisplayName="Reductor de tokens"
-        Description="Convierte documentos a Markdown en este ordenador, con o sin anonimizar, para pasarlos a una IA gastando menos tokens."
+        Description="Converts documents to Markdown on this computer, with or without anonymizing, so an AI uses fewer tokens reading them."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">

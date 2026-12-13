@@ -6,7 +6,7 @@
 > entiende. Las descargas no pueden medir una demanda en inglés que hoy no se atiende.
 > Por eso se sigue adelante con la opción A (ver Decisiones).
 
-Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1, F2 y F3 hechas; sigue F4.
+Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1 a F4 hechas; sigue F5.
 Sin push ni etiquetas `msix-v*` sin permiso del usuario.
 
 ## Decisiones (12/12/2026)
@@ -41,6 +41,14 @@ Sin push ni etiquetas `msix-v*` sin permiso del usuario.
   `<nombre>.incompleto.md` y la opción `--rexistro` mantienen sus nombres en todos los idiomas.
 - **Ortografía inglesa (decidido por el usuario el 13/12/2026):** británica con -ize (*licence*,
   *cancelled*, *anonymize*, *untick*), en la app, el manual y la ficha de la Store.
+- **Nombre de la app en inglés (decidido por el usuario el 13/12/2026):** se mantiene «Reductor de
+  tokens», sin traducir, también en el paquete MSIX en-US y en el instalador. No se entrecomilla.
+- **Términos sin traducción al inglés (decidido por el usuario el 13/12/2026):** donde no hay
+  traducción, el término en castellano va entre comillas tipográficas (“…”, las de `en.json`):
+  términos jurídicos o administrativos españoles sin equivalente y etiquetas que el programa escribe
+  en castellano (`PERSONA_000001`, `[TELÉFONO]`). Las siglas ya explicadas en inglés («Spanish Data
+  Protection Agency (AEPD…)») quedan como están; huecos y claves no se tocan. Si hay duda de si un
+  término «tiene traducción», se hace una lista y se pregunta antes de cambiarlo.
 
 ## Fases — opción A completa (decidido por el usuario el 12/12/2026)
 
@@ -93,7 +101,7 @@ manual y con una traducción de cortesía de los textos legales.
   (el manual en inglés de F3) y añadirlo a `test_montar_msix.py:54`. En el `.nsi:273-275`, acceso
   directo al manual en inglés.
 - `instalador/windows/instalador-conversor.nsi:89-127`: las 22 macros `TEXTO` con versión en inglés.
-- **Decisión pendiente del usuario:** el nombre de la app en inglés (¿«Token Reducer»?, ¿se mantiene «Reductor de tokens»?).
+- Nombre de la app: se mantiene «Reductor de tokens» (decidido el 13/12/2026, ver Decisiones).
 - **Hecho:** paquetes de prueba generados y commit.
 
 ### F5 — Store y textos legales · Modelo: Opus · Esfuerzo: alto
@@ -194,4 +202,31 @@ manual y con una traducción de cortesía de los textos legales.
   - La barra de progreso escribe «25 %» con espacio en todos los idiomas (`conversor.html:302`);
     en inglés lo normal es «25%». El usuario decidió el 13/12/2026 dejarlo así.
   - Pendiente para F4: meter `docs/en/` en los paquetes (ver F4).
+  - Tests: 1.335, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
+- 13/12/2026 — **F4 hecha** (instaladores) y regla de los términos sin traducción:
+  - Regla de las comillas: revisados `en.json`, la tabla `en` de `formatos/_comun.py` y el manual. Solo
+    hacía falta en el manual (sección 06): “`PERSONA_000001`”, “`[TELÉFONO]`” entre comillas (PDF
+    regenerado; las capturas no cambian). Dejados tal cual: nombres de fichero/carpeta literales
+    (`.anonimizado`, `.incompleto.md`, `Documents\Anonimizador`, `preferencias.json`…), «LAJ» (ya
+    explicado: *court clerk/LAJ*), AEPD, y los ejemplos «Calle Real, 5» y `[ADDRESS]`/`[AGE]`.
+    **Dudas pendientes de preguntar al usuario:** (1) «DNI» suelto sin explicar en `en.json`
+    (`msx.dni_distintos`, `msx.homonimo*`, `conversor.etapa.agrupar`) y en el manual; (2) si
+    `[ADDRESS]`/`[AGE]` de `revisar.engadir_texto` deben ser etiquetas en castellano como las del programa.
+  - MSIX: `en-US` primer `<Resource>` (idioma por defecto) y `Description` en inglés
+    (`AppxManifest-conversor.xml`). Límite: el manifiesto sin `resources.pri` solo admite una
+    descripción, así que es la inglesa para todos; DisplayName «Reductor de tokens» igual.
+  - `montar_msix.py` y `crear-paquetes.sh` (staging Windows y paquete Mac) copian también `docs/en/10-*.pdf`;
+    `test_montar_msix.py` lo comprueba.
+  - NSIS: instalador **multiidioma** (antes era uno solo, gallego si había `Galician.nlf`, si no
+    castellano). Ahora `MUI_LANGUAGE` English (primero = respaldo), Galician (si hay `.nlf`) y Spanish; NSIS
+    elige el idioma de la interfaz de Windows. La macro `TEXTO id en gl es` lleva las 22 cadenas en
+    inglés; `VIAddVersionKey` por idioma; el acceso al manual enseña el PDF del idioma del instalador
+    (`$LANGUAGE`); el desinstalador borra `*.lnk` del cartafol de Inicio porque el nombre del acceso
+    depende del idioma de Windows en ese momento.
+  - Paquetes de prueba generados desde este Mac: `build/proba/Reductor-de-tokens-Instalador-PROBA.exe`
+    (583 MB, sin comprimir) y árbol MSIX en `build/msix` (con `docs/en/`, manifiesto en-US). **No se puede
+    desde el Mac:** empaquetar el `.msix` firmado (lo hace CI con `msix-v*`) ni ejecutar el instalador.
+    Para F6 en Windows: probar el instalador con Windows en inglés, gallego y castellano (idioma de los
+    textos y acceso al manual), instalar/desinstalar y que no queden accesos huérfanos, y el MSIX
+    con descripción y manual en inglés.
   - Tests: 1.335, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.

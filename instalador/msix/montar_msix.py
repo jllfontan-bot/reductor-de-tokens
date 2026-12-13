@@ -86,7 +86,8 @@ def main() -> None:
     manifesto = MANIFESTO.read_text(encoding="utf-8").replace("{VERSION}", version)
     (destino / "AppxManifest.xml").write_text(manifesto, encoding="utf-8")
     iconas(destino / "Assets")
-    for pdf in [*(RAIZ / "docs").glob("10-*.pdf"), *(RAIZ / "docs" / "es").glob("10-*.pdf")]:
+    for pdf in [*(RAIZ / "docs").glob("10-*.pdf"), *(RAIZ / "docs" / "es").glob("10-*.pdf"),
+                *(RAIZ / "docs" / "en").glob("10-*.pdf")]:
         copia = destino / "docs" / pdf.relative_to(RAIZ / "docs")
         copia.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(pdf, copia)
