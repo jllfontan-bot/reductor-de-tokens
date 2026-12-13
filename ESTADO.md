@@ -303,3 +303,19 @@ manual y con una traducción de cortesía de los textos legales.
     o gallego (solo simulado con `/IDIOMA`; NSIS decide por el idioma de interfaz, como cualquier instalador MUI2), ni la Store.
     Partner Center y la web de la UE no son accesibles desde estas sesiones (dicho por el usuario el 13/12/2026).
   - Tests en el Mac: 1.337, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
+
+- **Envío de la 1.5.0 a la Microsoft Store (13/12/2026).** Etiqueta `msix-v1.5.0` sobre `3828e0b`; CI run 49098485122 OK.
+  `.msix` firmado de prueba probado en la VM de Windows: instala, arranca en es y en en, el manual en inglés abre y
+  desinstala limpio (no se probó la actualización desde 1.4.1). Partner Center, envío 8: paquete
+  `Reductor-de-tokens-1.5.0.0-x64.msix` (1.4.2 retirado), fichas en-US (nueva), es-ES y gl-ES completas (es-ES con el bloque
+  «ENGLISH»), propiedades, precio (gratis), edades (PEGI 3) y notas de certificación revisadas. Sin grupo de prueba (decisión
+  del usuario). En-US lleva 6 palabras clave: el campo no acepta «AI». **Enviado a certificación por el usuario el 13/12/2026.**
+
+## Pendientes tras la 1.5.0 (13/12/2026)
+- **Ejemplo `[EDAD]`/`[IDADE]` en `revisar.engadir_texto` (es, gl): cerrado.** El usuario decidió el 13/12/2026 dejarlo
+  como está (ahí se puede escribir cualquier texto); en inglés lleva un teléfono. No hay cambio pendiente.
+- **Ficha que muestra la Store en Reino Unido, Francia y Alemania:** pendiente de que la 1.5.0 esté publicada (etiqueta
+  `msix-v1.5.0` ya creada en GitHub). Abrir `https://apps.microsoft.com/detail/9NMM4DRL6FCC?hl=fr-FR&gl=FR` y `?hl=de-DE&gl=DE`
+  (y `?hl=en-GB&gl=GB`) y anotar aquí qué ficha sale. Si sale la castellana y se quiere cambiar, proponer opciones.
+- **JOINUP:** nota lista en el pendrive (`…/continuar-20261204/documentos/reductor-ingles/TEXTOS-JOINUP.md`, ya con la etiqueta
+  `msix-v1.5.0` y el enlace de la Store). La publica el usuario, tras publicarse la 1.5.0 en la Store. Anotar aquí la fecha.
