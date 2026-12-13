@@ -191,7 +191,7 @@ manual y con una traducción de cortesía de los textos legales.
     `{persoas} person(s)` (`doc_resumo`) y `{n} possible undetected leak(s)` (`doc_fugas`);
     `formatos/_comun.py` (tabla `en`): comillas «» → “”, plurales con «(s)» (filas, columnas, imágenes,
     adjuntos: salía «1 attachments») y *colour*.
-  - Visto y no cambiado: la barra de progreso escribe «25 %» con espacio en todos los idiomas
-    (`conversor.html:302`); en inglés lo normal es «25%».
+  - La barra de progreso escribe «25 %» con espacio en todos los idiomas (`conversor.html:302`);
+    en inglés lo normal es «25%». El usuario decidió el 13/12/2026 dejarlo así.
   - Pendiente para F4: meter `docs/en/` en los paquetes (ver F4).
   - Tests: 1.335, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
