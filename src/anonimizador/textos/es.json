@@ -108,7 +108,7 @@
  "conversor.motivo.zip_ilexible": "no se pudo abrir el .zip (dañado o con contraseña)",
  "conversor.cli.descricion": "Convierte a .md, en local, un archivo, una carpeta o un .zip, para que la IA no tenga que convertirlo y gaste menos tokens.",
  "conversor.cli.axuda_entrada": "Archivo (.pdf, .docx, .odt, .txt, .md o imagen), carpeta o .zip",
- "conversor.cli.axuda_anonimizar": "Anonimiza los datos personales (AUTOMÁTICO: sin revisión humana)",
+ "conversor.cli.axuda_anonimizar": "Anonimiza los datos personales (AUTOMÁTICO: sin revisión humana; solo para documentos en castellano y gallego)",
  "conversor.cli.axuda_un_so_md": "Carpeta o .zip: un solo .md, con un índice y una sección por archivo",
  "conversor.cli.axuda_saida": "Carpeta de salida (por defecto, junto a la entrada)",
  "conversor.cli.axuda_rexistro": "Carpeta del registro de correspondencias (por defecto: {ruta})",

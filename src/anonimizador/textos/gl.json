@@ -108,7 +108,7 @@
  "conversor.motivo.zip_ilexible": "non se puido abrir o .zip (danado ou con contrasinal)",
  "conversor.cli.descricion": "Converte a .md, en local, un ficheiro, un cartafol ou un .zip, para que a IA non teña que convertelo e gaste menos tokens.",
  "conversor.cli.axuda_entrada": "Ficheiro (.pdf, .docx, .odt, .txt, .md ou imaxe), cartafol ou .zip",
- "conversor.cli.axuda_anonimizar": "Anonimiza os datos persoais (AUTOMÁTICO: sen revisión humana)",
+ "conversor.cli.axuda_anonimizar": "Anonimiza os datos persoais (AUTOMÁTICO: sen revisión humana; só para documentos en castelán e galego)",
  "conversor.cli.axuda_un_so_md": "Cartafol ou .zip: un só .md, cun índice e unha sección por ficheiro",
  "conversor.cli.axuda_saida": "Cartafol de saída (por defecto, canda a entrada)",
  "conversor.cli.axuda_rexistro": "Cartafol do rexistro de correspondencias (por defecto: {ruta})",

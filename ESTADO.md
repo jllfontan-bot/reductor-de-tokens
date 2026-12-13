@@ -37,6 +37,10 @@ Sin push ni etiquetas `msix-v*` sin permiso del usuario.
 - `idioma.py` y `textos/*.json` dejan de ser iguales a los del Anonimizador. Hay que
   apuntarlo en `MOTOR.md`. El Anonimizador comparte `preferencias.json`: si lee `"en"`, pasa
   a `es` (`idioma.py:69`), así que no se rompe, pero hay que comprobarlo en la fase 6.
+- **Nombres fijos (decidido por el usuario el 13/12/2026):** `<nombre>.indice.md`,
+  `<nombre>.incompleto.md` y la opción `--rexistro` mantienen sus nombres en todos los idiomas.
+- **Ortografía inglesa (decidido por el usuario el 13/12/2026):** británica con -ize (*licence*,
+  *cancelled*, *anonymize*, *untick*), en la app, el manual y la ficha de la Store.
 
 ## Fases — opción A completa (decidido por el usuario el 12/12/2026)
 
@@ -103,6 +107,9 @@ manual y con una traducción de cortesía de los textos legales.
   que aprobar la traducción.
 - Notas de Partner Center y JOINUP (en el pendrive: `continuar-20261204/documentos/…`) y
   capturas de la ficha en inglés.
+- EUPL 1.2 en inglés (decidido por el usuario el 13/12/2026): incluir el texto oficial en inglés y
+  enlazarlo desde la pantalla en inglés (hoy `acerca.ver_licenza_eupl` abre `LICENCIA-EUPL-1.2.txt`,
+  en castellano, y lo avisa con «official text in Spanish»).
 - **Hecho:** textos aprobados por el usuario y commit.
 
 ### F6 — Prueba en Windows y versión · Modelo: Sonnet · Esfuerzo: medio
@@ -165,3 +172,6 @@ manual y con una traducción de cortesía de los textos legales.
   - Los nombres de fichero `.incompleto.md` e `.indice.md` y la opción `--rexistro` siguen en gallego/
     castellano porque están fijos en el código.
   - Tests: 1.335, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
+- 13/12/2026 — Dudas del repaso decididas por el usuario: aviso «solo para documentos en castellano y
+  gallego» también en `conversor.cli.axuda_anonimizar` de es/gl; nombres fijos y ortografía en
+  Decisiones; EUPL en inglés a la F5. El nombre de la app sigue pendiente (F4).
