@@ -46,7 +46,7 @@ _MINIMO_PAXINAS = 3
 _FRACCION_ANCHO = 0.6
 _ANCHO_MAXIMO = 150
 
-_MARCAS_PAXINA = ("gl", "es")
+_MARCAS_PAXINA = ("gl", "es", "en")
 
 
 @dataclass(frozen=True)
@@ -186,9 +186,12 @@ def _limpar_espazos(texto: str) -> str:
 
 def _patron_marca() -> re.Pattern:
     """Marca de páxina nos dous idiomas (`<!-- páxina 3 -->` / `<!-- página 3 -->`)."""
-    modelos = []
+    modelos, vistos = [], set()
     for lingua in _MARCAS_PAXINA:
         modelo = idioma.t("copia_md.paxina", lingua, n="NNN")
+        if modelo in vistos:  # en provisional = es: sen alternativas repetidas
+            continue
+        vistos.add(modelo)
         modelos.append(re.escape(modelo).replace("NNN", r"(\d+)"))
     return re.compile(r"^<!-- (?:" + "|".join(modelos) + r") -->[ \t]*$", re.M)
 
@@ -299,12 +302,16 @@ _ELEMENTO_DE_LISTA = re.compile(r"^(?:[-*+•–—]\s|\(?\d+[.)]\s|\(?[A-Za-zª
 _COMEZO_DE_BLOQUE = re.compile(
     r"(?i)^(?:art[íi]culo|artigo|cap[íi]tulo|t[íi]tulo|secci[óo]n|sec[cç][ãa]o|disposici[óo]n|anexo|"
     r"anexe|exposici[óo]n|preámbulo|pre[aá]mbulo|primero|segundo|tercero|cuarto|quinto|sexto|primeiro|terceiro|"
-    r"cuarto|quinto|sexto|xeral|resolvo|resuelvo|dispoño|dispongo|acordo|acuerdo|fdo\.?|asdo\.?)\b"
+    r"cuarto|quinto|sexto|xeral|resolvo|resuelvo|dispoño|dispongo|acordo|acuerdo|fdo\.?|asdo\.?|"
+    r"(?-i:Chapter|CHAPTER|Section|SECTION|Appendix|APPENDIX|Schedule|SCHEDULE|Clause|CLAUSE|Whereas|WHEREAS))\b"
 )
 _ABREVIATURAS = {
     "art.", "arts.", "núm.", "nº.", "n.º", "apdo.", "p.", "pp.", "sr.", "sra.", "srta.", "d.", "dª.", "dña.", "ud.",
     "uds.", "excmo.", "excma.", "ilmo.", "ilma.", "c/", "vid.", "cfr.", "ref.", "pág.", "págs.", "páx.", "páxs.",
     "tel.", "etc.", "dto.", "dpto.", "ctra.", "avda.", "pza.", "cap.", "disp.", "ex.", "vol.", "fol.", "sec.",
+    # inglés (sen «no.»: choca coa palabra «no» que remata frases en castelán)
+    "mr.", "mrs.", "ms.", "dr.", "prof.", "st.", "inc.", "ltd.", "corp.", "vs.", "e.g.", "i.e.", "cf.", "fig.",
+    "approx.", "dept.", "para.",
 }
 # Palabra antes do guión + palabra despois: o guión é de verdade, non de corte.
 _GUION_FIXO = {("decreto", "ley"), ("decreto", "lei"), ("decreto", "legislativo"), ("decreto", "lexislativo")}

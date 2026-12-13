@@ -2,6 +2,8 @@
 
 *[Versión en galego más abajo.](#condicións-de-uso--reductor-de-tokens)*
 
+*[English version below.](#terms-of-use--reductor-de-tokens)*
+
 *Este texto se aplica desde la versión 1.4.0. El de las versiones anteriores sigue en https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/condiciones-de-uso-reductor.md.*
 
 **Última actualización:** 29 de noviembre de 2026
@@ -123,3 +125,68 @@ Na medida en que o permita a lei aplicable, o desenvolvedor non responde dos dan
 ## 8. Cambios
 
 Calquera cambio destas condicións publicarase nesta mesma dirección, coa súa data.
+
+---
+
+# Terms of use — Reductor de tokens
+
+*This English version is a courtesy translation. The Spanish version above is the one that applies: if this translation differs from it in any way, the Spanish version prevails.*
+
+*This text applies from version 1.4.0 onwards. The text for earlier versions remains at https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/condiciones-de-uso-reductor.md.*
+
+**Last updated:** 29 November 2026 (English translation: 13 December 2026)
+**Developer:** José Luis López Fontán (individual developer). Free application, not for profit.
+**Contact:** jllfontan@gmail.com
+
+## 1. Licence
+
+Reductor de tokens is free software under a **dual licence**, at the option of whoever receives it: the **European Union Public Licence (EUPL) v1.2** (https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) or the **GNU Affero General Public License v3.0** (AGPL-3.0, https://www.gnu.org/licenses/agpl-3.0.html). The Microsoft Store package contains third-party components licensed under the AGPL-3.0 (PyMuPDF) and the GPL-3.0 (the language model), so the complete package is distributed under the AGPL-3.0, one of the program’s two licences; each third-party component keeps its own licence (listed in the file AVISOS-TERCEIROS.md, inside the package). These terms do not limit any of the rights granted by those licences (to use, study, modify and redistribute the program). They explain what the program is for, how it should be used and what falls to each party. If anything stated here contradicts the applicable licence, the licence prevails.
+
+## 2. No warranty
+
+The program is offered free of charge and “as is”, without warranty of any kind, under the terms of Articles 7 and 8 of the EUPL and Sections 15 and 16 of the AGPL-3.0, and to the extent permitted by applicable law.
+
+## 3. It is a support tool: the final review is the user’s
+
+The conversion to Markdown is automatic: it may lose or alter part of the content (complex tables, text recognized by OCR, headers and footers removed by the “AI savings” option) and it does not convert what the document stores outside the visible text (metadata, some comments, embedded objects). Before relying on a `.md` file, the user must check that it contains what they need from the original.
+
+In anonymized mode, the detection of personal data is automatic and **does not guarantee that all the data in a real document will be found**: it may leave some data unhidden or hide something that is not personal data. Presentations, web pages and emails are only converted without anonymizing. Therefore, before giving an anonymized `.md` file to another person or to an online service, the user must:
+
+- review it, preferably with the “Review each document before saving it” mode;
+- in spreadsheets, also review what cannot be seen when the original is opened: the anonymized `.md` file **includes hidden sheets, rows and columns** (including rows hidden by a filter), cells with text that cannot be seen and that the program recognizes as such (for example, text in the same colour as the background) and cell comments, which go through the same automatic detection and may retain personal data, for example dates, amounts or remarks. Without anonymizing, hidden sheets, rows and columns and that text that cannot be seen are left out;
+- if the automatic mode was used, bear in mind that the `.md` files are saved without human review (they are marked “reviewed: no”) and review all of them, starting with those that the final summary lists as “Documents with possible leaks”: a document not being on that list does not mean that it retains no data;
+- check the warnings about possible leaks, the mosaic effect and special category data, which the program does not correct by itself;
+- check the people whom the program leaves unanonymized because of their public office (judges, magistrates, court clerks (LAJ) and forensic doctors acting in the exercise of their duties), because that exemption is detected automatically and may be wrong;
+- check the names of the output files and folders, because only the people detected by the program are hidden in them.
+
+## 4. It is not legal advice
+
+The program does not provide legal advice. Deciding in which mode each document is converted, which data must be removed and whether the result is sufficient for a specific purpose (giving it to an artificial intelligence service, publishing it, submitting it in proceedings, disclosing it to third parties, using it for training or research…) is for the user and, where applicable, for whoever advises them.
+
+## 5. Data protection
+
+The program works only on the user’s computer: the developer does not receive, see or process any document or any data (see the privacy policy). **The user, or the organization they work for, is the controller** of the personal data contained in the documents they convert, in the resulting `.md` files and in the mapping register, under Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD). It is also for the user to comply with any duties of professional secrecy that apply to them.
+
+In the mode without anonymizing, the `.md` file keeps all the personal data of the original.
+
+Giving a `.md` file to an online service, for example an artificial intelligence service, is a disclosure of data that the user decides on and carries out outside the program. Before doing so, it is for the user to check that it is lawful: that they have a legal basis for it; that the provider offers the guarantees required by the GDPR (where applicable, a data processing agreement under Article 28 and, if the data leaves the European Economic Area, the safeguards of Chapter V); and that it does not breach professional secrecy or the terms of that service.
+
+As long as the mapping register is kept, anonymized `.md` files are **pseudonymized** (Article 4(5) GDPR), not irreversibly anonymized: they are still personal data for anyone who can access the register, including when they are given to an online service.
+
+## 6. Safekeeping of the register, the key and the `.md` files
+
+The anonymized mode stores the mapping register and its encryption key on this computer (in the Documents\Anonimizador folder and in the Windows Credential Manager), and another application from the same developer installed on the computer may share them. Anyone who has both the register and its key can re-identify all the people in the anonymized `.md` files. It is for the user to:
+
+- control who has access to the computer, to the register folder and to the Windows Credential Manager;
+- make backup copies of the register and keep them securely;
+- keep the `.md` files that are not anonymized with the same care as the original documents, and delete them when they are no longer needed.
+
+Reductor de tokens does not reverse the anonymization: it does not show which person is behind each code. If the register or its key is lost, it is no longer possible to know who each code refers to. The developer has no copy of either of them and cannot recover them.
+
+## 7. Liability
+
+To the extent permitted by applicable law, the developer is not liable for damage arising from the use of the program or from the inability to use it. This includes errors or omissions in the conversion, personal data that the program has not detected, the use made of the `.md` files in third-party services, decisions taken on the basis of its results and the loss of the register or its key. This limitation does not apply to what the law does not allow to be excluded.
+
+## 8. Changes
+
+Any change to these terms will be published at this same address, with its date.

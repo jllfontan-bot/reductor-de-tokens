@@ -70,6 +70,7 @@
  "acerca.terceiros": "Incluye componentes de terceros (Python, Tesseract, spaCy, PyMuPDF y otros) con sus propias licencias: se detallan en <code>AVISOS-TERCEIROS.md</code>, en la carpeta del programa.",
  "acerca.ver_licenza": "Ver el texto completo de la AGPL-3.0 (en inglés)",
  "acerca.ver_licenza_eupl": "Ver el texto completo de la EUPL v1.2 (texto oficial en castellano)",
+ "acerca.eupl_ingles": "El texto oficial en inglés está en la web de la Comisión Europea:",
  "acerca.volver": "Volver al inicio",
  "conversor.nome": "Reductor de tokens",
  "conversor.orixe": "origen",
@@ -108,7 +109,7 @@
  "conversor.motivo.zip_ilexible": "no se pudo abrir el .zip (dañado o con contraseña)",
  "conversor.cli.descricion": "Convierte a .md, en local, un archivo, una carpeta o un .zip, para que la IA no tenga que convertirlo y gaste menos tokens.",
  "conversor.cli.axuda_entrada": "Archivo (.pdf, .docx, .odt, .txt, .md o imagen), carpeta o .zip",
- "conversor.cli.axuda_anonimizar": "Anonimiza los datos personales (AUTOMÁTICO: sin revisión humana)",
+ "conversor.cli.axuda_anonimizar": "Anonimiza los datos personales (AUTOMÁTICO: sin revisión humana; solo para documentos en castellano y gallego)",
  "conversor.cli.axuda_un_so_md": "Carpeta o .zip: un solo .md, con un índice y una sección por archivo",
  "conversor.cli.axuda_saida": "Carpeta de salida (por defecto, junto a la entrada)",
  "conversor.cli.axuda_rexistro": "Carpeta del registro de correspondencias (por defecto: {ruta})",
@@ -235,5 +236,7 @@
  "follas.aviso.macros": "Macros: borradas.",
  "follas.aviso.miniatura": "Miniatura del documento: borrada.",
  "follas.aviso.configuracion": "Configuración de impresión y de la vista (área de impresión, títulos, ajustes): borrada.",
- "conversor.folla_grande_anonimizada": "Una hoja tiene {n} filas (más de {max}): al anonimizar va entera en el .md, sin .csv aparte."
+ "conversor.folla_grande_anonimizada": "Una hoja tiene {n} filas (más de {max}): al anonimizar va entera en el .md, sin .csv aparte.",
+ "conversor.anonimizado": "anonimizado",
+ "pantalla_conversor.aviso_idiomas_anon": "Anonimizar solo detecta nombres y documentos de identidad (DNI, NIE) en textos en castellano y gallego. En otros idiomas no es fiable: revisa el resultado a mano."
 }

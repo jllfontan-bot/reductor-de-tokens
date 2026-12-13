@@ -23,7 +23,7 @@ sen_consola.aplicar()
 
 _LONGO_ABONDO = 20  # caracteres; por debaixo diso, a paxina considerase escaneada
 _DPI_OCR = 300
-_IDIOMAS_PREFERIDOS = ("spa+glg", "spa", "eng")
+_IDIOMAS_PREFERIDOS = ("spa+glg+eng", "spa+glg", "spa", "eng")
 _CONFIG_TESSERACT = "--oem 1 --psm 6"  # LSTM só + bloque de texto uniforme
 
 

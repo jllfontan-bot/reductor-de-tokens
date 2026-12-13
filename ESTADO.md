@@ -1,0 +1,305 @@
+# ESTADO — Inglés como idioma preferente del Reductor de tokens
+
+> **Datos de Partner Center (12/12/2026):** cerca del 50 % de las descargas son de España, y la
+> mayoría de las demás de países de habla hispana. **Esto no indica falta de interés:** la ficha y
+> la app solo están en castellano y gallego, así que quien habla inglés no la encuentra o no la
+> entiende. Las descargas no pueden medir una demanda en inglés que hoy no se atiende.
+> Por eso se sigue adelante con la opción A (ver Decisiones).
+
+Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1 a F6 hechas (versión 1.5.0). Pendiente solo: push, etiqueta `msix-v1.5.0`, envío a la Store (con permiso del usuario) y mirar la ficha en UK/FR/DE tras publicar.
+Sin push ni etiquetas `msix-v*` sin permiso del usuario.
+
+## Decisiones (12/12/2026)
+
+- **Alcance: todo.** Pantalla, CLI, mensajes, manual, instaladores, ficha de la Store,
+  notas de Partner Center y textos legales.
+- **Idioma según el sistema.** Si hay una preferencia guardada (`preferencias.json` o
+  `ANONIMIZADOR_IDIOMA`), se usa esa. Si no, la app usa castellano cuando el sistema está
+  en castellano, gallego cuando está en gallego, e inglés en cualquier otro caso
+  (`POR_DEFECTO = "en"`).
+- **El motor no trata documentos en inglés** (comprobado el 12/12/2026):
+  - Anonimizar usa el modelo spaCy `es_core_news_md` (`ner.py`), las listas del INE, los
+    patrones de DNI/NIE y las palabras funcionales en castellano y gallego. Los nombres
+    ingleses y los identificadores extranjeros no se detectan de forma fiable.
+  - OCR: `pdf.py:26` prueba primero `spa+glg`. El paquete trae `eng.traineddata`, pero
+    solo se usa si no está `spa`.
+  - Reducir tokens funciona con cualquier texto, aunque las heurísticas de `aforro_ia.py`
+    (contadores de página, abreviaturas) son las del castellano y el gallego.
+- **Opción A, decidida por el usuario.** Interfaz y documentación en inglés, con el motor
+  igual. Dos mejoras pequeñas: OCR `spa+glg+eng` y la heurística «Page N of M». La pantalla y
+  la ficha de la Store dirán claramente que anonimizar es solo para documentos en castellano
+  y gallego. La opción B (motor en inglés) queda descartada: excede lo que se puede mantener.
+- **Misma app en la Store, no una nueva.** Los usuarios actuales conservan su idioma (ver F1 y F5).
+- **Usuarios actuales (aprobado por el usuario el 12/12/2026, implementado en F1):** si existe
+  `datos_rexistro` y no hay idioma guardado, se guarda `es`, para que nadie vea cambiar el idioma al
+  actualizar. La marca `idioma_auto: true` en `preferencias.json` evita que un usuario nuevo pase por
+  antiguo cuando se le cree su registro.
+- `idioma.py` y `textos/*.json` dejan de ser iguales a los del Anonimizador. Hay que
+  apuntarlo en `MOTOR.md`. El Anonimizador comparte `preferencias.json`: si lee `"en"`, pasa
+  a `es` (`idioma.py:69`), así que no se rompe, pero hay que comprobarlo en la fase 6.
+- **Nombres fijos (decidido por el usuario el 13/12/2026):** `<nombre>.indice.md`,
+  `<nombre>.incompleto.md` y la opción `--rexistro` mantienen sus nombres en todos los idiomas.
+- **Ortografía inglesa (decidido por el usuario el 13/12/2026):** británica con -ize (*licence*,
+  *cancelled*, *anonymize*, *untick*), en la app, el manual y la ficha de la Store.
+- **Nombre de la app en inglés (decidido por el usuario el 13/12/2026):** se mantiene «Reductor de
+  tokens», sin traducir, también en el paquete MSIX en-US y en el instalador. No se entrecomilla.
+- **«DNI» y «NIE» (decidido por el usuario el 13/12/2026):** sueltos, entre comillas (“DNI”); la primera
+  vez que sale en el manual, con una explicación breve. Etiquetas en ejemplos: las que escribe de verdad
+  el programa, entrecomilladas.
+- **Ficha es-ES bilingüe (decidido por el usuario el 13/12/2026):** la Store enseña hoy la ficha en castellano en
+  Reino Unido, Francia y Alemania, y Microsoft no documenta qué ficha usa de respaldo. La descripción es-ES lleva
+  debajo un bloque «ENGLISH» con la descripción en-US (texto plano: Partner Center no admite columnas). Las fichas es y
+  gl dicen «Interfaz en inglés, castellano o gallego».
+- **Términos sin traducción al inglés (decidido por el usuario el 13/12/2026):** donde no hay
+  traducción, el término en castellano va entre comillas tipográficas (“…”, las de `en.json`):
+  términos jurídicos o administrativos españoles sin equivalente y etiquetas que el programa escribe
+  en castellano (`PERSONA_000001`, `[TELÉFONO]`). Las siglas ya explicadas en inglés («Spanish Data
+  Protection Agency (AEPD…)») quedan como están; huecos y claves no se tocan. Si hay duda de si un
+  término «tiene traducción», se hace una lista y se pregunta antes de cambiarlo.
+
+- **EUPL solo en castellano (decidido por el usuario el 13/12/2026; sustituye a la decisión anterior de incluir el
+  texto inglés):** no se incluye el texto oficial en inglés. «About» en inglés sigue enseñando `LICENCIA-EUPL-1.2.txt`
+  (castellano), y `acerca.ver_licenza_eupl` avisa de que es el texto oficial en castellano y de que, según el art. 13
+  de la EUPL, todas las versiones lingüísticas aprobadas por la Comisión tienen idéntico valor (frase comprobada en
+  `LICENCIA-EUPL-1.2.txt`, art. 13). Dentro de ese desplegable, en inglés, antes del texto castellano, un enlace a la
+  página oficial de la UE con el texto en inglés (`URL_EUPL_EN`, `abrir_eupl_ingles`); la política de privacidad lo
+  cuenta entre lo que se abre en el navegador (decidido por el usuario el 13/12/2026).
+
+## Fases — opción A completa (decidido por el usuario el 12/12/2026)
+
+Se hacen las seis fases, F1 a F6, sin nada aplazado: la primera versión en inglés sale con el
+manual y con una traducción de cortesía de los textos legales.
+
+### F1 — Núcleo de idiomas · Modelo: Sonnet · Esfuerzo: medio
+- `src/anonimizador/idioma.py`:
+  - `IDIOMAS` pasa a `{"en","es","gl"}` y `POR_DEFECTO` a `"en"`.
+  - Detección del idioma del sistema:
+    - Windows: `GetUserDefaultUILanguage` con ctypes.
+    - Mac: `AppleLanguages`.
+    - Si no se puede: `LANG` o `locale`.
+  - La cadena de respaldo (`:109`, `:118`) deja de estar fijada a gl/es: será idioma → en → es.
+- `formatos/_comun.py:24-82`: añadir la tabla `en`, y que `t()` no falle con un idioma desconocido.
+- Otros puntos con es/gl fijos: `aforro_ia.py:49`, `pipeline.py:650`.
+- Tests:
+  - `test_idioma.py:40-41`: el defecto pasa a `en`, y se prueba la detección con el sistema simulado.
+  - La paridad de claves y huecos (`:129-135`) cubre los tres idiomas.
+- En esta fase, `en.json` puede ser provisional (copia de `es.json`).
+- **Usuarios actuales:** si no hay preferencia guardada pero la app ya se usó antes (existe
+  `Documentos\Anonimizador` o un rexistro previo), guardar el idioma con el que venían
+  funcionando (`es` o `gl`) en vez de detectar el del sistema. Así nadie la ve cambiar de
+  idioma al actualizar, aunque su Windows esté en inglés.
+- **Hecho:** tests verdes con `PYTHONPATH=src python3 -m unittest discover -s tests` y commit.
+- **Corte:** tras el commit.
+
+### F2 — Traducir pantalla, CLI y salida · Modelo: Sonnet (repaso con Opus) · Esfuerzo: medio
+- `textos/en.json`: las 237 claves, unas 2.200 palabras.
+- Textos que el motor escribe en el `.md` (portada, marcas de página, índice).
+- Heurísticas en inglés en `aforro_ia.py:217-310`: «Page N of M» y abreviaturas.
+- `templates/conversor.html:112-115`: botón English primero, y el JS (`:225`, `:556-559`).
+- `pantalla_conversor.py:55,90`: mapa del manual con `en` (el PDF llega en F3).
+- Aviso junto a la casilla de anonimizar (en los tres idiomas): detecta nombres y
+  documentos de identidad solo en textos en castellano y gallego.
+- OCR: `pdf.py:26` pasa a `spa+glg+eng`. Hay que probar que no empeora los escaneos en castellano.
+- **Hecho:** pantalla probada en los tres idiomas, tests verdes y commit.
+
+### F3 — Manual en inglés · Modelo: Sonnet · Esfuerzo: medio
+- `docs/fonte/10-…en.html`, a partir del castellano (unas 2.100 palabras).
+- Capturas en `docs/fonte/img/en/conversor/`: añadir `en` a `capturar_pantallas_conversor.py`
+  y a `datos_exemplo.py`.
+- PDF en `docs/en/`: añadir `en` a `xerar_pdfs.py:28-31`.
+- **Hecho:** PDF generado y enlazado desde la pantalla, y commit.
+
+### F4 — Instaladores · Modelo: Sonnet · Esfuerzo: medio
+- `instalador/msix/AppxManifest-conversor.xml:33-48`: `en-US` como primer recurso (el
+  idioma por defecto del paquete) y descripción en inglés.
+- `montar_msix.py:89` y `crear-paquetes.sh:403-404,473-475`: copiar también `docs/en/10-*.pdf`
+  (el manual en inglés de F3) y añadirlo a `test_montar_msix.py:54`. En el `.nsi:273-275`, acceso
+  directo al manual en inglés.
+- `instalador/windows/instalador-conversor.nsi:89-127`: las 22 macros `TEXTO` con versión en inglés.
+- Nombre de la app: se mantiene «Reductor de tokens» (decidido el 13/12/2026, ver Decisiones).
+- **Hecho:** paquetes de prueba generados y commit.
+
+### F5 — Store y textos legales · Modelo: Opus · Esfuerzo: alto
+- **Misma app, no una nueva** (lo decidió el usuario el 12/12/2026). La Store enseña a cada usuario la ficha
+  en su idioma: las de es y gl no cambian. Las novedades en castellano y gallego dirán «ahora
+  también en inglés; si usas la app en castellano o gallego, no cambia nada». Antes de publicar,
+  comprobar en la documentación de Partner Center qué ficha ve quien tiene Windows en otro
+  idioma (francés, alemán…).
+- Ficha en-US en `docs/store/ficha-store-conversor.md`, sin mover ni renombrar `docs/store/*`.
+- La ficha en inglés tiene que dejar claro que anonimizar es solo para documentos en castellano y gallego.
+- `politica-privacidad-conversor.md` y `condiciones-de-uso-reductor.md` en inglés, como
+  traducción de cortesía: el texto dirá que manda la versión en castellano. El usuario tiene
+  que aprobar la traducción.
+- Notas de Partner Center y JOINUP (en el pendrive: `continuar-20261204/documentos/…`) y
+  capturas de la ficha en inglés.
+- **Hecho:** textos aprobados por el usuario y commit.
+
+### F6 — Prueba en Windows y versión · Modelo: Sonnet · Esfuerzo: medio
+- Subir la versión (1.5.0, decidida por el usuario el 13/12/2026), montar el MSIX y el .exe de prueba y probar:
+  - con el sistema en inglés, en castellano y en gallego;
+  - con una preferencia ya guardada;
+  - que el Anonimizador sigue bien con `"en"` en `preferencias.json`.
+- **Hecho:** pruebas anotadas. Push y envío a la Store solo con permiso del usuario.
+
+## Hecho
+- 12/12/2026: exploración. Clon local actualizado (`main` 49d57d2 → d0151ce), rama creada y este plan.
+- 12/12/2026 — **F1 hecha** (núcleo de idiomas):
+  - `idioma.py`: `IDIOMAS={en,es,gl}`, `POR_DEFECTO="en"`, `idioma_do_sistema()` (Windows
+    `GetUserDefaultUILanguage`, Mac `AppleLanguages`, si no `LANG`/`locale`; cacheada), respaldo
+    idioma → en → es en `t()` y `textos_con_prefixo()`, `textos()` devuelve `{}` con idioma desconocido.
+    Código de persona `PERSONA_` también en inglés (el motor solo anonimiza es/gl).
+  - Usuarios actuales: sin `idioma` guardado y con `datos_rexistro` en la carpeta de trabajo → se guarda
+    `es` (era el único defecto de las versiones anteriores; el gallego ya lo guardó quien lo eligió).
+    **Detalle de diseño:** `main()` crea `Documentos\Anonimizador` antes de arrancar, así que esa carpeta
+    existe siempre y no sirve de señal; se usa `datos_rexistro`. Para que un usuario nuevo no pase por
+    «antiguo» cuando se cree su registro, la primera decisión escribe `idioma_auto: true` en
+    `preferencias.json` (un usuario nuevo sigue el idioma del sistema, no se le guarda `idioma`).
+  - `formatos/_comun.py`: tabla `en` y `t()` con respaldo; `aforro_ia.py`: marcas de página también `en`;
+    `pipeline.py`: prefijo `PERSOA` solo en gallego.
+  - `textos/en.json`: provisional (copia de `es.json`); la traducción es de F2.
+  - Tests: `test_idioma.py` (defecto `en`, detección simulada en Windows/Mac/locale, regla de usuarios
+    actuales, paridad de los tres idiomas). `MOTOR.md` anota que `idioma.py` y `textos/*.json` divergen.
+  - Pendiente para F2: `aforro_ia.py` sigue con los textos `copia_md.*` en `en`=copia de `es` hasta traducir;
+    el selector de idioma de la pantalla (`conversor.html`, `pantalla_conversor.py:208`) aún no ofrece English.
+- 12/12/2026 — **F2 hecha** (pantalla, CLI y salida):
+  - `textos/en.json`: las 237 claves traducidas (borrador de Sonnet; repasado con Opus, ver abajo).
+    Cabecera del `.md`, índice y marcas de página salen del mismo fichero. Clave nueva
+    `conversor.anonimizado` (en los tres idiomas; antes la cabecera llevaba `anonimizado:` fijo) y
+    `pantalla_conversor.aviso_idiomas_anon` (aviso junto a «Convertir anonimizando», en en/es/gl).
+  - `aforro_ia.py`: «Page N of M» ya lo cubría `_CONTADOR_PAXINA` desde F1; se añaden abreviaturas
+    inglesas (sin «no.», que choca con «no» al final de frase en castellano) y comienzos de bloque
+    `Chapter/Section/Appendix/Schedule/Clause/Whereas` (solo con mayúscula inicial, para no romper
+    frases que continúan). Tests nuevos en `test_aforro_ia.py`.
+  - `conversor.html`: botón English primero; `pantalla_conversor.py`: `MANUAL["en"]` apunta al PDF en
+    castellano hasta F3 (respaldo) y `manual_de_uso()` usa `MANUAL.get(idioma, es)`.
+  - OCR: `_IDIOMAS_PREFERIDOS = ("spa+glg+eng", "spa+glg", "spa", "eng")`. Comprobación: 36 páginas
+    sintéticas (castellano, gallego e inglés; 4 tipografías × 3 niveles de ruido/desenfoque/giro),
+    word-accuracy con tesseract 5, `spa+glg` frente a `spa+glg+eng`: es 0,918 → 0,921; gl 0,920 →
+    0,918; en 0,863 → 0,868. Las diferencias son de ±1 palabra por página, sin degradación sistemática
+    (los casos ilegibles lo son con ambas). **Límite:** texto sintético, no escaneos reales; conviene
+    probar un escaneo real en castellano en F6.
+  - Pantalla probada con el navegador (página real con `api` simulada) en en, gl y es.
+  - Tests: 1.335, solo fallan los 2 de `test_copia_md_sen_debuxos` (pymupdf/`find_tables()`, previos).
+  - Pendiente: F3 (manual en inglés y PDF en `docs/en/`).
+- 12/12/2026 — **Repaso de `en.json` con Opus** (35 de 239 claves; huecos, HTML y saltos iguales a `es.json`):
+  - Terminología fijada para F3 y F5: «registro de correspondencias» → *mapping register*
+    (antes *correspondence register*, que en inglés suena a registro de cartas); «tapar» → *hide*;
+    «índice» → *Contents* / *table of contents* (en inglés *index* es el índice alfabético);
+    «cargo» → *office*; «número suelto» → *Stray number*; ortografía británica con -ize
+    (*licence*, *cancelled*, *anonymize*).
+  - AEPD explicada (*Spanish Data Protection Agency (AEPD, …)*); aviso de idiomas: *names and ID
+    numbers (DNI, NIE) in Spanish and Galician texts*. Licencia: *at your option* (fórmula habitual);
+    sin cambios de sentido en los textos legales y de privacidad.
+  - El nombre de la app sigue «Reductor de tokens» en `conversor.nome` (decisión de F4).
+  - Los nombres de fichero `.incompleto.md` e `.indice.md` y la opción `--rexistro` siguen en gallego/
+    castellano porque están fijos en el código.
+  - Tests: 1.335, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
+- 13/12/2026 — Dudas del repaso decididas por el usuario: aviso «solo para documentos en castellano y
+  gallego» también en `conversor.cli.axuda_anonimizar` de es/gl; nombres fijos y ortografía en
+  Decisiones; EUPL en inglés a la F5. El nombre de la app sigue pendiente (F4).
+- 13/12/2026 — **F3 hecha** (manual en inglés):
+  - `docs/fonte/10-user-manual.en.html` (a partir del castellano, unas 2.400 palabras) → PDF
+    `docs/en/10-User-manual.pdf` (10 páginas). `MANUAL["en"]` apunta a él.
+  - El manual avisa en tres sitios (sección 01, sección 06 y preguntas frecuentes) de que anonimizar
+    solo detecta nombres y números de identidad (DNI, NIE) en textos en castellano y gallego. Por eso
+    los ejemplos usan el expediente en castellano: `datos_exemplo.TEXTOS["en"] = TEXTOS["es"]`.
+  - Capturas en `docs/fonte/img/en/conversor/` con `capturar_pantallas_conversor.py en` (pantalla en
+    inglés, documentos en castellano, `locale` en-GB); `xerar_pdfs.py 10en`.
+  - Los códigos y etiquetas de lo anonimizado siguen en castellano en inglés (`PERSONA_000001`,
+    `[TELÉFONO]`, `idioma.etiqueta()`): el manual lo explica. El sufijo `.anonimizado` es fijo.
+  - Errores claros encontrados en las capturas y corregidos: `en.json` «1 people» →
+    `{persoas} person(s)` (`doc_resumo`) y `{n} possible undetected leak(s)` (`doc_fugas`);
+    `formatos/_comun.py` (tabla `en`): comillas «» → “”, plurales con «(s)» (filas, columnas, imágenes,
+    adjuntos: salía «1 attachments») y *colour*.
+  - La barra de progreso escribe «25 %» con espacio en todos los idiomas (`conversor.html:302`);
+    en inglés lo normal es «25%». El usuario decidió el 13/12/2026 dejarlo así.
+  - Pendiente para F4: meter `docs/en/` en los paquetes (ver F4).
+  - Tests: 1.335, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
+- 13/12/2026 — **F4 hecha** (instaladores) y regla de los términos sin traducción:
+  - Regla de las comillas: revisados `en.json`, la tabla `en` de `formatos/_comun.py` y el manual. Solo
+    hacía falta en el manual (sección 06): “`PERSONA_000001`”, “`[TELÉFONO]`” entre comillas (PDF
+    regenerado; las capturas no cambian). Dejados tal cual: nombres de fichero/carpeta literales
+    (`.anonimizado`, `.incompleto.md`, `Documents\Anonimizador`, `preferencias.json`…), «LAJ» (ya
+    explicado: *court clerk/LAJ*), AEPD, y los ejemplos «Calle Real, 5» y `[ADDRESS]`/`[AGE]`.
+    Dudas resueltas por el usuario el 13/12/2026: «DNI» (y «NIE») suelto va entre comillas, “DNI”, en
+    `en.json` y en el manual; la primera vez en el manual lleva explicación (*Spanish national ID card*).
+    El ejemplo de `revisar.engadir_texto` usa etiquetas que el programa escribe de verdad
+    (`idioma.etiqueta`): “[DIRECCIÓN]” y “[TELÉFONO]”. **No existe etiqueta de edad** (`[EDAD]` solo
+    aparece en el ejemplo de `es.json`, `revisar.engadir_texto`): pendiente de avisar al usuario.
+  - MSIX: `en-US` primer `<Resource>` (idioma por defecto) y `Description` en inglés
+    (`AppxManifest-conversor.xml`). Límite: el manifiesto sin `resources.pri` solo admite una
+    descripción, así que es la inglesa para todos; DisplayName «Reductor de tokens» igual.
+  - `montar_msix.py` y `crear-paquetes.sh` (staging Windows y paquete Mac) copian también `docs/en/10-*.pdf`;
+    `test_montar_msix.py` lo comprueba.
+  - NSIS: instalador **multiidioma** (antes era uno solo, gallego si había `Galician.nlf`, si no
+    castellano). Ahora `MUI_LANGUAGE` English (primero = respaldo), Galician (si hay `.nlf`) y Spanish; NSIS
+    elige el idioma de la interfaz de Windows. La macro `TEXTO id en gl es` lleva las 22 cadenas en
+    inglés; `VIAddVersionKey` por idioma; el acceso al manual enseña el PDF del idioma del instalador
+    (`$LANGUAGE`); el desinstalador borra `*.lnk` del cartafol de Inicio porque el nombre del acceso
+    depende del idioma de Windows en ese momento.
+  - Paquetes de prueba generados desde este Mac: `build/proba/Reductor-de-tokens-Instalador-PROBA.exe`
+    (583 MB, sin comprimir) y árbol MSIX en `build/msix` (con `docs/en/`, manifiesto en-US). **No se puede
+    desde el Mac:** empaquetar el `.msix` firmado (lo hace CI con `msix-v*`) ni ejecutar el instalador.
+    Para F6 en Windows: probar el instalador con Windows en inglés, gallego y castellano (idioma de los
+    textos y acceso al manual), instalar/desinstalar y que no queden accesos huérfanos, y el MSIX
+    con descripción y manual en inglés.
+  - Tests: 1.335, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
+- 13/12/2026 — **F5 hecha** (Store y textos legales; textos aprobados por el usuario el 13/12/2026):
+  - **Ficha en-US** en `docs/store/ficha-store-conversor.md` (descripción 3.573 caracteres, corta 252, 17
+    características, novedades, capturas con pies, copyright y términos de licencia en inglés). Deja claro en un
+    apartado propio, en la descripción corta, en una característica y en las novedades que anonimizar es solo para
+    documentos en castellano y gallego. Novedades es/gl: «Ahora también en inglés… si usas la app en castellano o
+    gallego, no cambia nada». Fichas es/gl: «Interfaz en inglés, castellano o gallego»; la es-ES lleva además el
+    bloque «ENGLISH» (6.613 de 10.000 caracteres; ver Decisiones).
+  - **Qué ficha ve quien tiene la Store en otro idioma:** la documentación de Partner Center no lo dice (fuentes
+    citadas en la ficha). Comprobado el 13/12/2026 en apps.microsoft.com: Francia (`hl=fr-FR`), Alemania y Reino Unido
+    (`hl=en-GB`) ven la ficha en castellano. **F6/tras publicar:** volver a mirarlo con la ficha en-US ya publicada.
+    La `Description` del MSIX (única, en inglés) no es la de la ficha: no afecta a la Store.
+  - **Textos legales:** traducción de cortesía al inglés al final de `politica-privacidad-conversor.md` y
+    `condiciones-de-uso-reductor.md` (manda la versión en castellano; enlace «English version below» arriba).
+    La política se actualiza en los tres idiomas (fecha 13/12/2026): qué guarda `preferencias.json` (idioma elegido
+    o del sistema, marca `idioma_auto`, castellano para usuarios antiguos) y el enlace a la EUPL en inglés entre lo
+    que se abre en el navegador. Las condiciones no cambian en castellano/gallego (siguen con fecha 29/11/2026).
+  - **EUPL:** solo el texto castellano en el paquete; en inglés, aviso del art. 13 y enlace a la página oficial de
+    la UE (`URL_EUPL_EN`, `abrir_eupl_ingles`, clave `acerca.eupl_ingles` en los tres idiomas). Probado en la
+    pantalla real (el enlace abre la página de la UE).
+  - **Pendrive** (`…/continuar-20261204/documentos/reductor-ingles/`): `TEXTOS-PARTNER-CENTER.md`, `TEXTOS-JOINUP.md`
+    (-ize, «anonymization»; versión y etiqueta por rellenar en F6), capturas en inglés de 1920×1080
+    (`capturas-ficha/reductor/en/`) y logotipos de la ficha. **F6:** la captura `acerca.png` muestra «Version 1.4.2»;
+    regenerar las capturas de los tres idiomas tras subir la versión.
+  - Tests: 1.336, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.
+- 13/12/2026 — **F6 hecha** (versión 1.5.0 y prueba en Windows):
+  - **Versión 1.5.0** (decidida por el usuario): `VERSION`, `conversor.py`, `VERSION_NUM` del `.nsi`, «converted:» del manual en
+    inglés, novedades de la ficha (en/es/gl, «versión 1.5.0») y nota de JOINUP del pendrive (versión, fecha y etiqueta
+    `msix-v1.5.0`). Capturas de «About» regeneradas en los tres idiomas (las demás solo cambiaban por ruido de render y se
+    dejaron como estaban), PDF de los tres manuales regenerados, `acerca.png` de la ficha en inglés (pendrive) regenerada.
+  - **Paquetes** (en `build/`, sin versionar): `.exe` de prueba `build/proba/…-PROBA.exe` y árbol `build/msix` (versión
+    1.5.0.0). El `.msix` firmado lo genera CI con la etiqueta `msix-v*` (no creada). **Solo en builds de prueba** (`-DPROBA`),
+    el instalador admite `/IDIOMA=en|gl|es` para forzar su idioma sin cambiar el de Windows; el `.exe` que se publique no lo lleva.
+  - **Error encontrado y corregido en las pruebas:** con la interfaz de Windows en inglés (o francés…) pero formato regional
+    es_ES, `_idioma_windows` devolvía «» y se caía a `locale`, así que la app abría en castellano. Ahora un idioma de interfaz
+    conocido que no es es/gl da `en` (`idioma.py`; test nuevo en `test_idioma.py`). Los tests unitarios no lo veían porque
+    el `locale` del Mac no es es_ES.
+  - **Cómo se probó** (por decisión del usuario: VM Parallels «Windows 11», en castellano, idioma simulado; no se cambió el
+    idioma de Windows ni se usó el portátil). La VM comparte `Documentos` con el Mac, así que se redirigió temporalmente `Personal`
+    (HKCU, carpeta local) para no tocar datos reales; restaurado, y los hashes de `~/Documents/Anonimizador` del Mac iguales
+    antes y después. La VM se dejó apagada y con «pause-idle» como estaba; restos de prueba borrados.
+  - **Resultados en Windows:**
+    - Instalador (`/IDIOMA`), instalación silenciosa: `en` → accesos «Reductor de tokens», «User manual» (→ `docs\en\10-User-manual.pdf`),
+      «Uninstall»; `es` → «Manual de uso» (→ `docs\es\…`), «Desinstalar»; `gl` → «Manual de uso» (→ `docs\10-Manual-do-conversor.pdf`),
+      «Desinstalar». Los tres con versión de paquete 20261213-… en «Aplicaciones instaladas» (es el comportamiento de siempre).
+    - Desinstalar tras instalar en cada idioma (`/S`): carpeta de instalación, clave del registro y carpeta del menú Inicio
+      desaparecen; sin accesos huérfanos (los `.lnk` que quedan son de otros programas).
+    - Idioma de la app con el idioma de interfaz simulado (`GetUserDefaultUILanguage`) sobre el Python instalado: usuario nuevo
+      0409→`en`, 0C0A→`es`, 0456→`gl`, 040C→`en`; con `datos_rexistro` y sin preferencia → `es` (y se guarda `idioma: es`), también
+      con interfaz inglesa o gallega; preferencia `gl` con interfaz inglesa → `gl`; `idioma_auto` sigue al sistema, con o sin registro.
+      La app instalada arranca (ventana «Reductor de tokens») y crea `preferencias.json` con `idioma_auto`.
+    - Anonimizador (instalado en la VM, versión de 25/10) con `"idioma": "en"` en `preferencias.json`: cae a `es` y anonimiza
+      bien (nombre, DNI y dirección); no reescribe el fichero.
+    - OCR (`runtime\tesseract`, idiomas eng, glg, spa) con un escaneo real en castellano de una página (del pendrive; solo se
+      miraron cifras, no el contenido): 421 palabras con `spa+glg` frente a 422 con `spa+glg+eng`, similitud 0,985, mismo
+      porcentaje de palabras funcionales castellanas (14,3 % / 14,2 %), mismo tiempo (4,5 s); `pdf.py` elige `spa+glg+eng`.
+  - **No probado:** el `.msix` en Windows (no se puede firmar aquí; lo hace CI), el instalador con Windows realmente en inglés
+    o gallego (solo simulado con `/IDIOMA`; NSIS decide por el idioma de interfaz, como cualquier instalador MUI2), ni la Store.
+    Partner Center y la web de la UE no son accesibles desde estas sesiones (dicho por el usuario el 13/12/2026).
+  - Tests en el Mac: 1.337, solo fallan los 2 previos de `test_copia_md_sen_debuxos`.

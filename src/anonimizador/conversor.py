@@ -99,7 +99,7 @@ from .arranque_conversor import NOME_CARTAFOL, cartafol_documentos
 if TYPE_CHECKING:
     from .registry import RexistroCorrespondencias
 
-VERSION = "1.4.2"
+VERSION = "1.5.0"
 
 LECTORES_EXTRA: dict[str, Callable] = {ext: formatos.convertir for ext in formatos.EXTENSIONS}
 POSPROCESADOS: list[Callable[[str], str]] = []
@@ -461,7 +461,7 @@ def _cabeceira(orixe: str, anonimizado: bool, data: datetime.date, paxinas: int 
         liñas.append(f"{idioma.t('conversor.paxinas')}: {paxinas}")
     if ficheiros is not None:
         liñas.append(f"{idioma.t('conversor.ficheiros')}: {ficheiros}")
-    liñas.append(f"anonimizado: {idioma.t('conversor.si' if anonimizado else 'conversor.non')}")
+    liñas.append(f"{idioma.t('conversor.anonimizado')}: {idioma.t('conversor.si' if anonimizado else 'conversor.non')}")
     if anonimizado:
         liñas.append(f"{idioma.t('conversor.revisado')}: {idioma.t('conversor.si' if revisado else 'conversor.non')}")
         if posibles_fugas:

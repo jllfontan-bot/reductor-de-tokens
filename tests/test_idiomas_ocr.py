@@ -29,7 +29,7 @@ class TestIdiomaDoOcr(unittest.TestCase):
 
     def test_ruta_con_acentos_non_pasa_a_ingles(self):
         with self._tesseract():
-            self.assertEqual(pdf._idioma_dispoñible(), "spa+glg")
+            self.assertEqual(pdf._idioma_dispoñible(), "spa+glg+eng")
 
     def test_a_lista_pidese_unha_soa_vez(self):
         with self._tesseract() as run:
@@ -41,7 +41,7 @@ class TestIdiomaDoOcr(unittest.TestCase):
         with self._tesseract(b"erro", codigo=3):
             self.assertEqual(pdf._idioma_dispoñible(), "eng")
         with self._tesseract():
-            self.assertEqual(pdf._idioma_dispoñible(), "spa+glg")
+            self.assertEqual(pdf._idioma_dispoñible(), "spa+glg+eng")
 
 
 if __name__ == "__main__":

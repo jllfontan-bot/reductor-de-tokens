@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Xera os PDF do manual a partir dos HTML de docs/fonte/.
 
-    python3 docs/fonte/xerar_pdfs.py            # os dous
-    python3 docs/fonte/xerar_pdfs.py 10es       # só un (10, 10es)
+    python3 docs/fonte/xerar_pdfs.py            # os tres
+    python3 docs/fonte/xerar_pdfs.py 10es       # só un (10, 10es, 10en)
 
 Imprime cada HTML a PDF con Chrome/Chromium en modo headless. Non precisa
 instalar nada: só un Chrome, Chromium ou Edge. Ruta propia: variable de
@@ -10,6 +10,7 @@ contorno CHROME.
 
   10-manual-do-conversor.html      -> docs/10-Manual-do-conversor.pdf
   10-manual-del-conversor.es.html  -> docs/es/10-Manual-del-conversor.pdf
+  10-user-manual.en.html           -> docs/en/10-User-manual.pdf
 
 As imaxes están en docs/fonte/img/; as capturas fanse con
 docs/fonte/capturar_pantallas_conversor.py (datos inventados).
@@ -28,6 +29,7 @@ RAIZ = FONTE.parents[1]
 DOCUMENTOS = {
     "10": ("10-manual-do-conversor.html", RAIZ / "docs" / "10-Manual-do-conversor.pdf"),
     "10es": ("10-manual-del-conversor.es.html", RAIZ / "docs" / "es" / "10-Manual-del-conversor.pdf"),
+    "10en": ("10-user-manual.en.html", RAIZ / "docs" / "en" / "10-User-manual.pdf"),
 }
 
 CANDIDATOS = [

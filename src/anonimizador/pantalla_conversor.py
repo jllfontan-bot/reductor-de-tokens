@@ -52,7 +52,11 @@ _ICONA = Path(__file__).resolve().parents[3] / "conversor.ico"
 _VISTA_PREVIA_MAXIMA = 200_000  # caracteres do texto anonimizado na revisión
 _RAIZ_CODIGO = Path(__file__).resolve().parents[2]
 URL_CODIGO = "https://github.com/jllfontan-bot/reductor-de-tokens"
-MANUAL = {"gl": "10-Manual-do-conversor.pdf", "es": "es/10-Manual-del-conversor.pdf"}
+# Páxina oficial da UE co texto da EUPL v1.2 en inglés (e nas demais linguas):
+# a pantalla en inglés ligaa antes do texto en castelán, que é o que vai no paquete.
+URL_EUPL_EN = "https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12"
+MANUAL = {"gl": "10-Manual-do-conversor.pdf", "es": "es/10-Manual-del-conversor.pdf",
+          "en": "en/10-User-manual.pdf"}
 
 
 def modo_anonimizado() -> str:
@@ -87,7 +91,7 @@ def manual_de_uso() -> Path | None:
     """O PDF do manual do conversor no idioma escollido (no paquete, `docs/`
     vai canda o código; no repositorio, na súa raíz)."""
     for docs in (_RAIZ_CODIGO.parent / "docs", _RAIZ_CODIGO / "docs"):
-        pdf = docs / MANUAL["es" if idioma.actual() == "es" else "gl"]
+        pdf = docs / MANUAL.get(idioma.actual(), MANUAL["es"])
         if pdf.is_file():
             return pdf
     return None
@@ -182,10 +186,15 @@ class Api:
         """Versión, licenzas (dobre: EUPL-1.2 OR AGPL-3.0-only, os dous
         textos) e código fonte, coma o «Acerca de» do anonimizador."""
         return {"version": conversor.VERSION, "licenza": _ler_licenza("LICENSE"),
-                "licenza_eupl": _ler_licenza("LICENCIA-EUPL-1.2.txt"), "url_codigo": URL_CODIGO}
+                "licenza_eupl": _ler_licenza("LICENCIA-EUPL-1.2.txt"), "url_codigo": URL_CODIGO,
+                "url_eupl_en": URL_EUPL_EN}
 
     def abrir_codigo(self) -> dict:
         _abrir_fora(URL_CODIGO)
+        return {"ok": True}
+
+    def abrir_eupl_ingles(self) -> dict:
+        _abrir_fora(URL_EUPL_EN)
         return {"ok": True}
 
     def abrir_manual(self) -> dict:

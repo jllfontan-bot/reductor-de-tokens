@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Reductor de tokens user manual</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  pre.md{ background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:10px 12px; font-size:11px; line-height:1.45; white-space:pre-wrap; break-inside:avoid; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <span class="chip">User manual · Reductor de tokens</span>
+  <h1>Turning documents into Markdown for an AI, step by step</h1>
+  <p class="lede">A practical guide to the program, with real screenshots of every screen (with made-up data): how to choose the documents, which options help you use fewer tokens, what each .md contains and how to convert documents while anonymizing them, reviewing each one before it is saved.</p>
+  <div class="meta">
+    <div><span>Interface</span>The program's own window<br>(no server, no open ports)</div>
+    <div><span>Language</span>English, Galician or Spanish<br>(chosen at the top right)</div>
+    <div><span>Date</span>December 2026</div>
+  </div>
+</div>
+
+<h2 class="sec">01 · What it is for</h2>
+<p>When you give a PDF or a Word document to an artificial intelligence (Claude, ChatGPT, Copilot…), it spends tokens and tools turning it into text, and it sometimes reads it badly: headers repeated on every page, broken lines, tables that fall apart. The program does that conversion <strong>on your computer</strong> and saves a <code>.md</code> (Markdown) file with clean text, keeping its headings, lists and tables, ready to give to the AI.</p>
+<p>Windows Start menu → <em>Reductor de tokens</em>. The program opens in its own window; to close it, close that window. It does not connect to the internet or open any port on the computer: the window talks to the program directly.</p>
+<div class="aviso">
+  <h4>Anonymization works only on Spanish and Galician documents</h4>
+  <p>Converting to Markdown and the token savings work with documents in any language. <strong>Anonymizing does not</strong>: it only detects names and ID numbers (“DNI”, the Spanish national ID card, and “NIE”, the Spanish foreigner identification number) in texts written in <strong>Spanish and Galician</strong>. In English or any other language, names are not detected reliably, so do not rely on it: check the result by hand. The program shows the same warning next to the “Convert and anonymize” button. For that reason, the examples in this manual use a Spanish case file.</p>
+</div>
+<figure><img src="img/en/conversor/inicio.png" alt="Start screen" style="max-width:340px"><figcaption>Start screen: the documents chosen, the output folder and the two buttons, “Convert” and “Convert and anonymize”.</figcaption></figure>
+
+<h2 class="sec">02 · Converting without anonymizing</h2>
+<div class="paso"><div class="n">1</div><div class="corpo">
+  <p class="t">Choose the documents</p>
+  <p>Drag them onto the window or use <strong>“Choose files…”</strong> and <strong>“Choose folder…”</strong>. You can mix files, whole folders and <code>.zip</code> files; each one appears in the list with its type and an <strong>×</strong> to remove it. A <code>.zip</code> that is <strong>inside a folder</strong> is opened just as if you had chosen it on its own, and its documents go to a subfolder named after the zip with <code>-md</code> added (<code>10 Basic project.zip</code> gives <code>10 Basic project-md</code>), next to the zip. A <code>.zip</code> inside another <code>.zip</code> is not opened (only one level is): it goes on the list of files not converted. For safety, there is a limit of 2 GB unpacked per conversion; a <code>.zip</code> over that limit is not converted and appears among the files not converted, with the reason.</p>
+</div></div>
+<div class="paso"><div class="n">2</div><div class="corpo">
+  <p class="t">Output folder (optional)</p>
+  <p>If it is empty, each <code>.md</code> is saved next to its original (for a <code>.zip</code>, in a folder beside it). With <strong>“Choose…”</strong> you can send them all to another folder; <strong>“Next to the originals”</strong> goes back to the default behaviour.</p>
+</div></div>
+<div class="paso"><div class="n">3</div><div class="corpo">
+  <p class="t">Click “Convert”</p>
+  <p>The original document is never changed. The new file has the same name with <code>.md</code> added: <code>sentencia.pdf</code> → <code>sentencia.pdf.md</code>, so a <code>.pdf</code> and a <code>.docx</code> with the same name do not overwrite each other.</p>
+</div></div>
+<div class="aviso">
+  <h4>A .md that is not anonymized contains the personal data</h4>
+  <p>Converting without anonymizing keeps <strong>all the personal data</strong> in the document (names, ID numbers, addresses…), and the program warns you about it on both screens. If you give that <code>.md</code> to an online AI, that data leaves the computer. For documents with other people’s data, use “Convert and anonymize” (section 06), bearing in mind that it only works on Spanish and Galician documents.</p>
+</div>
+
+<h2 class="sec">03 · Options: using fewer tokens</h2>
+<figure><img src="img/en/conversor/opcions.png" alt="More options" style="max-width:400px"><figcaption>“More options”, folded away below the output folder.</figcaption></figure>
+<ul>
+  <li><strong>A single .md per folder or .zip.</strong> With a folder or a <code>.zip</code>, it puts all the documents into one file (<code>expediente.md</code>, with a table of contents at the start): handy for giving the AI a whole case file in one go.</li>
+  <li><strong>AI savings</strong> (on by default). It removes the headers and footers repeated on every page (keeping them once at the start), joins broken lines and end-of-line hyphens, and marks the headings, including those in PDFs (annexes, chapters, articles). It recognizes page counters such as “Page 3 of 12” in English, Spanish and Galician. Turn it off if you need the text line by line exactly as it is in the original. It does not summarize or rewrite the text.</li>
+  <li><strong>Large sheets to a separate .csv</strong> (on by default). Sheets of more than 500 rows do not go whole into the <code>.md</code>: they are saved in a <code>.csv</code> next to it, and the <code>.md</code> only contains the column names and the path of the <code>.csv</code>. The AI reads the <code>.csv</code> only if it needs to, so the <code>.md</code> uses far fewer tokens. It does not apply when anonymizing.</li>
+  <li><strong>Split long .md files.</strong> It splits long documents into several <code>.md</code> files of a maximum size in tokens (for example 30,000), with a table of contents: useful when the AI has a limit per message.</li>
+</ul>
+
+<h2 class="sec">04 · Progress and result</h2>
+<div class="par" style="max-width:420px; margin:0 auto;">
+  <figure><img src="img/en/conversor/progreso.png" alt="Progress"><figcaption>Progress of the batch, with the current document. “Cancel” finishes the document being converted and does not start any more.</figcaption></figure>
+</div>
+<figure><img src="img/en/conversor/resultado.png" alt="Result" style="max-width:360px"><figcaption>Result: the token estimate before and after, the list of .md files with “Copy path” and “Open folder”, and the warnings for each document.</figcaption></figure>
+<ul>
+  <li><strong>Tokens.</strong> An estimate (at about 3.5 characters per token) of how much the text took up before the savings and how much the <code>.md</code> takes up. It is not the AI’s real counter, which only exists online, but it is good for comparing.</li>
+  <li><strong>Warnings.</strong> What was left out and is worth knowing: hidden sheets or slides, images without alternative text, email attachments that have to be converted separately…</li>
+  <li><strong>Not converted.</strong> Files that could not be converted (unknown format, damaged PDF) are listed with the reason; the rest of the batch carries on.</li>
+</ul>
+
+<h2 class="sec">05 · What each .md contains</h2>
+<p>A minimal header (few tokens, and useful to the AI too) and the text with Markdown marks: <code>#</code> for headings, tables with <code>|</code> and a page mark in PDFs. The header labels follow the language chosen in the program. For example, the first page of a court judgment in PDF:</p>
+<pre class="md">---
+source: sentencia.pdf
+pages: 3
+anonymized: no
+converted: 2026-12-13, Reductor de tokens 1.5.0
+---
+
+&lt;!-- headers and footers --&gt;
+
+JUZGADO DE PRIMERA INSTANCIA N.º 2 DE LUGO
+
+&lt;!-- page 1 --&gt;
+
+# SENTENCIA 214/2026
+
+## ANTECEDENTES DE HECHO
+
+Juzgado de Primera Instancia. Notificación. Por medio de la presente se comunica…</pre>
+<p>The court header, which was repeated on every page, appears only once at the start. In scanned documents the text is what optical character recognition (OCR) reads, so there may be the odd mistake. OCR reads Spanish, Galician and English.</p>
+
+<h2 class="sec">06 · Converting and anonymizing</h2>
+<div class="aviso">
+  <h4>Only for documents in Spanish and Galician</h4>
+  <p>Anonymization only detects names and ID numbers (“DNI”, “NIE”) in texts written in <strong>Spanish and Galician</strong>. In English or other languages, names are not detected reliably: check the result by hand, or do not use it for those documents.</p>
+</div>
+<p>The <strong>“Convert and anonymize”</strong> button detects the personal data: names, “DNI” numbers, phone numbers, addresses and other personal data are replaced by codes (“<code>PERSONA_000001</code>”, “<code>[TELÉFONO]</code>”…) before the <code>.md</code> is written. The codes and labels are in Spanish, like the documents the program can anonymize. The link between each code and the real person is kept in an <strong>encrypted mapping register</strong> on your computer (<code>Documents\Anonimizador</code>), so a person always gets the same code.</p>
+<div class="paso"><div class="n">1</div><div class="corpo">
+  <p class="t">Review each document (recommended, the default)</p>
+  <p>Before each <code>.md</code> is saved, the review screen appears: the people detected (untick any that are not a person) and a box to hide anything that has slipped through or to generalize a piece of data.</p>
+</div></div>
+<figure><img src="img/en/conversor/revision.png" alt="Review" style="max-width:380px"><figcaption>Reviewing a document: each person with their code, and a box to add or generalize.</figcaption></figure>
+<div class="paso"><div class="n">2</div><div class="corpo">
+  <p class="t">Or automatic, without review</p>
+  <p>For large batches. The program remembers your choice. It never stops to ask. Each <code>.md</code> has <code>reviewed: no</code> in its header; if the detection has found possible leaks, it also has <code>possible_leaks: N</code>, so that the file keeps warning you even if you do not review it (in a single <code>.md</code>, the total goes in the header and each affected document says so in its own section). At the end, the result summarizes the people flagged and shows <strong>a single list of “Documents with possible leaks”</strong>: the name of each one and what was detected (a stray number, a name in reversed order…). Each document on the list has a <strong>“Review”</strong> button that opens the same review screen for that document; when you confirm, its <code>.md</code> is replaced by the reviewed version (with <code>reviewed: yes</code> and without <code>possible_leaks</code>) and you go back to the summary, with the document marked as reviewed. If you cancel, the <code>.md</code> stays as it was.</p>
+</div></div>
+<figure><img src="img/en/conversor/resultado_fugas.png" alt="Automatic summary" style="max-width:380px"><figcaption>Final summary in automatic mode: the list of documents with possible leaks, each with its “Review” button. The documents and the data in the image are made up.</figcaption></figure>
+<p>The anonymized <code>.md</code> is called <code>&lt;anonymized name&gt;.anonimizado.&lt;extension&gt;.md</code> (the <code>.anonimizado</code> part is the same in every language) and has <code>anonymized: yes</code> in its header:</p>
+<pre class="md">---
+source: declaracion.docx
+anonymized: yes
+reviewed: yes
+converted: 2026-12-13, Reductor de tokens 1.5.0
+---
+
+Declaración de PERSONA_000001
+
+PERSONA_000001, con DNI PERSONA_000001 y teléfono [TELÉFONO], vecina de Lugo, declara que conocía a PERSONA_000002 desde hacía diez años…</pre>
+<div class="nota">
+  <h4>No automatic system detects everything</h4>
+  <p>Always check the <code>.md</code> before giving it to an external AI. As long as the mapping register is kept, the result is pseudonymized, not irreversibly anonymized: anyone with the register and its key can find out who each code refers to.</p>
+</div>
+
+<h2 class="sec">07 · Formats</h2>
+<table>
+  <thead><tr><th style="width:38%">Format</th><th>Without anonymizing</th><th>Anonymizing</th></tr></thead>
+  <tbody>
+    <tr><td>PDF with text, and scanned PDFs (OCR)</td><td>Yes, with headings, tables and pages</td><td>Yes</td></tr>
+    <tr><td><code>.docx</code>, <code>.odt</code>, <code>.txt</code></td><td>Yes, with headings, lists and tables</td><td>Yes</td></tr>
+    <tr><td>Images (<code>.jpg</code>, <code>.png</code>, <code>.tif</code>…)</td><td>Yes, the text read by OCR</td><td>Yes</td></tr>
+    <tr><td>Spreadsheets (<code>.xlsx</code>, <code>.ods</code>, <code>.csv</code>)</td><td>Yes, each sheet as a table; hidden ones are left out, with a warning</td><td>Yes, cell by cell, including hidden sheets (already anonymized). With a warning about what is not included (charts, images, hyperlinks…). Large sheets go in whole, without the separate <code>.csv</code></td></tr>
+    <tr><td>Presentations (<code>.pptx</code>, <code>.odp</code>)</td><td>Yes, slide by slide, with the speaker notes</td><td>Not yet</td></tr>
+    <tr><td>Saved web pages (<code>.html</code>)</td><td>Yes, without the site’s menus or footers</td><td>Not yet</td></tr>
+    <tr><td>Saved emails (<code>.eml</code>)</td><td>Yes: subject, sender and recipients, date, text and list of attachments (attachments are converted separately)</td><td>Not yet</td></tr>
+    <tr><td>Folders and <code>.zip</code> files</td><td>Yes, every document inside</td><td>Yes, the formats it supports</td></tr>
+  </tbody>
+</table>
+<p class="peq">“Not yet”: these formats have places where data hides (comments, hidden sheets, email headers…) and will only be converted while anonymizing once each has its own leak tests. In the meantime, in anonymized mode they are left out and listed as not converted. In every format, anonymizing only works on Spanish and Galician text.</p>
+
+<h2 class="sec">08 · Privacy and the data it keeps</h2>
+<ul>
+  <li>Everything happens on the computer: neither the documents nor the <code>.md</code> files go to the internet, and the program does not open any port.</li>
+  <li>The folder <code>Documents\Anonimizador</code> (the same folder used by another application from the same developer, if you have it installed) holds <code>preferencias.json</code> (language and review mode) and, only if you convert while anonymizing, the encrypted mapping register <code>datos_rexistro</code>, with its key in the Windows Credential Manager (if that is not available, in a <code>clave.key</code> file inside the register: anyone who has the folder also has the key). None of this is deleted when you uninstall: without the register, nobody could find out who each code refers to. If you delete the folder, you also delete the other application’s data.</li>
+  <li>The <strong>“About”</strong> link at the bottom shows the version, the authorship, the dual licence (EUPL v1.2 or AGPL-3.0, with the full texts) and the link to the source code.</li>
+</ul>
+<figure><img src="img/en/conversor/acerca.png" alt="About" style="max-width:340px"><figcaption>“About”: version, licences, authorship and source code.</figcaption></figure>
+
+<h2 class="sec nova-pax">09 · Frequently asked questions</h2>
+<table>
+  <thead><tr><th style="width:30%">Question</th><th>Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Can I anonymize documents written in English?</td><td>Not reliably. Anonymization only detects names and ID numbers (“DNI”, “NIE”) in Spanish and Galician texts. You can convert English documents to Markdown and use the token savings, but if you anonymize them, check every <code>.md</code> by hand.</td></tr>
+    <tr><td>Why Markdown and not plain text?</td><td>Because it keeps the structure (headings, lists, tables) with very few characters, and AIs read it very well. A PDF or a Word document costs many more tokens to convert.</td></tr>
+    <tr><td>Is the .md the same size as the original’s text?</td><td>Somewhat smaller with “AI savings”, especially for PDFs with repeated headers and footers. The final summary gives the token estimate before and after.</td></tr>
+    <tr><td>What happens if I convert the same document twice?</td><td>The previous <code>.md</code> is overwritten. When anonymizing, the same person gets the same code.</td></tr>
+    <tr><td>Does the program read the .md files it has already produced?</td><td>No: <code>.md</code> files from other conversions and documents that are already anonymized (<code>.anonimizado</code>) are left out, listed as “result of an earlier conversion or anonymization”.</td></tr>
+    <tr><td>Are email attachments converted?</td><td>No: the email’s <code>.md</code> lists the attachments with their name and size, and a warning reminds you to save them and convert them separately.</td></tr>
+    <tr><td>Can I change the language?</td><td>Yes, with the “English | Galego | Español” buttons at the top right. The choice is remembered when you close the program, and it also changes the labels in the header of the .md files. The first time, the program uses the language of your system if it is Spanish or Galician, and English otherwise.</td></tr>
+    <tr><td>The program says the register was saved by a newer version. What should I do?</td><td>Update the program from the Microsoft Store. This happens if the other application that shares the register is a newer version and saved it in a format this version does not know: to avoid damaging it, this version does not open it (it neither reads nor changes it) and the register is left intact. In the meantime you can convert without anonymizing.</td></tr>
+  </tbody>
+</table>
+
+<div class="rodape">Reductor de tokens — user manual · Made with Claude Code</div>
+</body>
+</html>

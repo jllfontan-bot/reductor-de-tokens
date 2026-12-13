@@ -15,6 +15,9 @@ Unicode true
 !include "LogicLib.nsh"
 !include "x64.nsh"
 !include "WinMessages.nsh"
+!ifdef PROBA
+  !include "FileFunc.nsh"
+!endif
 
 Var RutaPS1
 
@@ -22,7 +25,7 @@ Var RutaPS1
   !define VERSION "dev"
 !endif
 !ifndef VERSION_NUM
-  !define VERSION_NUM "1.4.2.0"
+  !define VERSION_NUM "1.5.0.0"
 !endif
 !ifndef RECURSOS
   !define RECURSOS "."
@@ -86,52 +89,67 @@ VIProductVersion "${VERSION_NUM}"
 !insertmacro MUI_UNPAGE_FINISH
 
 ; ------------------------------------------------------------ Idioma
+; Instalador multiidioma: NSIS escolle o idioma da interface de Windows se está
+; entre estes e, se non, o primeiro (inglés). O galego só se hai Galician.nlf
+; no makensis que compila.
+!insertmacro MUI_LANGUAGE "English"
 !if /FileExists "${NSISDIR}/Contrib/Language files/Galician.nlf"
   !define GALEGO
   !insertmacro MUI_LANGUAGE "Galician"
-  !define LANG_UI ${LANG_GALICIAN}
-!else
-  !insertmacro MUI_LANGUAGE "Spanish"
-  !define LANG_UI ${LANG_SPANISH}
 !endif
+!insertmacro MUI_LANGUAGE "Spanish"
 
-!macro TEXTO id gl es
+!macro TEXTO id en gl es
+  LangString ${id} ${LANG_ENGLISH} "${en}"
   !ifdef GALEGO
-    LangString ${id} ${LANG_UI} "${gl}"
-  !else
-    LangString ${id} ${LANG_UI} "${es}"
+    LangString ${id} ${LANG_GALICIAN} "${gl}"
   !endif
+  LangString ${id} ${LANG_SPANISH} "${es}"
 !macroend
 
-!insertmacro TEXTO TXT_BENVIDA_TITULO "Benvida ao instalador do Reductor de tokens" "Bienvenida al instalador del Reductor de tokens"
-!insertmacro TEXTO TXT_BENVIDA "Este asistente instalará o ${NOME_PROGRAMA} no seu ordenador: pasa documentos a Markdown (.md), con ou sen anonimizar, para dárllelos a unha IA gastando menos tokens.$\r$\n$\r$\nO programa inclúe todo o necesario (Python, OCR e o modelo de idioma): non fai falta conexión a internet nin permisos de administrador.$\r$\n$\r$\nPreme Seguinte para continuar." "Este asistente instalará el ${NOME_PROGRAMA} en su ordenador: pasa documentos a Markdown (.md), con o sin anonimizar, para dárselos a una IA gastando menos tokens.$\r$\n$\r$\nEl programa incluye todo lo necesario (Python, OCR y el modelo de idioma): no hace falta conexión a internet ni permisos de administrador.$\r$\n$\r$\nPulse Siguiente para continuar."
-!insertmacro TEXTO TXT_FIN_TITULO "Instalación completada" "Instalación completada"
-!insertmacro TEXTO TXT_FIN "O ${NOME_PROGRAMA} quedou instalado. Pode abrilo dende o menú Inicio.$\r$\n$\r$\nPara desinstalalo: Configuración > Aplicacións > Aplicacións instaladas, ou o acceso Desinstalar do menú Inicio." "El ${NOME_PROGRAMA} ha quedado instalado. Puede abrirlo desde el menú Inicio.$\r$\n$\r$\nPara desinstalarlo: Configuración > Aplicaciones > Aplicaciones instaladas, o el acceso Desinstalar del menú Inicio."
-!insertmacro TEXTO TXT_UN_FIN_TITULO "Desinstalación completada" "Desinstalación completada"
-!insertmacro TEXTO TXT_UN_FIN "O ${NOME_PROGRAMA} foi eliminado deste ordenador. Os datos de Documentos\Anonimizador (o rexistro cifrado e as preferencias) non se tocaron." "El ${NOME_PROGRAMA} ha sido eliminado de este ordenador. Los datos de Documentos\Anonimizador (el registro cifrado y las preferencias) no se han tocado."
-!insertmacro TEXTO TXT_ABRIR "Abrir o Reductor de tokens agora" "Abrir el Reductor de tokens ahora"
-!insertmacro TEXTO TXT_ESCRITORIO "Crear un acceso directo no escritorio" "Crear un acceso directo en el escritorio"
-!insertmacro TEXTO TXT_UN_BENVIDA_TITULO "Desinstalar o Reductor de tokens" "Desinstalar el Reductor de tokens"
-!insertmacro TEXTO TXT_UN_BENVIDA "Vaise desinstalar o ${NOME_PROGRAMA} de:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nOs datos de Documentos\Anonimizador (o rexistro cifrado e as preferencias) non se borran.$\r$\n$\r$\nPreme Seguinte para continuar." "Se va a desinstalar el ${NOME_PROGRAMA} de:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nLos datos de Documentos\Anonimizador (el registro cifrado y las preferencias) no se borran.$\r$\n$\r$\nPulse Siguiente para continuar."
-!insertmacro TEXTO TXT_ESTA_ABERTO "O Reductor de tokens está aberto. Para continuar hai que pechalo.$\r$\n$\r$\nPreme Aceptar para que o asistente o peche, ou Cancelar para saír." "El Reductor de tokens está abierto. Para continuar hay que cerrarlo.$\r$\n$\r$\nPulse Aceptar para que el asistente lo cierre, o Cancelar para salir."
-!insertmacro TEXTO TXT_NON_SE_PECHOU "Non se puido pechar o Reductor de tokens. Péchao a man e volve tentalo." "No se pudo cerrar el Reductor de tokens. Ciérrelo a mano y vuelva a intentarlo."
-!insertmacro TEXTO TXT_SO_64 "Este programa só funciona en Windows de 64 bits." "Este programa solo funciona en Windows de 64 bits."
-!insertmacro TEXTO TXT_LIMPANDO "Preparando a instalación (eliminando a versión anterior, se a hai)..." "Preparando la instalación (eliminando la versión anterior, si la hay)..."
-!insertmacro TEXTO TXT_INSTALANDO "Instalando o programa..." "Instalando el programa..."
-!insertmacro TEXTO TXT_ACCESOS "Creando os accesos directos..." "Creando los accesos directos..."
-!insertmacro TEXTO TXT_REXISTRO "Rexistrando o programa en Aplicacións instaladas..." "Registrando el programa en Aplicaciones instaladas..."
-!insertmacro TEXTO TXT_DESINSTALANDO "Desinstalando o programa..." "Desinstalando el programa..."
-!insertmacro TEXTO TXT_ACCESO_PROGRAMA "${NOME_PROGRAMA}" "${NOME_PROGRAMA}"
-!insertmacro TEXTO TXT_ACCESO_MANUAL "Manual de uso" "Manual de uso"
-!insertmacro TEXTO TXT_ACCESO_DESINSTALAR "Desinstalar" "Desinstalar"
-!insertmacro TEXTO TXT_SEN_WEBVIEW2 "Non se atopou o compoñente de Windows «Microsoft Edge WebView2 Runtime», que o programa usa para amosar a súa xanela. En Windows 11 vén instalado; en Windows 10 pódese descargar gratis de Microsoft." "No se encontró el componente de Windows «Microsoft Edge WebView2 Runtime», que el programa usa para mostrar su ventana. En Windows 11 viene instalado; en Windows 10 se puede descargar gratis de Microsoft."
+!insertmacro TEXTO TXT_BENVIDA_TITULO "Welcome to the Reductor de tokens installer" "Benvida ao instalador do Reductor de tokens" "Bienvenida al instalador del Reductor de tokens"
+!insertmacro TEXTO TXT_BENVIDA "This wizard will install ${NOME_PROGRAMA} on your computer: it turns documents into Markdown (.md), with or without anonymizing, so an AI uses fewer tokens reading them.$\r$\n$\r$\nThe program includes everything it needs (Python, OCR and the language model): no internet connection or administrator rights are required.$\r$\n$\r$\nClick Next to continue." "Este asistente instalará o ${NOME_PROGRAMA} no seu ordenador: pasa documentos a Markdown (.md), con ou sen anonimizar, para dárllelos a unha IA gastando menos tokens.$\r$\n$\r$\nO programa inclúe todo o necesario (Python, OCR e o modelo de idioma): non fai falta conexión a internet nin permisos de administrador.$\r$\n$\r$\nPreme Seguinte para continuar." "Este asistente instalará el ${NOME_PROGRAMA} en su ordenador: pasa documentos a Markdown (.md), con o sin anonimizar, para dárselos a una IA gastando menos tokens.$\r$\n$\r$\nEl programa incluye todo lo necesario (Python, OCR y el modelo de idioma): no hace falta conexión a internet ni permisos de administrador.$\r$\n$\r$\nPulse Siguiente para continuar."
+!insertmacro TEXTO TXT_FIN_TITULO "Installation complete" "Instalación completada" "Instalación completada"
+!insertmacro TEXTO TXT_FIN "${NOME_PROGRAMA} has been installed. You can open it from the Start menu.$\r$\n$\r$\nTo uninstall it: Settings > Apps > Installed apps, or the Uninstall shortcut in the Start menu." "O ${NOME_PROGRAMA} quedou instalado. Pode abrilo dende o menú Inicio.$\r$\n$\r$\nPara desinstalalo: Configuración > Aplicacións > Aplicacións instaladas, ou o acceso Desinstalar do menú Inicio." "El ${NOME_PROGRAMA} ha quedado instalado. Puede abrirlo desde el menú Inicio.$\r$\n$\r$\nPara desinstalarlo: Configuración > Aplicaciones > Aplicaciones instaladas, o el acceso Desinstalar del menú Inicio."
+!insertmacro TEXTO TXT_UN_FIN_TITULO "Uninstallation complete" "Desinstalación completada" "Desinstalación completada"
+!insertmacro TEXTO TXT_UN_FIN "${NOME_PROGRAMA} has been removed from this computer. The data in Documents\Anonimizador (the encrypted mapping register and the preferences) was left untouched." "O ${NOME_PROGRAMA} foi eliminado deste ordenador. Os datos de Documentos\Anonimizador (o rexistro cifrado e as preferencias) non se tocaron." "El ${NOME_PROGRAMA} ha sido eliminado de este ordenador. Los datos de Documentos\Anonimizador (el registro cifrado y las preferencias) no se han tocado."
+!insertmacro TEXTO TXT_ABRIR "Open Reductor de tokens now" "Abrir o Reductor de tokens agora" "Abrir el Reductor de tokens ahora"
+!insertmacro TEXTO TXT_ESCRITORIO "Create a desktop shortcut" "Crear un acceso directo no escritorio" "Crear un acceso directo en el escritorio"
+!insertmacro TEXTO TXT_UN_BENVIDA_TITULO "Uninstall Reductor de tokens" "Desinstalar o Reductor de tokens" "Desinstalar el Reductor de tokens"
+!insertmacro TEXTO TXT_UN_BENVIDA "${NOME_PROGRAMA} will be uninstalled from:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nThe data in Documents\Anonimizador (the encrypted mapping register and the preferences) is not deleted.$\r$\n$\r$\nClick Next to continue." "Vaise desinstalar o ${NOME_PROGRAMA} de:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nOs datos de Documentos\Anonimizador (o rexistro cifrado e as preferencias) non se borran.$\r$\n$\r$\nPreme Seguinte para continuar." "Se va a desinstalar el ${NOME_PROGRAMA} de:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nLos datos de Documentos\Anonimizador (el registro cifrado y las preferencias) no se borran.$\r$\n$\r$\nPulse Siguiente para continuar."
+!insertmacro TEXTO TXT_ESTA_ABERTO "Reductor de tokens is open. It has to be closed to continue.$\r$\n$\r$\nClick OK to let the wizard close it, or Cancel to exit." "O Reductor de tokens está aberto. Para continuar hai que pechalo.$\r$\n$\r$\nPreme Aceptar para que o asistente o peche, ou Cancelar para saír." "El Reductor de tokens está abierto. Para continuar hay que cerrarlo.$\r$\n$\r$\nPulse Aceptar para que el asistente lo cierre, o Cancelar para salir."
+!insertmacro TEXTO TXT_NON_SE_PECHOU "Reductor de tokens could not be closed. Close it manually and try again." "Non se puido pechar o Reductor de tokens. Péchao a man e volve tentalo." "No se pudo cerrar el Reductor de tokens. Ciérrelo a mano y vuelva a intentarlo."
+!insertmacro TEXTO TXT_SO_64 "This program only works on 64-bit Windows." "Este programa só funciona en Windows de 64 bits." "Este programa solo funciona en Windows de 64 bits."
+!insertmacro TEXTO TXT_LIMPANDO "Preparing the installation (removing the previous version, if any)..." "Preparando a instalación (eliminando a versión anterior, se a hai)..." "Preparando la instalación (eliminando la versión anterior, si la hay)..."
+!insertmacro TEXTO TXT_INSTALANDO "Installing the program..." "Instalando o programa..." "Instalando el programa..."
+!insertmacro TEXTO TXT_ACCESOS "Creating the shortcuts..." "Creando os accesos directos..." "Creando los accesos directos..."
+!insertmacro TEXTO TXT_REXISTRO "Registering the program in Installed apps..." "Rexistrando o programa en Aplicacións instaladas..." "Registrando el programa en Aplicaciones instaladas..."
+!insertmacro TEXTO TXT_DESINSTALANDO "Uninstalling the program..." "Desinstalando o programa..." "Desinstalando el programa..."
+!insertmacro TEXTO TXT_ACCESO_PROGRAMA "${NOME_PROGRAMA}" "${NOME_PROGRAMA}" "${NOME_PROGRAMA}"
+!insertmacro TEXTO TXT_ACCESO_MANUAL "User manual" "Manual de uso" "Manual de uso"
+!insertmacro TEXTO TXT_ACCESO_DESINSTALAR "Uninstall" "Desinstalar" "Desinstalar"
+!insertmacro TEXTO TXT_SEN_WEBVIEW2 "The Windows component “Microsoft Edge WebView2 Runtime”, which the program uses to show its window, was not found. It comes preinstalled on Windows 11; on Windows 10 it can be downloaded free from Microsoft." "Non se atopou o compoñente de Windows «Microsoft Edge WebView2 Runtime», que o programa usa para amosar a súa xanela. En Windows 11 vén instalado; en Windows 10 pódese descargar gratis de Microsoft." "No se encontró el componente de Windows «Microsoft Edge WebView2 Runtime», que el programa usa para mostrar su ventana. En Windows 11 viene instalado; en Windows 10 se puede descargar gratis de Microsoft."
 
-VIAddVersionKey /LANG=${LANG_UI} "ProductName" "${NOME_PROGRAMA}"
-VIAddVersionKey /LANG=${LANG_UI} "FileDescription" "Instalador do ${NOME_PROGRAMA}"
-VIAddVersionKey /LANG=${LANG_UI} "FileVersion" "${VERSION}"
-VIAddVersionKey /LANG=${LANG_UI} "ProductVersion" "${VERSION}"
-VIAddVersionKey /LANG=${LANG_UI} "CompanyName" "${EDITOR}"
-VIAddVersionKey /LANG=${LANG_UI} "LegalCopyright" "© ${EDITOR}"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductName" "${NOME_PROGRAMA}"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription" "${NOME_PROGRAMA} installer"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "${VERSION}"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductVersion" "${VERSION}"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "CompanyName" "${EDITOR}"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "© ${EDITOR}"
+!ifdef GALEGO
+VIAddVersionKey /LANG=${LANG_GALICIAN} "ProductName" "${NOME_PROGRAMA}"
+VIAddVersionKey /LANG=${LANG_GALICIAN} "FileDescription" "Instalador do ${NOME_PROGRAMA}"
+VIAddVersionKey /LANG=${LANG_GALICIAN} "FileVersion" "${VERSION}"
+VIAddVersionKey /LANG=${LANG_GALICIAN} "ProductVersion" "${VERSION}"
+VIAddVersionKey /LANG=${LANG_GALICIAN} "CompanyName" "${EDITOR}"
+VIAddVersionKey /LANG=${LANG_GALICIAN} "LegalCopyright" "© ${EDITOR}"
+!endif
+VIAddVersionKey /LANG=${LANG_SPANISH} "ProductName" "${NOME_PROGRAMA}"
+VIAddVersionKey /LANG=${LANG_SPANISH} "FileDescription" "Instalador del ${NOME_PROGRAMA}"
+VIAddVersionKey /LANG=${LANG_SPANISH} "FileVersion" "${VERSION}"
+VIAddVersionKey /LANG=${LANG_SPANISH} "ProductVersion" "${VERSION}"
+VIAddVersionKey /LANG=${LANG_SPANISH} "CompanyName" "${EDITOR}"
+VIAddVersionKey /LANG=${LANG_SPANISH} "LegalCopyright" "© ${EDITOR}"
 
 ; ------------------------------------------------------------ Funcións comúns
 ; Refrescan o texto "NN %" baixo a barra de progreso lendo a POSICIÓN REAL
@@ -225,6 +243,21 @@ Function .onInit
     MessageBox MB_OK|MB_ICONSTOP "$(TXT_SO_64)"
     Abort
   ${EndIf}
+  !ifdef PROBA
+    ; SO nas builds de proba (nunca nas que se publican): /IDIOMA=en|gl|es forza o idioma
+    ; do instalador para probalo sen cambiar o idioma de Windows.
+    ${GetParameters} $R0
+    ${GetOptions} $R0 "/IDIOMA=" $R1
+    ${If} $R1 == "en"
+      StrCpy $LANGUAGE ${LANG_ENGLISH}
+    ${ElseIf} $R1 == "es"
+      StrCpy $LANGUAGE ${LANG_SPANISH}
+    !ifdef GALEGO
+    ${ElseIf} $R1 == "gl"
+      StrCpy $LANGUAGE ${LANG_GALICIAN}
+    !endif
+    ${EndIf}
+  !endif
 FunctionEnd
 
 Function LanzarPrograma
@@ -269,11 +302,16 @@ Section "Reductor de tokens" SecPrincipal
   CreateDirectory "$SMPROGRAMS\${CARTAFOL_INICIO}"
   CreateShortcut "$SMPROGRAMS\${CARTAFOL_INICIO}\$(TXT_ACCESO_PROGRAMA).lnk" "$WINDIR\System32\wscript.exe" \
     '"$INSTDIR\Iniciar-Conversor.vbs"' "$INSTDIR\conversor.ico" 0 SW_SHOWNORMAL "" "${NOME_PROGRAMA}"
-  !ifdef GALEGO
-    CreateShortcut "$SMPROGRAMS\${CARTAFOL_INICIO}\$(TXT_ACCESO_MANUAL).lnk" "$INSTDIR\docs\10-Manual-do-conversor.pdf"
-  !else
+  ; O manual vai no idioma do instalador (o mesmo que o dos accesos directos)
+  ${If} $LANGUAGE == ${LANG_SPANISH}
     CreateShortcut "$SMPROGRAMS\${CARTAFOL_INICIO}\$(TXT_ACCESO_MANUAL).lnk" "$INSTDIR\docs\es\10-Manual-del-conversor.pdf"
+  !ifdef GALEGO
+  ${ElseIf} $LANGUAGE == ${LANG_GALICIAN}
+    CreateShortcut "$SMPROGRAMS\${CARTAFOL_INICIO}\$(TXT_ACCESO_MANUAL).lnk" "$INSTDIR\docs\10-Manual-do-conversor.pdf"
   !endif
+  ${Else}
+    CreateShortcut "$SMPROGRAMS\${CARTAFOL_INICIO}\$(TXT_ACCESO_MANUAL).lnk" "$INSTDIR\docs\en\10-User-manual.pdf"
+  ${EndIf}
   CreateShortcut "$SMPROGRAMS\${CARTAFOL_INICIO}\$(TXT_ACCESO_DESINSTALAR).lnk" "$INSTDIR\${NOME_DESINSTALADOR}" \
     "" "$INSTDIR\${NOME_DESINSTALADOR}" 0
   SetDetailsPrint textonly
@@ -313,9 +351,9 @@ Section "Uninstall"
   StrCpy $RutaPS1 "$INSTDIR\ferramentas\pechar-programa.ps1"
   Call un.PecharPrograma
 
-  Delete "$SMPROGRAMS\${CARTAFOL_INICIO}\$(TXT_ACCESO_PROGRAMA).lnk"
-  Delete "$SMPROGRAMS\${CARTAFOL_INICIO}\$(TXT_ACCESO_MANUAL).lnk"
-  Delete "$SMPROGRAMS\${CARTAFOL_INICIO}\$(TXT_ACCESO_DESINSTALAR).lnk"
+  ; Os nomes dos accesos dependen do idioma de Windows (pode ter cambiado desde
+  ; a instalación): bórranse todos os .lnk do cartafol propio do programa.
+  Delete "$SMPROGRAMS\${CARTAFOL_INICIO}\*.lnk"
   RMDir "$SMPROGRAMS\${CARTAFOL_INICIO}"
   Delete "$DESKTOP\$(TXT_ACCESO_PROGRAMA).lnk"
 

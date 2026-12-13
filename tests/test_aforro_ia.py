@@ -106,6 +106,17 @@ class TestCabeceirasRepetidas(unittest.TestCase):
         saida = so(md, quitar_repetidas=True)
         self.assertNotIn("\n3\n", saida)
 
+    def test_contadores_en_ingles(self):
+        for contador in (lambda n: f"Page {n} of 6", lambda n: f"Page {n}", lambda n: f"p. {n}"):
+            md = con_cabeceira(contador=contador)
+            self.assertNotIn("Page", so(md, quitar_repetidas=True).replace("<!-- page", ""))
+
+    def test_marcas_en_ingles(self):
+        corpos = [f"Common header\nBody {n} unique\nCommon footer" for n in range(1, 5)]
+        saida = so(documento(corpos, "en"), quitar_repetidas=True)
+        self.assertEqual(saida.count("Common header"), 1)
+        self.assertEqual(re.findall(r"<!-- page (\d+) -->", saida), ["1", "2", "3", "4"])
+
     def test_unha_frase_que_remata_en_paxina_n_non_é_un_contador(self):
         corpos = [f"Cab\nUnha frase longa do corpo que remata\nna páxina {n}\nPé" for n in range(1, 7)]
         saida = so(documento(corpos), quitar_repetidas=True)
@@ -239,6 +250,17 @@ class TestUnirLiñas(unittest.TestCase):
             md = base + "\n" + seguinte + "\n" + parrafo(LOREM) + "\n"
             saida = so(md, unir_liñas=True)
             self.assertIn("\n" + seguinte + "\n", saida, seguinte)
+
+    def test_ingles_abreviaturas_e_bloques(self):
+        longa = parrafo(LOREM)
+        base = "\n".join(longa.split("\n")[:-1])
+        ultima = longa.split("\n")[-2]
+        # «Dr.» ao final de liña larga: a seguinte (en minúscula) é continuación.
+        md = ultima[:70].rstrip() + " Dr.\nsmith said that the contract ends.\n"
+        self.assertIn("Dr. smith said", so(parrafo(LOREM) + "\n\n" + md, unir_liñas=True))
+        for seguinte in ("Section 4. Payment", "Chapter 2", "APPENDIX A"):
+            md = base + "\n" + seguinte + "\n" + parrafo(LOREM) + "\n"
+            self.assertIn("\n" + seguinte + "\n", so(md, unir_liñas=True), seguinte)
 
     def test_non_une_a_unha_táboa_nin_a_unha_marca(self):
         taboa = "| a | b |\n| --- | --- |\n| 1 | 2 |"
