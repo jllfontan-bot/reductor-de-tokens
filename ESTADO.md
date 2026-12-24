@@ -350,7 +350,7 @@ Plan (una sesión):
   `test_rexistro_ubicacion_estable` prohíbe que toque `Documentos`.
 - **Paquete:** Tesseract de Windows fijado (5.5.5, los mismos paquetes que el Anonimizador 1.2.3) y `msvcp140.dll` junto a `python.exe`
   (en el paquete anterior faltaba); `montar_msix.py` se niega a montar sin ella. Montados aquí, en una carpeta temporal y con
-  las cachés del disco, el árbol MSIX y el `.exe` de prueba. No se han ejecutado en Windows.
+  las cachés del disco, el árbol MSIX y el `.exe` de prueba. El árbol MSIX sí se ha ejecutado en Windows (ver «Pruebas finales»).
 - **Hojas de cálculo** (pedido por el usuario): probado con datos inventados `.xlsx`, `.ods` y `.csv` (coma, punto y coma, UTF-8,
   cp1252, UTF-16), sueltos y en `.zip`: hojas visibles, ocultas y «muy ocultas», sin cabecera, con la tabla desplazada, filas y
   columnas ocultas, comentarios, nombre de la hoja, 1.200 filas en dos hojas, 27 columnas, DNI numérico y dos tablas en una hoja.
@@ -375,30 +375,34 @@ Plan (una sesión):
   busca la cabecera (también bajo un título), agrupa las columnas de cada persona y une nombre, apellidos y DNI. Admite dos
   personas por fila, varias en una celda, tablas dentro de tablas, sin cabecera y subtítulos. «Nombre» a secas no basta: decide el
   contenido (una tabla de productos o de municipios sale igual). 8 tablas de personas comparadas antes y después; 10 pruebas más.
-- **PENDIENTE: llevar esto al Anonimizador** (giradas y Word; el motor de `taboas_pdf`,
-  `follas_anonimizadas`, `ner` y `resolution` era idéntico). Allí hay que probar además la escritura del .docx/.odt y la revisión.
-- **Tests:** batería completa en el Mac tras los dos arreglos: 1.393, todos OK y ninguno omitido. Comprobado además que el motor
-  escribe bien el .docx y el .odt anonimizados (el Reductor no los escribe; el Anonimizador, sí).
+- **Medido con 221 tablas reales** del BOE y del DOG, pasadas a Word (10.939 celdas): en 455 se tapa más o igual que antes (nombres
+  que quedaban a la vista) y en 159 menos (casi todas, provincias que se tomaban por personas). De ahí salieron más correcciones:
+  «EL HADRI BENSALEM, SALMINA» (nome inventado) perdía los apellidos por parecer un cargo; el apellido en la línea siguiente de una celda «Titular»;
+  y ya no se tapan cofradías, cooperativas, ríos, «Si», «Descoñecida» ni los rótulos de un formulario en blanco. 4 pruebas más (31).
+- **Llevado al Anonimizador:** rama local `fugas-taboas` de su repositorio (sin subir), con pruebas del documento entregado.
 
-### Propuesto, sin ejecutar
-- **Versión:** 1.5.1 (`VERSION`, `conversor.py`, `VERSION_NUM` del `.nsi`, «converted:» del manual en inglés, capturas de «Acerca de»).
-- **Novedades de la Store** (la frase de Visual C++, solo si la prueba en un Windows sin él lo confirma):
-  - es: «Más estabilidad al leer imágenes, escaneos y capturas. Si el lector de imágenes (Tesseract) falla, el programa lo intenta una
-    segunda vez; si vuelve a fallar, no guarda el .md de ese documento y lo avisa con un código. En una carpeta o un .zip, se para
-    tras 3 documentos seguidos con ese fallo y conserva lo que ya estaba hecho. «Copiar informe» copia un resumen técnico
-    sin nombres de archivo ni datos: el programa no lo envía. Además, ya no necesita tener instalado Visual C++.»
-  - gl: «Máis estabilidade ao ler imaxes, escaneos e capturas. Se o lector de imaxes (Tesseract) falla, o programa téntao unha
-    segunda vez; se volve fallar, non garda o .md dese documento e avísao cun código. Nun cartafol ou nun .zip, para tras 3
-    documentos seguidos con ese fallo e conserva o que xa estaba feito. «Copiar informe» copia un resumo técnico sen nomes de
-    ficheiro nin datos: o programa non o envía. Ademais, xa non precisa ter instalado Visual C++.»
-  - en: “More stable when reading images, scans and screenshots. If the image reader (Tesseract) fails, the program tries a second
-    time; if it fails again, it does not save the .md for that document and shows a code. In a folder or a .zip, it stops after 3
-    documents in a row with that failure and keeps what was already done. “Copy report” copies a technical summary with no file
-    names or data: the program does not send it. It also no longer needs Visual C++ to be installed.”
-  - Añadir a las tres, al principio (falta redactar gl y en): «Corrección importante. En tablas de Word, y en tablas con los rótulos en
-    la primera columna, algún nombre podía quedar a la vista al anonimizar; ahora se detectan por filas y por columnas.»
-- **Pruebas en Windows** (Sonnet · medio): `.msix` de prueba en la VM, sin Visual C++ instalado: que arranca; convertir un escaneo y
-  una captura; cambiar `tesseract.exe` por uno que falle y ver el aviso, la parada tras 3 y el informe; `reductor-peches.log`
-  con «saída normal»; actualizar desde la 1.5.0; instalar y desinstalar el `.exe`.
+### Escaneos girados o del revés (24/12/2026): fuga corregida (`fafec9d`)
+- **Cómo salió:** `test_escaneo_xirado_sen_rotate` fallaba en Windows con el paquete del Reductor. **Qué pasaba:** solo se probaba a enderezar
+  la página si se leían menos de 12 letras fiables, y una página del revés da 13-20 entre basura (cientos si tiene mucho texto).
+  En el Anonimizador 1.2.3 publicado el PDF salía **sin tapar**; en el Reductor, el `.md` sale con texto sin sentido.
+- **Arreglo** (`pdf_estrutura._lectura_abonda`): lo fiable tiene que ser al menos la mitad de lo leído. 14 páginas reales del BOE y del DOG
+  giradas 90, 180 y 270 grados: antes se daban por buenas sin enderezar 39 de 42; ahora se leen las 42 igual que derechas. Una página
+  girada tarda unas 3 veces más. Las derechas normales, igual que antes.
+
+### Pruebas finales (24/12/2026, código de `fafec9d`)
+- **Mac:** Reductor 1.398, todas bien. Anonimizador 1.578, todas bien (1 omitida, la de siempre).
+- **Ubuntu 24.04** (máquina de pruebas) y **Windows 11** (Lenovo, sin instalar, con el Python y el Tesseract del paquete MSIX): batería completa
+  con el motor de `c3a2bc6` y, tras el arreglo del giro, otra vez las pruebas de PDF. Ubuntu: solo falla `test_comparar_tapados` (Anonimizador),
+  porque allí no hay git; se omiten las 15 que necesitan el corpus. Windows: quedan 6 pruebas del Reductor y 10 del Anonimizador que fallan por cómo
+  están escritas (rutas con `/`, saltos de línea, git, archivo en uso o un cuadro de diálogo que espera un clic), no por el programa.
+- **`TestDocumentosMoiLongos` en Windows:** pasa, pero tarda 24 minutos (6 en el Mac): es un texto de 1,3 millones de letras.
+- **Windows, con documentos inventados:** 6 documentos por programa sin ningún dato a la vista; con un lector de imágenes que falla siempre
+  se para tras 3 documentos, conserva lo hecho y da el informe; la ventana real muestra «Conversión parada».
+
+### Pendiente (decide el usuario)
+- **Versión 1.5.1: ya preparada en esta rama** (`5ef5e68`): números de versión, novedades en es/gl/en
+  (`docs/store/ficha-store-conversor.md`), manuales y capturas. Falta el sí del usuario para subir, etiquetar `msix-v1.5.1` y enviarla.
+- **Falta probar en Windows:** instalar el `.msix` y el `.exe`, actualizar desde la 1.5.0, desinstalar, y un Windows sin Visual C++.
+- **Falta probar con documentos reales del usuario**, por si se tapa de más.
 - **Al publicar:** poner la fecha en la política de privacidad (tres idiomas; el texto ya está cambiado, la fecha sigue en 13/12/2026).
 - **No presentar el arreglo como solución demostrada** hasta comparar los cierres en Partner Center (hacia el 07/01/2027).

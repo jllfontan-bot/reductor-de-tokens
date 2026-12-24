@@ -149,8 +149,9 @@ anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
 - `taboas_pdf.py`, `follas_anonimizadas.py`, `lectura.py`, `pdf_estrutura.py`, `ner.py`, `resolution.py`, `recognizers.py` e
   `tests/test_taboas_xiradas.py` (novo) (24/12/2026): FUGA nas táboas xiradas (rótulos en columna, unha persoa por columna)
   e nas táboas normais de .docx/.odt, que non pasaban pola detección por columnas.
-  Feito AQUÍ: **falta pasalo ao Anonimizador**, que ten a mesma fuga (1.2.3). Antes do cambio, `taboas_pdf`, `follas_anonimizadas`,
-  `ner` e `resolution` eran idénticos aos seus.
+  Feito AQUÍ e pasado ao Anonimizador na súa rama local `fugas-taboas` (sen publicar: a 1.2.3 ten a mesma fuga).
+- `pdf_estrutura.py` (`_lectura_abonda`) e `tests/test_pdf_fugas_criticas.py` (24/12/2026): FUGA nos escaneos xirados ou do revés, que se
+  daban por ben lidos sen endereitar. Tamén pasado a `fugas-taboas`.
 
 ## Cambios fóra do motor respecto ao commit de orixe
 
