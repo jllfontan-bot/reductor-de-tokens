@@ -13,8 +13,11 @@ anonimizador.arranque_conversor` (ver `instalador/msix/`):
 
 from __future__ import annotations
 
+import contextlib
+import faulthandler
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
 # INVARIANTE: o rexistro cifrado vive en Documentos\Anonimizador\datos_rexistro, onde o deixaron as versións
@@ -60,14 +63,53 @@ def preparar_entorno(raiz: Path) -> None:
     os.environ["PATH"] = str(tesseract / "bin") + os.pathsep + os.environ.get("PATH", "")
 
 
+_TAMANO_MAXIMO_PECHES = 1_000_000  # bytes; pasado isto, empézase de novo
+
+
+@contextlib.contextmanager
+def rexistro_de_peches(cartafol: Path):
+    """Se o programa cae (fallo de segmento dunha biblioteca), Python non chega
+    a dicir nada: `faulthandler` deixa en `reductor-peches.log` por onde ía
+    cada fío. Só puntos do código, sen datos nin nomes dos documentos. En
+    Windows pode anotar tamén fallos que .NET (a xanela) resolve só: conta coma
+    peche se a ese arranque lle falta a liña «saída normal». Só sen consola
+    (`pythonw.exe`); hai que chamalo antes de `import webview`, que cambia o
+    `sys.stderr` baleiro por `os.devnull`."""
+    ficheiro = None
+    if sys.stderr is None:
+        ruta = cartafol / "reductor-peches.log"
+        try:
+            cheo = ruta.exists() and ruta.stat().st_size > _TAMANO_MAXIMO_PECHES
+            ficheiro = open(ruta, "w" if cheo else "a", encoding="utf-8", buffering=1)
+            ficheiro.write(f"--- arranque {datetime.now().isoformat(timespec='seconds')} ---\n")
+            faulthandler.enable(file=ficheiro)
+        except (OSError, ValueError, RuntimeError):  # sen isto o programa funciona igual
+            ficheiro = None
+
+    def anotar(liña: str) -> None:
+        if ficheiro is not None:
+            with contextlib.suppress(OSError, ValueError):
+                ficheiro.write(f"--- {liña} ---\n")
+
+    try:
+        yield
+    except Exception as e:
+        from . import diagnostico
+
+        anotar("erro: " + diagnostico.fallo(e))
+        raise
+    anotar("saída normal")  # o ficheiro queda aberto: `faulthandler` úsao ata o final do proceso
+
+
 def main() -> None:
     preparar_entorno(raiz_instalacion())
     datos = cartafol_documentos() / NOME_CARTAFOL
     datos.mkdir(parents=True, exist_ok=True)
     os.chdir(datos)
-    from .pantalla_conversor import executar
+    with rexistro_de_peches(datos):
+        from .pantalla_conversor import executar
 
-    executar()
+        executar()
 
 
 if __name__ == "__main__":

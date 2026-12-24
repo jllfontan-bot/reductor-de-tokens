@@ -238,5 +238,18 @@
  "follas.aviso.configuracion": "Configuración de impresión e da vista (área de impresión, títulos, axustes): borrada.",
  "conversor.folla_grande_anonimizada": "Unha folla ten {n} filas (máis de {max}): anonimizando vai enteira no .md, sen .csv á parte.",
  "conversor.anonimizado": "anonimizado",
- "pantalla_conversor.aviso_idiomas_anon": "Anonimizar só detecta nomes e documentos de identidade (DNI, NIE) en textos en castelán e galego. Noutros idiomas non é fiable: revisa o resultado a man."
+ "pantalla_conversor.aviso_idiomas_anon": "Anonimizar só detecta nomes e documentos de identidade (DNI, NIE) en textos en castelán e galego. Noutros idiomas non é fiable: revisa o resultado a man.",
+ "ocr.fallou": "o lector de imaxes (Tesseract) fallou dúas veces neste ficheiro e non se gardou o seu .md, para non dar por bo un documento con texto sen ler. Próbao de novo; se se repite, pecha outros programas ou reinicia o ordenador. Código: {codigo}.",
+ "ocr.tempo": "o lector de imaxes (Tesseract) tardou demasiado neste ficheiro e non se gardou o seu .md, para non dar por bo un documento con texto sen ler. Código: {codigo}.",
+ "conversor.motivo.ocr_fallou": "non se puido ler unha imaxe",
+ "conversor.motivo.lector_parado": "non se tocou: o proceso parou antes",
+ "conversor.cli.parado": "Proceso parado: o lector de imaxes fallou en 3 documentos seguidos. Os .md xa feitos consérvanse; o resto non se tocou. Reinicia o ordenador e volve probar cos que faltan.",
+ "conversor.cli.informe_erro": "Informe técnico do fallo (sen nomes de ficheiro nin datos dos documentos; o programa non o envía):",
+ "pantalla_conversor.parado_titulo": "Conversión parada",
+ "pantalla_conversor.parado": "Paramos a conversión: o lector de imaxes fallou en 3 documentos seguidos. Os .md que xa estaban feitos consérvanse (cun só .md, en «<nome>.incompleto.md»). Os demais non se tocaron: están abaixo, en «Sen converter». Reinicia o ordenador e volve probar con eles.",
+ "pantalla_conversor.lector_fallou": "O lector de imaxes fallou en {n} documento(s): non se converteron, para non dar por bo un .md con texto sen ler. Están abaixo, en «Sen converter».",
+ "pantalla_conversor.informe_titulo": "Informe técnico do fallo",
+ "pantalla_conversor.informe_explicacion": "Non leva nomes de ficheiro nin datos dos documentos. O programa non o envía: se queres axuda, cópiao e mándao ti a jllfontan@gmail.com.",
+ "pantalla_conversor.informe_copiar": "Copiar informe",
+ "pantalla_conversor.informe_copiado": "Copiado"
 }

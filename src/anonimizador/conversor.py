@@ -92,7 +92,8 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Callable
 
-from . import aforro_ia, etapas, follas_anonimizadas, formatos, idioma, lectura, markdown_ia, pdf_estrutura
+from . import aforro_ia, diagnostico, etapas, follas_anonimizadas, formatos, idioma, lectura, markdown_ia, pdf_estrutura
+from .lector_imaxes import OcrFallido, Vixia
 from .temporales import DirectorioTemporal
 from .arranque_conversor import NOME_CARTAFOL, cartafol_documentos
 
@@ -112,6 +113,15 @@ class Cancelado(Exception):
     resultado_parcial = None
 
 
+class LectorParado(Exception):
+    """O lector de imaxes (Tesseract) caeu en `CAIDAS_SEGUIDAS_MAXIMAS`
+    documentos seguidos: o lote para, no canto de facelo caer en todos os que
+    quedan. O xa gardado queda (`resultado_parcial`); os que faltaban van a
+    `omitidos` co motivo `lector_parado`."""
+
+    resultado_parcial = None
+
+
 def rexistro_por_defecto() -> Path:
     """O rexistro do anonimizador da Store (`Documentos\\Anonimizador`, ver
     `arranque_conversor`): co mesmo rexistro, unha persoa recibe o mesmo
@@ -125,6 +135,7 @@ class Resultado:
     saidas: list = field(default_factory=list)  # rutas dos .md escritos
     omitidos: list = field(default_factory=list)  # (nome orixinal, motivo)
     erros: dict = field(default_factory=dict)  # nome orixinal -> erro ao ler
+    fallos: list = field(default_factory=list)  # caídas do lector de imaxes sen datos do documento (`diagnostico.fallo`)
     informes: dict = field(default_factory=dict)  # nome anonimizado -> informe (só anonimizando)
     avisos: dict = field(default_factory=dict)  # nome orixinal -> avisos do lector (formatos novos)
     tokens_antes: int = 0  # estimación (`aforro_ia.estimar_tokens`) do Markdown sen aforro
@@ -630,6 +641,7 @@ def converter(
     csv_aparte: bool = True,
     progreso_paxina: Callable[[int, int], None] | None = None,
     progreso_etapa: Callable[[str, int | None, int | None], None] | None = None,
+    vixia: Vixia | None = None,
 ) -> Resultado:
     """Converte `entrada` (ficheiro, cartafol ou .zip) a .md.
 
@@ -647,6 +659,11 @@ def converter(
     (`etapas.ETAPAS`: detectar, agrupar, markdown, gardar...), como moito un
     aviso por cada 1 % dentro dunha etapa; só informa, non cambia a saída.
 
+    Se o lector de imaxes falla nun documento (dúas veces seguidas), ese
+    documento omítese enteiro (`ocr_fallou`): nunca sae un .md cunha imaxe sen
+    ler. Tras 3 documentos seguidos, `LectorParado`. `vixia`: a conta das
+    caídas, para compartila entre varias entradas.
+
     `csv_aparte` (por defecto si): as follas de máis de `follas.MAX_FILAS`
     filas van a un `.csv` canda o seu `.md` (no mesmo cartafol; a ruta sae
     en `Resultado.csv` e nos avisos) e o `.md` leva só a cabeceira de
@@ -655,7 +672,7 @@ def converter(
     with DirectorioTemporal() as tmp_csv:  # os .csv viven aquí ata a fase de escritura
         return _converter(entrada, Path(tmp_csv), anonimizar, un_so_md, saida, rexistro, data, aforro,
                           caracteres_por_parte, progreso, cancelar, revisar, csv_aparte,
-                          progreso_paxina, progreso_etapa)
+                          progreso_paxina, progreso_etapa, vixia)
 
 
 class _AvisoEtapa:
@@ -917,7 +934,7 @@ def _sen_usar(ruta_con, so_provisional: bool = True) -> Path:
 
 
 def _converter(entrada, tmp_csv, anonimizar, un_so_md, saida, rexistro, data, aforro, caracteres_por_parte,
-               progreso, cancelar, revisar, csv_aparte, progreso_paxina=None, progreso_etapa=None) -> Resultado:
+               progreso, cancelar, revisar, csv_aparte, progreso_paxina=None, progreso_etapa=None, vixia=None) -> Resultado:
     entrada = Path(entrada)
     if anonimizar and rexistro is None:
         raise ValueError("Para anonimizar fai falta o rexistro de correspondencias")
@@ -934,6 +951,8 @@ def _converter(entrada, tmp_csv, anonimizar, un_so_md, saida, rexistro, data, af
     escritor = _Escritor(entrada, e_zip, anonimizar, un_so_md, saida, rexistro, data, caracteres_por_parte,
                          resultado, paquete)
 
+    vixia = vixia or Vixia()
+    sen_tocar: list = []  # os documentos que quedan cando o lector de imaxes non deixa seguir
     aviso_etapa = _AvisoEtapa(progreso_etapa)
     with DirectorioTemporal() as tmp, etapas.avisar(aviso_etapa if progreso_etapa is not None else None):
         documentos, resultado.omitidos = _documentos(entrada, Path(tmp), anonimizar)
@@ -942,6 +961,9 @@ def _converter(entrada, tmp_csv, anonimizar, un_so_md, saida, rexistro, data, af
             for i, doc in enumerate(documentos):
                 if cancelar is not None and cancelar():
                     raise Cancelado
+                if vixia.parado:
+                    sen_tocar = documentos[i:]
+                    raise LectorParado
                 if progreso is not None:
                     progreso(i, len(documentos), str(doc.nome))
                 aviso_etapa.reiniciar()
@@ -957,11 +979,16 @@ def _converter(entrada, tmp_csv, anonimizar, un_so_md, saida, rexistro, data, af
                         progreso_paxina(feita, total_paxinas)
 
                 try:
-                    with pdf_estrutura.progreso_paxinas(_paxina):
+                    with pdf_estrutura.progreso_paxinas(_paxina), vixia.ficheiro():
                         convertido, informe = _converter_documento(
                             doc, anonimizar, rexistro, revisar if anonimizar else None, dir_csv, aforro)
                 except Cancelado:
                     raise
+                except OcrFallido as e:  # unha imaxe sen ler: o documento non se garda, nin a medias
+                    resultado.omitidos.append((str(doc.nome), "ocr_fallou"))
+                    resultado.erros[str(doc.nome)] = str(e)
+                    resultado.fallos.append(diagnostico.fallo(e))
+                    continue
                 except Exception as e:  # noqa: BLE001 -- un documento roto non para o lote
                     resultado.omitidos.append((str(doc.nome), "erro"))
                     resultado.erros[str(doc.nome)] = f"{type(e).__name__}: {e}"
@@ -987,6 +1014,9 @@ def _converter(entrada, tmp_csv, anonimizar, un_so_md, saida, rexistro, data, af
                     resultado.revisados.append(convertido.nome_visible)
         except BaseException as e:
             escritor.pechar_incompleto()
+            # Despois de pechar: anonimizando, o .md único leva os nomes dos omitidos pasados
+            # polo rexistro, e estes documentos non se tocaron.
+            resultado.omitidos += [(str(doc.nome), "lector_parado") for doc in sen_tocar]
             e.resultado_parcial = resultado
             raise
         try:

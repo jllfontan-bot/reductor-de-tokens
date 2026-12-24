@@ -238,5 +238,18 @@
  "follas.aviso.configuracion": "Configuración de impresión y de la vista (área de impresión, títulos, ajustes): borrada.",
  "conversor.folla_grande_anonimizada": "Una hoja tiene {n} filas (más de {max}): al anonimizar va entera en el .md, sin .csv aparte.",
  "conversor.anonimizado": "anonimizado",
- "pantalla_conversor.aviso_idiomas_anon": "Anonimizar solo detecta nombres y documentos de identidad (DNI, NIE) en textos en castellano y gallego. En otros idiomas no es fiable: revisa el resultado a mano."
+ "pantalla_conversor.aviso_idiomas_anon": "Anonimizar solo detecta nombres y documentos de identidad (DNI, NIE) en textos en castellano y gallego. En otros idiomas no es fiable: revisa el resultado a mano.",
+ "ocr.fallou": "el lector de imágenes (Tesseract) ha fallado dos veces en este archivo y no se ha guardado su .md, para no dar por bueno un documento con texto sin leer. Pruébalo de nuevo; si se repite, cierra otros programas o reinicia el ordenador. Código: {codigo}.",
+ "ocr.tempo": "el lector de imágenes (Tesseract) ha tardado demasiado en este archivo y no se ha guardado su .md, para no dar por bueno un documento con texto sin leer. Código: {codigo}.",
+ "conversor.motivo.ocr_fallou": "no se ha podido leer una imagen",
+ "conversor.motivo.lector_parado": "no se ha tocado: el proceso se ha parado antes",
+ "conversor.cli.parado": "Proceso parado: el lector de imágenes ha fallado en 3 documentos seguidos. Los .md ya hechos se conservan; el resto no se ha tocado. Reinicia el ordenador y vuelve a probar con los que faltan.",
+ "conversor.cli.informe_erro": "Informe técnico del fallo (sin nombres de archivo ni datos de los documentos; el programa no lo envía):",
+ "pantalla_conversor.parado_titulo": "Conversión parada",
+ "pantalla_conversor.parado": "Hemos parado la conversión: el lector de imágenes ha fallado en 3 documentos seguidos. Los .md que ya estaban hechos se conservan (con un solo .md, en «<nombre>.incompleto.md»). Los demás no se han tocado: están abajo, en «Sin convertir». Reinicia el ordenador y vuelve a probar con ellos.",
+ "pantalla_conversor.lector_fallou": "El lector de imágenes ha fallado en {n} documento(s): no se han convertido, para no dar por bueno un .md con texto sin leer. Están abajo, en «Sin convertir».",
+ "pantalla_conversor.informe_titulo": "Informe técnico del fallo",
+ "pantalla_conversor.informe_explicacion": "No lleva nombres de archivo ni datos de los documentos. El programa no lo envía: si quieres ayuda, cópialo y mándalo tú a jllfontan@gmail.com.",
+ "pantalla_conversor.informe_copiar": "Copiar informe",
+ "pantalla_conversor.informe_copiado": "Copiado"
 }

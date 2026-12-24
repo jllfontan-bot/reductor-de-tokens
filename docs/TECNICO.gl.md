@@ -23,6 +23,7 @@ cambios en [`MOTOR.md`](../MOTOR.md).
 | `cli_conversor.py` | Liña de ordes |
 | `pantalla_conversor.py`, `templates/conversor.html` | Pantalla (pywebview, sen servidor) e revisión |
 | `arranque_conversor.py` | Arranque instalado: Tesseract e cartafol de traballo |
+| `lector_imaxes.py`, `diagnostico.py` | Único punto que chama a Tesseract (dous intentos; se cae, o documento omítese) e informe técnico do fallo |
 | `lectura.py`, `pdf.py`, `pdf_estrutura.py`, `imaxes.py` | Lectura de `.txt`, `.md`, `.docx`, `.odt`, `.pdf` e imaxes (OCR) |
 | `formatos/` | Lectores de follas, presentacións, HTML e correo (só sen anonimizar; ver `formatos/ESCONDITES.md`) |
 | `follas_anonimizadas.py` | Anonimización de `.csv`, `.xlsx` e `.ods` cela a cela |

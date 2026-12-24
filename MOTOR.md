@@ -140,6 +140,12 @@ anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
   Anonimizador. No `.md`, as celas dunha fila dunha captura van na mesma liña. Os cambios de `pipeline.py` para as
   imaxes de .docx/.odt só actúan ao gardar ese formato: o Reductor non o fai.
 
+- `lector_imaxes.py` e `diagnostico.py` (novos), `ocr_captura.py`, `pdf.py`, `pdf_estrutura.py`, `pipeline.py` e
+  `tests/test_idiomas_ocr.py` (24/12/2026): caídas do lector de imaxes; commit de orixe `42b0982` do repo do Anonimizador
+  (`msix-v1.2.3`). `lector_imaxes.py` é idéntico. `diagnostico.py` NON: `informe` recibe o nome do programa e `fallo` non
+  mira `ZipRexeitado` (importaría `pipeline`, e o modo sen anonimizar non pode cargar o NER). Revisado o mesmo día: entre a
+  1.2.2 e a 1.2.3 non hai no outro repo ningunha outra corrección do motor.
+
 ## Cambios fóra do motor respecto ao commit de orixe
 
 - `arranque_conversor.py`: arranque propio; leva `NOME_CARTAFOL`, `raiz_instalacion`, `cartafol_documentos` e
@@ -175,3 +181,7 @@ anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
 - `pantalla_conversor.py` (C2): os erros ao converter e ao confirmar unha revisión van á pantalla no idioma
   escollido e sen o nome da excepción diante (só se amosa se a excepción non trae texto). Proba:
   `test_pantalla_conversor.TestErrosNaPantalla`. No repo do Anonimizador non se cambiou nesta fase.
+- Caídas do lector de imaxes (24/12/2026), sobre `42b0982` pero propio: `conversor.LectorParado` e `Resultado.fallos`;
+  `pantalla_conversor.py`, `conversor.html` e `cli_conversor.py` (evento `parado`, informe técnico só cando falla o lector de
+  imaxes); `arranque_conversor.rexistro_de_peches` (`reductor-peches.log`, no canto dos dous logs do Anonimizador); textos
+  `ocr.*` con outra redacción (aquí tamén se converte sen anonimizar). Probas: `test_lector_caido.py`, reescrita sen web.

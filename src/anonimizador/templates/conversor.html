@@ -435,8 +435,8 @@ async function cancelar() {
 }
 
 // -- resultado ----------------------------------------------------------------
-function copiarTexto(texto, boton) {
-  const feito = () => { const antes = boton.textContent; boton.textContent = t("copiada"); setTimeout(() => { boton.textContent = antes; }, 1500); };
+function copiarTexto(texto, boton, clave = "copiada") {
+  const feito = () => { const antes = boton.textContent; boton.textContent = t(clave); setTimeout(() => { boton.textContent = antes; }, 1500); };
   const reserva = () => {
     const area = el("textarea", {style: "position:fixed; left:-9999px;"}); area.value = texto;
     document.body.append(area); area.select();
@@ -448,9 +448,12 @@ function copiarTexto(texto, boton) {
 function pintarResultado(evento, d) {
   const s = $("resultado");
   s.replaceChildren();
-  const titulo = {rematado: "rematado_titulo", cancelado: "cancelado_titulo", erro: "erro_titulo"}[evento];
+  const titulo = {rematado: "rematado_titulo", cancelado: "cancelado_titulo", parado: "parado_titulo", erro: "erro_titulo"}[evento];
   s.append(el("h2", {style: "margin-top:0; font-size:19px;"}, t(titulo)));
   if (evento === "erro") s.append(el("p", {class: "aviso"}, d.mensaxe));
+  // O lector de imaxes (Tesseract) caeu: nunca en verde, e cos documentos afectados á vista (abaixo).
+  if (evento === "parado") s.append(el("p", {class: "aviso", role: "alert"}, t("parado")));
+  else if (d.lector_fallou) s.append(el("p", {class: "aviso", role: "alert"}, t("lector_fallou", {n: d.lector_fallou})));
   if (evento === "cancelado") s.append(el("p", {class: "motivo"}, t(d.saidas.length ? "cancelado_con_saidas" : "cancelado_sen_saidas")));
   if (evento === "rematado" && !d.saidas.length) s.append(el("p", {class: "aviso"}, t("nada")));
   if (d.saidas.length) {
@@ -505,10 +508,17 @@ function pintarResultado(evento, d) {
       el("ul", {class: "mencions"}, ...a.avisos.map((x) => el("li", {}, x)))));
   }
   if (d.omitidos.length) {
-    const det = el("details", {style: "margin-top:16px;"}, el("summary", {class: "mencions", style: "cursor:pointer;"}, t("omitidos_titulo", {n: d.omitidos.length})));
+    const det = el("details", {style: "margin-top:16px;", open: Boolean(d.lector_fallou)}, el("summary", {class: "mencions", style: "cursor:pointer;"}, t("omitidos_titulo", {n: d.omitidos.length})));
     for (const o of d.omitidos) det.append(el("div", {class: "mencions", style: "margin-top:4px;"},
       o.nome + " (" + o.motivo + ")" + (o.erro ? ": " + o.erro : "")));
     s.append(det);
+  }
+  if (d.informe_erro) {  // vese enteiro antes de copialo; o programa non o envía
+    const copiar = el("button", {type: "button", class: "boton-secundario"}, t("informe_copiar"));
+    copiar.addEventListener("click", () => copiarTexto(d.informe_erro, copiar, "informe_copiado"));
+    s.append(el("details", {class: "tarxeta", style: "margin-top:16px;"},
+      el("summary", {style: "cursor:pointer;"}, t("informe_titulo")), el("p", {class: "mencions"}, t("informe_explicacion")),
+      el("pre", {style: "white-space:pre-wrap; font-size:12px;"}, d.informe_erro), copiar));
   }
   s.append(el("div", {style: "margin-top:22px;"},
     el("button", {type: "button", onclick: () => { entradas = []; pintarEntradas(); amosar("inicio"); }}, t("nova"))));

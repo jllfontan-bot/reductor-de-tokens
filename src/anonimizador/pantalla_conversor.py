@@ -41,7 +41,8 @@ import webbrowser
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import aforro_ia, conversor, idioma
+from . import aforro_ia, conversor, diagnostico, idioma
+from .lector_imaxes import Vixia
 
 PREFERENCIA_MODO = "conversor_modo_anonimizado"
 MODOS = ("revisar", "automatico")
@@ -308,6 +309,8 @@ class Api:
         total = self._total = conversor.Resultado()
         anonimizar = self._anonimizar = argumentos["anonimizar"]
         self._rexistro = None
+        vixia = Vixia()  # unha para todas as entradas: varios ficheiros soltos son un lote
+        sen_empezar = list(rutas)
         try:
             if anonimizar:
                 from .registry import RexistroCorrespondencias
@@ -315,7 +318,10 @@ class Api:
                 # Coma a CLI e o anonimizador da Store: clave dun rexistro novo no chaveiro.
                 self._rexistro = RexistroCorrespondencias(self._cartafol_rexistro(), usar_chaveiro=self._usar_chaveiro)
             for i, ruta in enumerate(rutas):
+                if vixia.parado:
+                    raise conversor.LectorParado
                 self._entrada_actual = i
+                sen_empezar.pop(0)
 
                 def progreso(feito, n, nome, i=i):
                     self._emitir("progreso", {"entrada": i, "entradas": len(rutas), "feito": feito,
@@ -334,7 +340,7 @@ class Api:
                 resultado = conversor.converter(
                     ruta, rexistro=self._rexistro, progreso=progreso, progreso_paxina=paxina, progreso_etapa=etapa,
                     cancelar=self._cancelado.is_set,
-                    revisar=self._revisar if anonimizar else None, **argumentos,
+                    revisar=self._revisar if anonimizar else None, vixia=vixia, **argumentos,
                 )
                 _sumar(total, resultado, prefixo=Path(ruta).name if len(rutas) > 1 else "")
                 self._rexistrar_fugas(i, resultado)
@@ -344,6 +350,13 @@ class Api:
             self._candidatos.clear()
             self._ultimo_evento = "cancelado"
             self._emitir("cancelado", self._resumo(total, anonimizar))
+            return
+        except conversor.LectorParado as e:
+            self._recoller_parcial(e, total, rutas)
+            total.omitidos += [(Path(r).name, "lector_parado") for r in sen_empezar]
+            self._candidatos.clear()
+            self._ultimo_evento = "parado"
+            self._emitir("parado", self._resumo(total, anonimizar))
             return
         except Exception as e:  # noqa: BLE001 -- que a pantalla o diga en vez de quedar parada
             self._recoller_parcial(e, total, rutas)
@@ -496,6 +509,8 @@ class Api:
             "avisos": avisos,
             "omitidos": [{"nome": n, "motivo": idioma.t("conversor.motivo." + m), "erro": total.erros.get(n, "")}
                          for n, m in total.omitidos],
+            "lector_fallou": sum(1 for _, m in total.omitidos if m == "ocr_fallou"),
+            "informe_erro": diagnostico.informe(f"Reductor de tokens {conversor.VERSION}", total.fallos),
             "documentos": documentos,
             "fugas_docs": [{"id": i, "nome": d.nome_visible, "revisado": d.revisado,
                             "fugas": [{"tipo": r["tipo"], "texto": r["texto"]}
@@ -533,6 +548,7 @@ def _sumar(total: conversor.Resultado, resultado: conversor.Resultado, prefixo: 
     total.saidas += resultado.saidas
     total.omitidos += [(nome(n), m) for n, m in resultado.omitidos]
     total.erros.update({nome(n): e for n, e in resultado.erros.items()})
+    total.fallos += resultado.fallos
     total.informes.update(resultado.informes)
     total.avisos.update({nome(n): a for n, a in resultado.avisos.items()})
     total.revisados += resultado.revisados
@@ -586,12 +602,13 @@ def executar(rexistro_dir: str | None = None, usar_chaveiro: bool = True, oculta
 def main() -> None:
     """Coma o anonimizador da Store: cartafol de traballo `Documentos/Anonimizador`
     (o mesmo `preferencias.json` e o mesmo rexistro)."""
-    from .arranque_conversor import NOME_CARTAFOL, cartafol_documentos
+    from .arranque_conversor import NOME_CARTAFOL, cartafol_documentos, rexistro_de_peches
 
     datos = cartafol_documentos() / NOME_CARTAFOL
     datos.mkdir(parents=True, exist_ok=True)
     os.chdir(datos)
-    executar()
+    with rexistro_de_peches(datos):
+        executar()
 
 
 if __name__ == "__main__":

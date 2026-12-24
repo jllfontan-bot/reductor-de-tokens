@@ -238,5 +238,18 @@
  "follas.aviso.configuracion": "Print and view settings (print area, titles, adjustments): deleted.",
  "conversor.folla_grande_anonimizada": "A sheet has {n} rows (more than {max}): when anonymizing, it goes whole into the .md, with no separate .csv.",
  "conversor.anonimizado": "anonymized",
- "pantalla_conversor.aviso_idiomas_anon": "Anonymization only detects names and ID numbers (“DNI”, “NIE”) in Spanish and Galician texts. In other languages it is not reliable: check the result by hand."
+ "pantalla_conversor.aviso_idiomas_anon": "Anonymization only detects names and ID numbers (“DNI”, “NIE”) in Spanish and Galician texts. In other languages it is not reliable: check the result by hand.",
+ "ocr.fallou": "the image reader (Tesseract) failed twice on this file, so its .md was not saved: a document with unread text must not pass as complete. Try again; if it keeps happening, close other programs or restart the computer. Code: {codigo}.",
+ "ocr.tempo": "the image reader (Tesseract) took too long on this file, so its .md was not saved: a document with unread text must not pass as complete. Code: {codigo}.",
+ "conversor.motivo.ocr_fallou": "an image could not be read",
+ "conversor.motivo.lector_parado": "not touched: the process stopped before reaching it",
+ "conversor.cli.parado": "Process stopped: the image reader failed on 3 documents in a row. The .md files already made are kept; the rest were not touched. Restart the computer and try again with the remaining ones.",
+ "conversor.cli.informe_erro": "Technical report of the failure (no file names or document data; the program does not send it):",
+ "pantalla_conversor.parado_titulo": "Conversion stopped",
+ "pantalla_conversor.parado": "The conversion was stopped: the image reader failed on 3 documents in a row. The .md files already made are kept (with a single .md, in “<name>.incompleto.md”). The others were not touched: they are listed below, under “Not converted”. Restart the computer and try again with them.",
+ "pantalla_conversor.lector_fallou": "The image reader failed on {n} document(s): they were not converted, so that no .md with unread text passes as complete. They are listed below, under “Not converted”.",
+ "pantalla_conversor.informe_titulo": "Technical report of the failure",
+ "pantalla_conversor.informe_explicacion": "It contains no file names or document data. The program does not send it: if you want help, copy it and send it yourself to jllfontan@gmail.com.",
+ "pantalla_conversor.informe_copiar": "Copy report",
+ "pantalla_conversor.informe_copiado": "Copied"
 }

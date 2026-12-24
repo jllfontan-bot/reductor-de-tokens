@@ -17,7 +17,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import aforro_ia, consola, conversor, idioma
+from . import aforro_ia, consola, conversor, diagnostico, idioma
 
 
 class _ProgresoCli:
@@ -98,6 +98,7 @@ def main(argv: list | None = None) -> int:
         print(t("conversor.cli.aviso_sen_anonimizar"))
 
     progreso = _ProgresoCli()
+    parado = False
     try:
         resultado = conversor.converter(
             args.entrada, anonimizar=args.anonimizar, un_so_md=args.un_so_md, saida=args.saida, rexistro=rexistro,
@@ -105,6 +106,8 @@ def main(argv: list | None = None) -> int:
             caracteres_por_parte=round(args.trocear * aforro_ia.CARACTERES_POR_TOKEN) if args.trocear else None,
             progreso=progreso.documento, progreso_etapa=progreso.etapa,
         )
+    except conversor.LectorParado as e:  # o que xa se gardou amósase igual
+        resultado, parado = e.resultado_parcial, True
     finally:
         progreso.rematar()
 
@@ -130,8 +133,12 @@ def main(argv: list | None = None) -> int:
                 print(t("conversor.cli.erro", erro=resultado.erros[nome]))
     if not resultado.saidas:
         print(t("conversor.cli.nada"))
-        return 1
-    return 0
+    if parado:
+        print(t("conversor.cli.parado"), file=sys.stderr)
+    informe_erro = diagnostico.informe(f"Reductor de tokens {conversor.VERSION}", resultado.fallos)
+    if informe_erro:
+        print(t("conversor.cli.informe_erro") + "\n" + informe_erro, file=sys.stderr)
+    return 1 if parado or not resultado.saidas else 0
 
 
 if __name__ == "__main__":
