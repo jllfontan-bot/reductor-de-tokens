@@ -41,6 +41,7 @@ La aplicación lee únicamente los archivos, carpetas y `.zip` que el usuario le
 - **Los `.md`**, junto al original o en la carpeta de salida que elija el usuario. El documento original nunca se modifica ni se borra.
 - En la carpeta **`Documentos\Anonimizador`** del usuario:
   - `preferencias.json`: el idioma de la pantalla, si el usuario lo elige (si no, la aplicación usa el del sistema, que consulta en el propio ordenador, y guarda solo una marca que lo indica; en un equipo donde ya se usaba el programa guarda el castellano, el idioma de las versiones anteriores), y si el modo anonimizado revisa cada documento o es automático.
+  - `reductor-peches.log`: cuándo se abrió y se cerró el programa y, si se cierra de golpe, el punto del código en el que estaba, sin datos ni nombres de los documentos. No se envía a nadie.
   - Solo si se usa el modo anonimizado, `datos_rexistro`: el **registro de correspondencias** entre cada código y la persona real y su **auditoría**, **cifrados**. Otra aplicación del mismo desarrollador instalada en el equipo puede usar esa misma carpeta y la misma clave, de modo que una persona reciba en ella el mismo código.
 - La **clave de cifrado** del registro, en el **Administrador de credenciales de Windows**, separada de lo que cifra. Si no estuviera disponible (o en un registro antiguo que ya la guardaba así), la clave queda en un archivo `clave.key` dentro de la carpeta del registro: quien tenga entonces esa carpeta tiene también la clave.
 
@@ -105,6 +106,7 @@ A aplicación le unicamente os ficheiros, cartafoles e `.zip` que o usuario lle 
 - **Os `.md`**, canda o orixinal ou no cartafol de saída que escolla o usuario. O documento orixinal nunca se modifica nin se borra.
 - No cartafol **`Documentos\Anonimizador`** do usuario:
   - `preferencias.json`: o idioma da pantalla, se o usuario o escolle (se non, a aplicación usa o do sistema, que consulta no propio ordenador, e garda só unha marca que o indica; nun equipo onde xa se usaba o programa garda o castelán, o idioma das versións anteriores), e se o modo anonimizado revisa cada documento ou é automático.
+  - `reductor-peches.log`: cando se abriu e se pechou o programa e, se se pecha de golpe, o punto do código no que estaba, sen datos nin nomes dos documentos. Non se envía a ninguén.
   - Só se se usa o modo anonimizado, `datos_rexistro`: o **rexistro de correspondencias** entre cada código e a persoa real e a súa **auditoría**, **cifrados**. Outra aplicación do mesmo desenvolvedor instalada no equipo pode usar ese mesmo cartafol e a mesma clave, de modo que unha persoa reciba nela o mesmo código.
 - A **clave de cifrado** do rexistro, no **Administrador de credenciais de Windows**, separada do que cifra. Se non estivese dispoñible (ou nun rexistro antigo que xa a gardaba así), a clave queda nun ficheiro `clave.key` dentro do cartafol do rexistro: quen teña entón ese cartafol ten tamén a clave.
 
@@ -171,6 +173,7 @@ The application only reads the files, folders and `.zip` files that the user poi
 - **The `.md` files**, next to the original or in the output folder chosen by the user. The original document is never modified or deleted.
 - In the user’s **`Documents\Anonimizador`** folder:
   - `preferencias.json`: the interface language, if the user chooses one (otherwise the application uses the system language, which it checks on the computer itself, and only stores a flag saying so; on a computer where the program was already in use, it stores Spanish, the language of earlier versions), and whether the anonymized mode reviews each document or is automatic.
+  - `reductor-peches.log`: when the program was opened and closed and, if it closes unexpectedly, the point in the code where it was, with no data or names from the documents. It is not sent to anyone.
   - Only if the anonymized mode is used, `datos_rexistro`: the **mapping register** between each code and the real person, and its **audit log**, both **encrypted**. Another application from the same developer installed on the computer may use that same folder and the same key, so that a person receives the same code in that other application.
 - The register’s **encryption key**, in the **Windows Credential Manager**, separate from what it encrypts. If that is not available (or in an old register that already stored it this way), the key is kept in a `clave.key` file inside the register folder: anyone who then has that folder also has the key.
 

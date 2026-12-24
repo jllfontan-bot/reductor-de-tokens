@@ -6,7 +6,8 @@
 > entiende. Las descargas no pueden medir una demanda en inglés que hoy no se atiende.
 > Por eso se sigue adelante con la opción A (ver Decisiones).
 
-Rama: `ingles-preferente` (sale de `main` = `d0151ce`, versión 1.4.2). F1 a F6 hechas (versión 1.5.0). Pendiente solo: push, etiqueta `msix-v1.5.0`, envío a la Store (con permiso del usuario) y mirar la ficha en UK/FR/DE tras publicar.
+F1 a F6 hechas: la 1.5.0 está en `main` y publicada en la Microsoft Store. **En curso: caídas del lector de imágenes**
+(rama `claude/lector-imaxes-caidas-7694cd`, ver el final).
 Sin push ni etiquetas `msix-v*` sin permiso del usuario.
 
 ## Decisiones (12/12/2026)
@@ -314,8 +315,70 @@ manual y con una traducción de cortesía de los textos legales.
 ## Pendientes tras la 1.5.0 (13/12/2026)
 - **Ejemplo `[EDAD]`/`[IDADE]` en `revisar.engadir_texto` (es, gl): cerrado.** El usuario decidió el 13/12/2026 dejarlo
   como está (ahí se puede escribir cualquier texto); en inglés lleva un teléfono. No hay cambio pendiente.
-- **Ficha que muestra la Store en Reino Unido, Francia y Alemania:** pendiente de que la 1.5.0 esté publicada (etiqueta
-  `msix-v1.5.0` ya creada en GitHub). Abrir `https://apps.microsoft.com/detail/9NMM4DRL6FCC?hl=fr-FR&gl=FR` y `?hl=de-DE&gl=DE`
-  (y `?hl=en-GB&gl=GB`) y anotar aquí qué ficha sale. Si sale la castellana y se quiere cambiar, proponer opciones.
+- **Ficha que muestra la Store en Reino Unido, Francia y Alemania: cerrado (24/12/2026).** La 1.5.0 está publicada (apps.microsoft.com
+  da como última actualización el 14/12/2026). `hl=fr-FR`, `hl=de-DE` y `hl=en-GB` enseñan ya la ficha en inglés; `hl=es-ES`, la castellana.
 - **JOINUP:** nota lista en el pendrive (`…/continuar-20261204/documentos/reductor-ingles/TEXTOS-JOINUP.md`, ya con la etiqueta
   `msix-v1.5.0` y el enlace de la Store). La publica el usuario, tras publicarse la 1.5.0 en la Store. Anotar aquí la fecha.
+- **Publicación en GitHub:** la última es la 1.4.2; no hay ninguna de la 1.5.0 (visto el 24/12/2026). Decide el usuario.
+
+## Caídas del lector de imágenes (rama `claude/lector-imaxes-caidas-7694cd`, 24/12/2026)
+
+Por qué: Partner Center mostró cierres inesperados del Anonimizador 1.2.2. Lo más probable, **sin confirmar**, es que caiga
+`tesseract.exe`. El Anonimizador 1.2.3 (`42b0982`, etiqueta `msix-v1.2.3`) lo gestiona; hacia el 07/01/2027 se comparan los cierres
+de las dos versiones. El Reductor llama a Tesseract igual. Modelo: Opus · Esfuerzo: alto.
+
+Plan (una sesión):
+1. Motor: `lector_imaxes.py` como único punto que llama a Tesseract (dos intentos, `OcrFallido`, `Vixia`) y `diagnostico.py`.
+2. Reductor: `conversor.py` (parar tras 3 documentos seguidos), pantalla y línea de órdenes, textos en es/gl/en, registro de cierres.
+3. Comprobar la anonimización de `.csv`, Excel y similares en todas las hojas (pedido por el usuario el 24/12/2026).
+4. Paquete: Tesseract de Windows fijado y `msvcp140.dll` junto a `python.exe`. Política de privacidad.
+5. Pruebas y batería completa.
+
+**Hecho:** una caída del lector no cierra el programa ni da por bueno un archivo con una imagen sin leer; batería completa; commits locales.
+
+### Hecho (24/12/2026)
+- **Dónde se llama a Tesseract:** `pdf.py`, `pdf_estrutura.py` y `ocr_captura.py`; nada por PyMuPDF ni en el código propio del
+  Reductor. Ahora solo `lector_imaxes.py`. Antes, si el lector caía al pedir la lista de idiomas, se seguía en inglés sin avisar.
+- **Conversión:** dos intentos; si vuelve a caer, ese documento se omite entero (`ocr_fallou`) y no hay `.md`. Tras 3 documentos
+  seguidos el lote para (`conversor.LectorParado`; varios archivos sueltos cuentan como un lote). Los `.md` hechos se conservan, el `.md`
+  único queda como `.incompleto.md` y los que faltan salen en «Sin convertir». En el Reductor todo el OCR ocurre al leer el
+  documento, antes de guardar: no puede fallar después de un resultado correcto.
+- **Pantalla y línea de órdenes** (es, gl, en): aviso en color de advertencia, nunca en verde, e informe técnico para copiar (solo si
+  falla el lector de imágenes; sin nombres, rutas ni datos). Comprobado en la ventana real del Mac en los tres idiomas.
+- **`reductor-peches.log`** en `Documentos\Anonimizador` (solo sin consola, es decir, en Windows): arranque, «saída normal» y, si el
+  programa cae, el punto del código. Añadido a la política de privacidad en los tres idiomas. El desinstalador no lo borra:
+  `test_rexistro_ubicacion_estable` prohíbe que toque `Documentos`.
+- **Paquete:** Tesseract de Windows fijado (5.5.5, los mismos paquetes que el Anonimizador 1.2.3) y `msvcp140.dll` junto a `python.exe`
+  (en el paquete anterior faltaba); `montar_msix.py` se niega a montar sin ella. Montados aquí, en una carpeta temporal y con
+  las cachés del disco, el árbol MSIX y el `.exe` de prueba. No se han ejecutado en Windows.
+- **Hojas de cálculo** (pedido por el usuario): probado con datos inventados `.xlsx`, `.ods` y `.csv` (coma, punto y coma, UTF-8,
+  cp1252, UTF-16), sueltos y en `.zip`: hojas visibles, ocultas y «muy ocultas», sin cabecera, con la tabla desplazada, filas y
+  columnas ocultas, comentarios, nombre de la hoja, 1.200 filas en dos hojas, 27 columnas, DNI numérico y dos tablas en una hoja.
+  Actúa en todas las hojas y no quedó a la vista ningún nombre, apellido, DNI, teléfono, correo ni IBAN.
+  - `.xlsm`, `.xls` y `.tsv` no se admiten: salen en «Sin convertir», no a medias.
+  - **Defecto encontrado (no es una fuga), sin corregir:** en una tabla traspuesta (los rótulos en la primera columna y una persona por
+    columna) varias personas reciben el mismo código y algún DNI va con el código de otra.
+- **Tests en el Mac:** batería completa (76 archivos en paralelo, con el Python 3.12 del `.venv` del Anonimizador): 1.366 tests, todos OK y
+  ninguno omitido. Los 2 de `test_copia_md_sen_debuxos` que antes fallaban pasan en este entorno (no se ha buscado por qué).
+  `test_ner.TestDocumentosMoiLongos` tarda sola unos 4,5 minutos: conviene lanzar `test_ner` por clases.
+
+### Propuesto, sin ejecutar
+- **Versión:** 1.5.1 (`VERSION`, `conversor.py`, `VERSION_NUM` del `.nsi`, «converted:» del manual en inglés, capturas de «Acerca de»).
+- **Novedades de la Store** (la frase de Visual C++, solo si la prueba en un Windows sin él lo confirma):
+  - es: «Más estabilidad al leer imágenes, escaneos y capturas. Si el lector de imágenes (Tesseract) falla, el programa lo intenta una
+    segunda vez; si vuelve a fallar, no guarda el .md de ese documento y lo avisa con un código. En una carpeta o un .zip, se para
+    tras 3 documentos seguidos con ese fallo y conserva lo que ya estaba hecho. «Copiar informe» copia un resumen técnico
+    sin nombres de archivo ni datos: el programa no lo envía. Además, ya no necesita tener instalado Visual C++.»
+  - gl: «Máis estabilidade ao ler imaxes, escaneos e capturas. Se o lector de imaxes (Tesseract) falla, o programa téntao unha
+    segunda vez; se volve fallar, non garda o .md dese documento e avísao cun código. Nun cartafol ou nun .zip, para tras 3
+    documentos seguidos con ese fallo e conserva o que xa estaba feito. «Copiar informe» copia un resumo técnico sen nomes de
+    ficheiro nin datos: o programa non o envía. Ademais, xa non precisa ter instalado Visual C++.»
+  - en: “More stable when reading images, scans and screenshots. If the image reader (Tesseract) fails, the program tries a second
+    time; if it fails again, it does not save the .md for that document and shows a code. In a folder or a .zip, it stops after 3
+    documents in a row with that failure and keeps what was already done. “Copy report” copies a technical summary with no file
+    names or data: the program does not send it. It also no longer needs Visual C++ to be installed.”
+- **Pruebas en Windows** (Sonnet · medio): `.msix` de prueba en la VM, sin Visual C++ instalado: que arranca; convertir un escaneo y
+  una captura; cambiar `tesseract.exe` por uno que falle y ver el aviso, la parada tras 3 y el informe; `reductor-peches.log`
+  con «saída normal»; actualizar desde la 1.5.0; instalar y desinstalar el `.exe`.
+- **Al publicar:** poner la fecha en la política de privacidad (tres idiomas; el texto ya está cambiado, la fecha sigue en 13/12/2026).
+- **No presentar el arreglo como solución demostrada** hasta comparar los cierres en Partner Center (hacia el 07/01/2027).
