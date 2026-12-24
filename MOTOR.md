@@ -147,7 +147,8 @@ anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
   1.2.2 e a 1.2.3 non hai no outro repo ningunha outra corrección do motor.
 
 - `taboas_pdf.py`, `follas_anonimizadas.py`, `lectura.py`, `pdf_estrutura.py`, `ner.py`, `resolution.py`, `recognizers.py` e
-  `tests/test_taboas_xiradas.py` (novo) (24/12/2026): FUGA nas táboas xiradas (rótulos en columna, unha persoa por columna).
+  `tests/test_taboas_xiradas.py` (novo) (24/12/2026): FUGA nas táboas xiradas (rótulos en columna, unha persoa por columna)
+  e nas táboas normais de .docx/.odt, que non pasaban pola detección por columnas.
   Feito AQUÍ: **falta pasalo ao Anonimizador**, que ten a mesma fuga (1.2.3). Antes do cambio, `taboas_pdf`, `follas_anonimizadas`,
   `ner` e `resolution` eran idénticos aos seus.
 

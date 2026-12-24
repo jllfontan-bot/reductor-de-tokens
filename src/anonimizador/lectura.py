@@ -501,11 +501,12 @@ def _cela_odt(paragrafo) -> tuple | None:
     return subir(fila, "table"), fila, columna
 
 
-def _celas_de_taboas_xiradas(texto: str, paragrafos: list, textos: list, cela_de) -> dict:
-    """`celas_datos_persoais` dun .docx/.odt con táboas xiradas
-    (`taboas_pdf.celas_xiradas`: "Nombre | Manuel | Lucía"); {} se non as hai,
-    e o documento trátase coma sempre."""
-    taboas: dict = {}  # id da táboa -> {id da fila: {columna: [(inicio, fin)]}}
+def _celas_de_taboas(texto: str, paragrafos: list, textos: list, cela_de) -> dict:
+    """`celas_datos_persoais` das táboas dun .docx/.odt: as xiradas ("Nombre |
+    Manuel | Lucía", `taboas_pdf.celas_xiradas`) e, no resto das filas, as
+    normais (`celas_por_filas`). {} se non hai ningunha con datos de persoas, e
+    o documento trátase coma sempre."""
+    taboas: dict = {}  # id da táboa -> {id da fila: {columna: [(inicio, fin)] de cada liña}}
     vivos = []  # que non se reutilicen os `id` mentres se percorre (lxml crea os proxies ao voo)
     inicio = 0
     for paragrafo, t in zip(paragrafos, textos):
@@ -513,18 +514,26 @@ def _celas_de_taboas_xiradas(texto: str, paragrafos: list, textos: list, cela_de
         if onde is not None:
             vivos.append(onde)
             taboa, fila, columna = onde
-            taboas.setdefault(id(taboa), {}).setdefault(id(fila), {}).setdefault(columna, []).append(
-                (inicio, inicio + len(t)))
+            liñas = taboas.setdefault(id(taboa), {}).setdefault(id(fila), {}).setdefault(columna, [])
+            a = inicio
+            for liña in t.split("\n"):  # tamén os saltos de liña dentro do parágrafo
+                if liña.strip():
+                    liñas.append((a, a + len(liña)))
+                a += len(liña) + 1
         inicio += len(t) + 1
     celas = []
     for numero, filas in enumerate(taboas.values(), 1):
         filas = list(filas.values())
-        xiradas, _ = taboas_pdf.celas_xiradas([
-            (i, {c: " ".join(texto[a:b] for a, b in pezas if a < b) for c, pezas in fila.items()})
-            for i, fila in enumerate(filas)])
-        for x in xiradas:
-            pezas = [(a, b) for a, b in filas[x.fila][x.columna] if a < b]
-            celas.append(taboas_pdf.CelaDatoPersoal(x.tipo, pezas, numero * 10**8 + x.persoa, x.nome_completo))
+        valores = [(i, {c: "\n".join(texto[a:b] for a, b in liñas) for c, liñas in fila.items()})
+                   for i, fila in enumerate(filas)]
+        xiradas, ocupadas = taboas_pdf.celas_xiradas(valores)
+        normais = taboas_pdf.celas_por_filas([(i, fila) for i, fila in valores if i not in ocupadas])
+        for base, atopadas in ((0, xiradas), (5 * 10**7, normais)):
+            for x in atopadas:
+                pezas = filas[x.fila][x.columna]
+                celas.append(taboas_pdf.CelaDatoPersoal(
+                    x.tipo, pezas if x.liña is None else [pezas[x.liña]], numero * 10**8 + base + x.persoa,
+                    x.nome_completo))
     if not celas:
         return {}
     return {"celas_datos_persoais": celas + taboas_pdf.celas_de_texto_delimitado(texto)}
@@ -556,7 +565,7 @@ def cargar_documento_estruturado(ruta: str):
             "tipo": "docx", "documento": documento,
             "paragrafos": paragrafos, "textos_orixinais": textos_orixinais,
             "non_anonimizado": _contido_non_anonimizado_docx(documento),
-            **_celas_de_taboas_xiradas(texto, paragrafos, textos_orixinais, _cela_docx),
+            **_celas_de_taboas(texto, paragrafos, textos_orixinais, _cela_docx),
         }
 
     if sufixo == ".odt":
@@ -571,7 +580,7 @@ def cargar_documento_estruturado(ruta: str):
             "tipo": "odt", "documento": documento,
             "paragrafos": paragrafos, "textos_orixinais": textos_orixinais,
             "non_anonimizado": {"obxecto": obxectos} if obxectos else {},
-            **_celas_de_taboas_xiradas(texto, paragrafos, textos_orixinais, _cela_odt),
+            **_celas_de_taboas(texto, paragrafos, textos_orixinais, _cela_odt),
         }
 
     if sufixo == ".pdf":

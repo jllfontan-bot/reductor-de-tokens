@@ -378,6 +378,7 @@ class CelaXirada:
     tipo: str  # PERSOA, DOCUMENTO, MIXTA ou CABECEIRA
     persoa: int = 0  # número da persoa na táboa
     nome_completo: str | None = None
+    liña: int | None = None  # a liña da cela, se nela hai varias persoas (`celas_por_filas`)
 
 
 def _rotulo(valor: str | None) -> tuple | None:
@@ -426,6 +427,25 @@ def _e_columna_de_rotulos(rotulos: list, columna: int, filas: list) -> bool:
             and sum(bool(forma_de_nome(v)) for v in debaixo) < _PROPORCION_COLUMNA * max(len(debaixo), 1))
 
 
+_PARTES_DO_NOME = ("nome", "apelido1", "apelido2", "enteiro")
+
+
+def _e_outra_persoa(clases: set, clase: str) -> bool:
+    """O rótulo `clase` xa non é da persoa que ten os rótulos `clases`."""
+    return (clase in clases or (clase == "enteiro" and bool(clases & set(_PARTES_DO_NOME)))
+            or (clase in _PARTES_DO_NOME and "enteiro" in clases))
+
+
+def _nome_das_partes(partes: dict) -> str | None:
+    """"Manuel Ferrándiz Salcedo" de {"nome": ..., "apelido1": ...}; "Ferrándiz
+    Salcedo, Manuel" nunha soa cela ponse na orde natural, coma no resto do documento."""
+    nome = " ".join(" ".join(partes[k].split()) for k in _PARTES_DO_NOME if k in partes)
+    apelidos, coma, pia = nome.partition(",")
+    if coma and "," not in pia and apelidos.strip() and pia.strip():
+        nome = f"{pia.strip()} {apelidos.strip()}"
+    return nome or None
+
+
 def _fichas(rotulos: list, con_texto: set) -> list:
     """Parte os rótulos dunha columna en fichas: unha persoa nova (por columna
     de valores) cando se repite un rótulo ou tras un oco maior ca o normal."""
@@ -434,9 +454,7 @@ def _fichas(rotulos: list, con_texto: set) -> list:
     fichas, clases, anterior = [], set(), None
     for rotulo in rotulos:
         fila, _, clase, _ = rotulo
-        nomes = clases & {"nome", "apelido1", "apelido2", "enteiro"}
-        repetido = clase in clases or (clase == "enteiro" and nomes) or (
-            clase in ("nome", "apelido1", "apelido2") and "enteiro" in clases)
+        repetido = _e_outra_persoa(clases, clase)
         oco = anterior is not None and fila - anterior > normal and any(
             f not in con_texto for f in range(anterior + 1, fila))
         if not fichas or repetido or oco:
@@ -482,14 +500,108 @@ def celas_xiradas(filas: list) -> tuple:
                         numeros[d] = persoa
                         persoa += 1
                     if papel != DOCUMENTO:
-                        partes.setdefault(d, {})[clase] = " ".join(valor.split())
+                        partes.setdefault(d, {})[clase] = valor
             for fila, papel, clase, valores in ficha:
                 saida.append(CelaXirada(fila, columna, CABECEIRA))
                 for d in valores:
-                    nome = " ".join(partes[d][k] for k in ("nome", "apelido1", "apelido2", "enteiro")
-                                    if k in partes.get(d, {}))
-                    saida.append(CelaXirada(fila, d, papel, numeros[d], nome or None))
+                    saida.append(CelaXirada(fila, d, papel, numeros[d], _nome_das_partes(partes.get(d, {}))))
     return saida, ocupadas
+
+
+# -- táboas normais de Word e ODT -------------------------------------------------
+#
+# Fuga (24/12/2026): as táboas dos .docx/.odt ían ao NER coma prosa, unha cela
+# por liña, e en "Nombre | Apellidos | DNI" algún nome quedaba á vista. O papel
+# de cada columna decídeo `papeis_da_taboa` (coa mesma prudencia ca no .csv:
+# "Nombre" só non abonda) e aquí xúntanse as columnas de cada persoa.
+
+def _clase_polo_contido(valores: list) -> str:
+    formas = [forma for v in valores if (forma := forma_de_nome(v))]
+    enteiros = sum(forma == (True, True) and len(v.split()) >= 2 for v in valores if (forma := forma_de_nome(v)))
+    if not formas or enteiros * 2 >= len(formas):
+        return "enteiro"
+    return "nome" if sum(pia for pia, _ in formas) * 2 >= len(formas) else "apelido1"
+
+
+def _persoas_por_columnas(columnas: list) -> list:
+    """Parte [(columna, papel, clase)] nas columnas de cada persoa. Se hai menos
+    documentos ca persoas ("Interesado | Representante | DNI") non se sabe de
+    quen son: van á parte."""
+    persoas, clases = [], set()
+    for columna in columnas:
+        if not persoas or _e_outra_persoa(clases, columna[2]):
+            persoas.append([])
+            clases = set()
+        persoas[-1].append(columna)
+        clases.add(columna[2])
+    con_nome = [p for p in persoas if any(papel != DOCUMENTO for _, papel, _ in p)]
+    con_documento = [p for p in persoas if any(papel == DOCUMENTO for _, papel, _ in p)]
+    if len(con_nome) > 1 and len(con_documento) < len(con_nome):
+        soltos = [[c] for p in persoas for c in p if c[1] == DOCUMENTO]
+        persoas = [resto for p in persoas if (resto := [c for c in p if c[1] != DOCUMENTO])] + soltos
+    return persoas
+
+
+def _liñas_con_persoas(valor: str) -> list:
+    """As liñas dunha cela se cada unha é unha persoa distinta; se non, []."""
+    liñas = [l for l in valor.split("\n") if l.strip()]
+    if len(liñas) > 1 and all(len(l.split()) >= 2 and forma_de_nome(l) == (True, True) for l in liñas):
+        return liñas
+    return []
+
+
+def celas_por_filas(filas: list) -> list:
+    """[`CelaXirada`] dunha táboa normal (unha persoa por fila), sen texto
+    delimitado nin liñas de PDF: a dun .docx/.odt. `filas`: coma en
+    `celas_xiradas`; nunha cela, as liñas sepáranse con "\n"."""
+    filas = [(n, {c: v.strip() for c, v in celas.items() if v and v.strip()}) for n, celas in filas]
+    filas = [(n, celas) for n, celas in filas if celas]
+    # A cabeceira pode ir debaixo dun título ("Intervenientes") combinado.
+    comezo = next((i for i, (_, celas) in enumerate(filas[:_FILAS_CABECEIRA_MAXIMAS])
+                   if any(_rotulo(v) for v in celas.values())), 0)
+    filas = filas[comezo:]
+    if len(filas) < 2:
+        return []
+    ancho = 1 + max(c for _, celas in filas for c in celas)
+    papeis, primeira = papeis_da_taboa([[celas.get(c, "") for c in range(ancho)] for _, celas in filas])
+    cabeceira = filas[0][1] if primeira else {}
+    columnas = []
+    for c, papel in enumerate(papeis):
+        rotulo = _rotulo(cabeceira.get(c))
+        if papel is None and rotulo and rotulo[0] == MIXTA:
+            papel = MIXTA
+        if papel is None:
+            continue
+        clase = rotulo[1] if rotulo else "documento" if papel == DOCUMENTO else _clase_polo_contido(
+            [celas[c] for _, celas in filas[primeira:] if c in celas])
+        columnas.append((c, papel, clase))
+    persoas = _persoas_por_columnas(columnas)
+    saida, numero = [], 0
+    for n, celas in filas:
+        # A cabeceira, tamén repetida máis abaixo.
+        if cabeceira and all(cabeceira.get(c) == v for c, v in celas.items()):
+            saida += [CelaXirada(n, c, CABECEIRA) for c, _, _ in columnas if c in celas]
+            continue
+        # Un subtítulo dentro da táboa ("ADMITIDOS"), non unha persoa.
+        if len(celas) == 1 and ancho > 1 and not any(map(_parece_dato, celas.values())):
+            continue
+        for persoa in persoas:
+            presentes = [(c, papel, clase) for c, papel, clase in persoa if c in celas]
+            nomes = [(c, clase) for c, papel, clase in presentes if papel != DOCUMENTO]
+            liñas = _liñas_con_persoas(celas[nomes[0][0]]) if len(nomes) == 1 else []
+            if liñas:  # varias persoas na mesma cela, unha por liña, cos seus documentos se casan
+                for c, papel, _ in presentes:
+                    desta = [l for l in celas[c].split("\n") if l.strip()]
+                    casan = len(desta) == len(liñas)
+                    for i in range(len(desta)):
+                        saida.append(CelaXirada(n, c, papel, numero + i if casan else numero + len(liñas),
+                                                _nome_das_partes({"enteiro": liñas[i]}) if casan else None, i))
+                numero += len(liñas) + 1
+                continue
+            nome = _nome_das_partes({clase: celas[c] for c, clase in nomes})
+            saida += [CelaXirada(n, c, papel, numero, nome) for c, papel, _ in presentes]
+            numero += 1
+    return saida
 
 
 def _campos_con_posicion(texto: str, inicio: int, delimitador: str):

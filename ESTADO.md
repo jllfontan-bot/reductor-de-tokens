@@ -370,11 +370,15 @@ Plan (una sesión):
   (misma salida antes y después en los libros de prueba). Pruebas: `test_taboas_xiradas.py` (17).
 - **Límites:** en un `.md` o `.txt` con más texto alrededor, la tabla girada no se reconoce; tampoco en PDF sin líneas ni en escaneos.
   Ahí sigue dependiendo del detector de nombres.
-- **PENDIENTE, fuga sin corregir: tablas NORMALES de Word.** No pasan por la detección por columnas y algún nombre queda a la
-  vista sin aviso («Xoán | Carballeira Montoto»). También en el Anonimizador 1.2.3. ODT se lee igual, sin probar. Conviene
-  corregirlo antes de publicar la 1.5.1. Modelo: Opus · Esfuerzo: alto.
-- **PENDIENTE: llevar esto al Anonimizador** (el motor de `taboas_pdf`, `follas_anonimizadas`, `ner` y `resolution` era idéntico).
-- **Tests:** batería completa en el Mac tras el arreglo: 1.383, todos OK y ninguno omitido.
+- **Tablas NORMALES de Word y ODT: fuga también corregida** (mismo día). No pasaban por la detección por columnas: con «Nombre |
+  Apellidos | DNI» quedaban nombres a la vista sin aviso, y algún DNI con el código de otra persona. `taboas_pdf.celas_por_filas`:
+  busca la cabecera (también bajo un título), agrupa las columnas de cada persona y une nombre, apellidos y DNI. Admite dos
+  personas por fila, varias en una celda, tablas dentro de tablas, sin cabecera y subtítulos. «Nombre» a secas no basta: decide el
+  contenido (una tabla de productos o de municipios sale igual). 8 tablas de personas comparadas antes y después; 10 pruebas más.
+- **PENDIENTE: llevar esto al Anonimizador** (giradas y Word; el motor de `taboas_pdf`,
+  `follas_anonimizadas`, `ner` y `resolution` era idéntico). Allí hay que probar además la escritura del .docx/.odt y la revisión.
+- **Tests:** batería completa en el Mac tras los dos arreglos: 1.393, todos OK y ninguno omitido. Comprobado además que el motor
+  escribe bien el .docx y el .odt anonimizados (el Reductor no los escribe; el Anonimizador, sí).
 
 ### Propuesto, sin ejecutar
 - **Versión:** 1.5.1 (`VERSION`, `conversor.py`, `VERSION_NUM` del `.nsi`, «converted:» del manual en inglés, capturas de «Acerca de»).
@@ -391,6 +395,8 @@ Plan (una sesión):
     time; if it fails again, it does not save the .md for that document and shows a code. In a folder or a .zip, it stops after 3
     documents in a row with that failure and keeps what was already done. “Copy report” copies a technical summary with no file
     names or data: the program does not send it. It also no longer needs Visual C++ to be installed.”
+  - Añadir a las tres, al principio (falta redactar gl y en): «Corrección importante. En tablas de Word, y en tablas con los rótulos en
+    la primera columna, algún nombre podía quedar a la vista al anonimizar; ahora se detectan por filas y por columnas.»
 - **Pruebas en Windows** (Sonnet · medio): `.msix` de prueba en la VM, sin Visual C++ instalado: que arranca; convertir un escaneo y
   una captura; cambiar `tesseract.exe` por uno que falle y ver el aviso, la parada tras 3 y el informe; `reductor-peches.log`
   con «saída normal»; actualizar desde la 1.5.0; instalar y desinstalar el `.exe`.

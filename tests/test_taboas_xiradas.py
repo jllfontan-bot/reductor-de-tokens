@@ -255,6 +255,122 @@ class TestDocumentos(_Base):
                 self._comprobar(self.dir / nome)
 
 
+class TestTaboasNormaisDeWord(_Base):
+    """FUGA (24/12/2026): as táboas de Word e ODT ían ao NER coma prosa e en
+    "Nombre | Apellidos | DNI" quedaban nomes á vista, sen aviso."""
+
+    def docx(self, filas, antes: str = "", nome: str = "taboa.docx") -> str:
+        documento = docx.Document()
+        if antes:
+            documento.add_paragraph(antes)
+        taboa = documento.add_table(len(filas), len(filas[0]))
+        for i, fila in enumerate(filas):
+            for j, valor in enumerate(fila):
+                taboa.cell(i, j).text = valor
+        documento.save(self.dir / nome)
+        return self.converter(self.dir / nome)
+
+    def codigos_por_fila(self, texto: str) -> list:
+        filas = [re.findall(r"PERSOA_\d+", l) for l in texto.splitlines() if l.startswith("|")]
+        return [f for f in filas if f]
+
+    NORMAL = [["Nombre", "Apellidos", "DNI"], *([p[0], _apelidos(p), p[3]] for p in XENTE)]
+
+    def test_unha_persoa_por_fila(self):
+        texto = self.docx(self.NORMAL)
+        self.sen_fugas(texto)
+        self.assertIn("| Nombre | Apellidos | DNI |", texto)
+        filas = self.codigos_por_fila(texto)
+        self.assertEqual([len(f) for f in filas], [3] * 4)
+        self.assertEqual([len(set(f)) for f in filas], [1] * 4)
+        self.assertEqual(len({f[0] for f in filas}), 4)
+
+    def test_odt(self):
+        documento = OpenDocumentText()
+        taboa = Table(name="T")
+        for fila in self.NORMAL:
+            fila_odt = TableRow()
+            for valor in fila:
+                cela = TableCell()
+                cela.addElement(P(text=valor))
+                fila_odt.addElement(cela)
+            taboa.addElement(fila_odt)
+        documento.text.addElement(taboa)
+        documento.save(str(self.dir / "t.odt"))
+        texto = self.converter(self.dir / "t.odt")
+        self.sen_fugas(texto)
+        self.assertEqual([len(set(f)) for f in self.codigos_por_fila(texto)], [1] * 4)
+
+    def test_mesmo_codigo_na_prosa_e_na_taboa(self):
+        for nome, filas in (("a.docx", self.NORMAL),
+                            ("b.docx", [["Apellidos y nombre", "DNI"], *([f"{_apelidos(p)}, {p[0]}", p[3]] for p in XENTE)])):
+            with self.subTest(ficheiro=nome):
+                texto = self.docx(filas, f"Comparece don {_enteiro(XENTE[0])} ante el juzgado.", nome)
+                self.sen_fugas(texto)
+                prosa = re.search(r"Comparece don (PERSOA_\d+)", texto).group(1)
+                self.assertEqual(set(self.codigos_por_fila(texto)[0]), {prosa})
+
+    def test_titulo_enriba_e_columnas_separadas(self):
+        texto = self.docx([["INTERVINIENTES", "", ""], ["Nombre", "Edad", "Apellidos"],
+                           *([p[0], "40", _apelidos(p)] for p in XENTE)])
+        self.sen_fugas(texto)
+        self.assertEqual([len(set(f)) for f in self.codigos_por_fila(texto)], [1] * 4)
+        self.assertIn("INTERVINIENTES", texto)
+
+    def test_duas_persoas_por_fila(self):
+        a, b, c, d = XENTE
+        texto = self.docx([["Nombre y apellidos", "DNI", "Persona interesada", "NIF"],
+                           [_enteiro(a), a[3], _enteiro(b), b[3]], [_enteiro(c), c[3], _enteiro(d), d[3]]])
+        self.sen_fugas(texto)
+        for fila in self.codigos_por_fila(texto):
+            self.assertEqual((fila[0], fila[2]), (fila[1], fila[3]))
+            self.assertNotEqual(fila[0], fila[2])
+
+    def test_varias_persoas_nunha_cela(self):
+        a, b = XENTE[:2]
+        texto = self.docx([["Nombre y apellidos", "DNI"], [f"{_enteiro(a)}\n{_enteiro(b)}", f"{a[3]}\n{b[3]}"],
+                           [_enteiro(XENTE[2]), XENTE[2][3]]])
+        self.sen_fugas(texto, XENTE[:3])
+        codigos = self.codigos_por_fila(texto)[0]
+        self.assertEqual(codigos[:2], codigos[2:])
+        self.assertEqual(self.rexistro._estado["dni_indice"].keys(), {p[3] for p in XENTE[:3]})
+
+    def test_sen_cabeceira(self):
+        texto = self.docx(self.NORMAL[1:4])
+        self.sen_fugas(texto, XENTE[:3])
+        self.assertEqual([len(set(f)) for f in self.codigos_por_fila(texto)], [1] * 3)
+
+    def test_subtitulos_e_cabeceira_repetida_quedan(self):
+        cabeceira = ["Apellidos y nombre", "DNI"]
+        texto = self.docx([cabeceira, ["ADMITIDOS", ""], [f"{_apelidos(XENTE[0])}, {XENTE[0][0]}", XENTE[0][3]],
+                           cabeceira, ["EXCLUIDOS", ""], [f"{_apelidos(XENTE[3])}, {XENTE[3][0]}", XENTE[3][3]]])
+        self.sen_fugas(texto)
+        self.assertEqual(texto.count("| Apellidos y nombre | DNI |"), 2)
+        self.assertIn("ADMITIDOS", texto)
+        self.assertIn("EXCLUIDOS", texto)
+
+    def test_taboa_dentro_doutra(self):
+        documento = docx.Document()
+        fóra = documento.add_table(1, 2)
+        fóra.cell(0, 0).text = "Listaxe"
+        dentro = fóra.cell(0, 1).add_table(5, 3)
+        for i, fila in enumerate(self.NORMAL):
+            for j, valor in enumerate(fila):
+                dentro.cell(i, j).text = valor
+        documento.save(self.dir / "aniñada.docx")
+        self.sen_fugas(self.converter(self.dir / "aniñada.docx"))
+
+    def test_o_que_non_son_persoas_non_se_tapa(self):
+        for n, filas in enumerate((
+                [["Nombre", "Descripción", "Precio"], ["Mesa", "De roble", "300"], ["Silla", "De pino", "50"]],
+                [["Concello", "Provincia"], ["Santiago de Compostela", "A Coruña"], ["Lugo", "Lugo"], ["Vigo", "Pontevedra"]],
+                [["Hecho", "Prueba"], ["Contrato de arrendamiento", "Documento 1"], ["Impago de rentas", "Documento 2"]])):
+            with self.subTest(taboa=filas[0]):
+                texto = self.docx(filas, nome=f"{n}.docx")
+                for fila in filas:
+                    self.assertIn("| " + " | ".join(fila) + " |", texto)
+
+
 class TestTaboasNormaisSenCambios(unittest.TestCase):
     """O que NON é unha táboa xirada segue o camiño de sempre."""
 
