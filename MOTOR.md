@@ -146,6 +146,11 @@ anótase aquí o hash novo (a proba `test_contrato_rexistro` compárao).
   mira `ZipRexeitado` (importaría `pipeline`, e o modo sen anonimizar non pode cargar o NER). Revisado o mesmo día: entre a
   1.2.2 e a 1.2.3 non hai no outro repo ningunha outra corrección do motor.
 
+- `taboas_pdf.py`, `follas_anonimizadas.py`, `lectura.py`, `pdf_estrutura.py`, `ner.py`, `resolution.py`, `recognizers.py` e
+  `tests/test_taboas_xiradas.py` (novo) (24/12/2026): FUGA nas táboas xiradas (rótulos en columna, unha persoa por columna).
+  Feito AQUÍ: **falta pasalo ao Anonimizador**, que ten a mesma fuga (1.2.3). Antes do cambio, `taboas_pdf`, `follas_anonimizadas`,
+  `ner` e `resolution` eran idénticos aos seus.
+
 ## Cambios fóra do motor respecto ao commit de orixe
 
 - `arranque_conversor.py`: arranque propio; leva `NOME_CARTAFOL`, `raiz_instalacion`, `cartafol_documentos` e

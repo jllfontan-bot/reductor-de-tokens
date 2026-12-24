@@ -356,11 +356,25 @@ Plan (una sesión):
   columnas ocultas, comentarios, nombre de la hoja, 1.200 filas en dos hojas, 27 columnas, DNI numérico y dos tablas en una hoja.
   Actúa en todas las hojas y no quedó a la vista ningún nombre, apellido, DNI, teléfono, correo ni IBAN.
   - `.xlsm`, `.xls` y `.tsv` no se admiten: salen en «Sin convertir», no a medias.
-  - **Defecto encontrado (no es una fuga), sin corregir:** en una tabla traspuesta (los rótulos en la primera columna y una persona por
-    columna) varias personas reciben el mismo código y algún DNI va con el código de otra.
+  - **Tabla girada: SÍ era una fuga** (primero se anotó aquí, por error, que no lo era). Corregida: ver «Tablas giradas».
 - **Tests en el Mac:** batería completa (76 archivos en paralelo, con el Python 3.12 del `.venv` del Anonimizador): 1.366 tests, todos OK y
   ninguno omitido. Los 2 de `test_copia_md_sen_debuxos` que antes fallaban pasan en este entorno (no se ha buscado por qué).
   `test_ner.TestDocumentosMoiLongos` tarda sola unos 4,5 minutos: conviene lanzar `test_ner` por clases.
+
+### Tablas giradas (24/12/2026): fuga corregida
+- **Qué pasaba:** con los rótulos en la primera columna y una persona por columna (o fichas «Nombre | Manuel»), «Nombre» se tomaba por la
+  cabecera de su propia columna. Lo de la derecha quedaba sin proteger: nombres a la vista, sin aviso de posible fuga, o con el
+  código de otra persona. Afecta al Reductor 1.5.0 y al Anonimizador 1.2.3 publicados (comprobado con el motor de los dos).
+- **Arreglo:** `taboas_pdf.celas_xiradas`, para `.xlsx`, `.ods`, `.csv`, tablas de PDF con líneas, Word, ODT y tablas en `.txt`/`.md`. Cada
+  columna es una persona; el nombre repartido en filas se une y va al registro entero, con su DNI. Las tablas normales no cambian
+  (misma salida antes y después en los libros de prueba). Pruebas: `test_taboas_xiradas.py` (17).
+- **Límites:** en un `.md` o `.txt` con más texto alrededor, la tabla girada no se reconoce; tampoco en PDF sin líneas ni en escaneos.
+  Ahí sigue dependiendo del detector de nombres.
+- **PENDIENTE, fuga sin corregir: tablas NORMALES de Word.** No pasan por la detección por columnas y algún nombre queda a la
+  vista sin aviso («Xoán | Carballeira Montoto»). También en el Anonimizador 1.2.3. ODT se lee igual, sin probar. Conviene
+  corregirlo antes de publicar la 1.5.1. Modelo: Opus · Esfuerzo: alto.
+- **PENDIENTE: llevar esto al Anonimizador** (el motor de `taboas_pdf`, `follas_anonimizadas`, `ner` y `resolution` era idéntico).
+- **Tests:** batería completa en el Mac tras el arreglo: 1.383, todos OK y ninguno omitido.
 
 ### Propuesto, sin ejecutar
 - **Versión:** 1.5.1 (`VERSION`, `conversor.py`, `VERSION_NUM` del `.nsi`, «converted:» del manual en inglés, capturas de «Acerca de»).
