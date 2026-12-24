@@ -33,9 +33,9 @@ uno. Las fichas es-ES y gl-ES solo cambian en las novedades y en «Interfaz en i
    «José Luis López Fontán»; PFN `JosLuisLpezFontn.ConversordearchivosparaIA_90j83w49ny88e`.
 2. Las URL de abajo (repositorio propio) tienen que abrir y el código fuente de esta versión estar en `main`
    **antes** de distribuir el paquete o enviar la ficha (AGPL-3.0 §6, por PyMuPDF).
-3. Compilar el paquete con el workflow «Paquete MSIX (Microsoft Store)» (etiqueta `msix-v1.5.0`) y probar en
-   Windows la copia firmada de prueba, actualizando desde la 1.4.1 con un registro ya usado.
-4. Subir `Reductor-de-tokens-1.5.0.0-x64.msix` (artefacto `paquete-msix-store`).
+3. Compilar el paquete con el workflow «Paquete MSIX (Microsoft Store)» (etiqueta `msix-v1.5.1`) y probar en
+   Windows la copia firmada de prueba, actualizando desde la 1.5.0 con un registro ya usado.
+4. Subir `Reductor-de-tokens-1.5.1.0-x64.msix` (artefacto `paquete-msix-store`).
 
 ## Pricing and availability
 - Precio: **Gratis**. Sin compras dentro de la aplicación.
@@ -110,7 +110,10 @@ Interface in English, Spanish or Galician. Free software with a dual licence, at
 
 Developed with the help of Claude, Anthropic’s artificial intelligence. The program is not affiliated with Anthropic. Claude and Anthropic are trademarks of Anthropic, PBC.
 
-**What’s new in this version (version 1.5.0):**
+**What’s new in this version (version 1.5.1):**
+Important fix when anonymizing. In Word and ODT tables, and in tables with the labels in the first column and one person per column, some names could be left visible or be given another person’s code; now each person’s first name, surnames and ID number are kept together, whether they are in rows or in columns. If you anonymized documents with tables like these, convert them again and check them. Also, more stable reading of images, scans and screenshots: if the image reader (Tesseract) fails, the program tries a second time; if it fails again, it does not save the .md for that document and shows a code. In a folder or a .zip, it stops after 3 documents in a row with that failure and keeps what was already done. “Copy report” copies a technical summary with no file names or data: the program does not send it. Always check the result: no automatic detection finds everything.
+
+**What was new in version 1.5.0:**
 Reductor de tokens is now available in English: the interface, the user manual and the installer. If you already use the app in Spanish or Galician, it stays in your language. On a new installation it follows the Windows language: Spanish or Galician if Windows uses one of them, English otherwise; you can change it at any time at the top of the window. Converting to Markdown and the token savings work with documents in any language, but anonymization only detects personal data in documents in Spanish and Galician. Text recognition (OCR) now also reads English, and English page counters such as “Page 3 of 10” are removed. Always check the result: no automatic detection finds everything.
 
 **Product features** (hasta 20, una por línea):
@@ -216,6 +219,9 @@ Interface in English, Spanish or Galician. Free software with a dual licence, at
 
 Developed with the help of Claude, Anthropic’s artificial intelligence. The program is not affiliated with Anthropic. Claude and Anthropic are trademarks of Anthropic, PBC.
 
+**Novedades de la versión 1.5.1:**
+Corrección importante al anonimizar. En las tablas de Word y ODT, y en las tablas con los rótulos en la primera columna y una persona en cada columna, algún nombre podía quedar a la vista o llevar el código de otra persona; ahora se une el nombre, los apellidos y el DNI de cada persona, estén en filas o en columnas. Si anonimizaste documentos con tablas así, vuelve a convertirlos y revísalos. Además, más estabilidad al leer imágenes, escaneos y capturas: si el lector de imágenes (Tesseract) falla, el programa lo intenta una segunda vez; si vuelve a fallar, no guarda el .md de ese documento y lo avisa con un código. En una carpeta o un .zip, se para tras 3 documentos seguidos con ese fallo y conserva lo que ya estaba hecho. «Copiar informe» copia un resumen técnico sin nombres de archivo ni datos: el programa no lo envía. Revisa siempre el resultado: ninguna detección automática lo encuentra todo.
+
 **Novedades de la versión 1.5.0:**
 Ahora también en inglés: la pantalla, el manual de uso y el instalador. Si usas la app en castellano o gallego, no cambia nada: sigue en tu idioma. Si la instalas de nuevo con Windows en otro idioma, se abre en inglés, y puedes cambiar el idioma cuando quieras en la parte de arriba de la ventana. Anonimizar sigue siendo solo para documentos en castellano y gallego. El reconocimiento de texto (OCR) lee ahora también el inglés. Revisa siempre el resultado: ninguna detección automática lo encuentra todo.
 
@@ -296,6 +302,9 @@ Non hai contas, nin publicidade, nin analítica. O programa non se conecta a int
 Interface en inglés, castelán ou galego. Software libre con dobre licenza, á túa escolla: EUPL v1.2 ou AGPL-3.0, co código fonte publicado. Distribúese sen garantía: revisa sempre o resultado antes de usalo.
 
 Desenvolvido coa axuda de Claude, a intelixencia artificial de Anthropic. O programa non está afiliado a Anthropic. Claude e Anthropic son marcas de Anthropic, PBC.
+
+**Novidades da versión 1.5.1:**
+Corrección importante ao anonimizar. Nas táboas de Word e ODT, e nas táboas cos rótulos na primeira columna e unha persoa en cada columna, algún nome podía quedar á vista ou levar o código doutra persoa; agora únense o nome, os apelidos e o DNI de cada persoa, estean en filas ou en columnas. Se anonimizaches documentos con táboas así, volve convertelos e revísaos. Ademais, máis estabilidade ao ler imaxes, escaneos e capturas: se o lector de imaxes (Tesseract) falla, o programa téntao unha segunda vez; se volve fallar, non garda o .md dese documento e avísao cun código. Nun cartafol ou nun .zip, para tras 3 documentos seguidos con ese fallo e conserva o que xa estaba feito. «Copiar informe» copia un resumo técnico sen nomes de ficheiro nin datos: o programa non o envía. Revisa sempre o resultado: ningunha detección automática o atopa todo.
 
 **Novidades da versión 1.5.0:**
 Agora tamén en inglés: a pantalla, o manual de uso e o instalador. Se usas a app en galego ou castelán, non cambia nada: segue no teu idioma. Se a instalas de novo con Windows noutro idioma, ábrese en inglés, e podes cambiar o idioma cando queiras na parte de arriba da xanela. Anonimizar segue sendo só para documentos en galego e castelán. O recoñecemento de texto (OCR) le agora tamén o inglés. Revisa sempre o resultado: ningunha detección automática o atopa todo.

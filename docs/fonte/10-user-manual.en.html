@@ -74,7 +74,7 @@
 source: sentencia.pdf
 pages: 3
 anonymized: no
-converted: 2026-12-13, Reductor de tokens 1.5.0
+converted: 2026-12-13, Reductor de tokens 1.5.1
 ---
 
 &lt;!-- headers and footers --&gt;
@@ -111,7 +111,7 @@ Juzgado de Primera Instancia. Notificación. Por medio de la presente se comunic
 source: declaracion.docx
 anonymized: yes
 reviewed: yes
-converted: 2026-12-13, Reductor de tokens 1.5.0
+converted: 2026-12-13, Reductor de tokens 1.5.1
 ---
 
 Declaración de PERSONA_000001
@@ -156,6 +156,7 @@ PERSONA_000001, con DNI PERSONA_000001 y teléfono [TELÉFONO], vecina de Lugo, 
     <tr><td>What happens if I convert the same document twice?</td><td>The previous <code>.md</code> is overwritten. When anonymizing, the same person gets the same code.</td></tr>
     <tr><td>Does the program read the .md files it has already produced?</td><td>No: <code>.md</code> files from other conversions and documents that are already anonymized (<code>.anonimizado</code>) are left out, listed as “result of an earlier conversion or anonymization”.</td></tr>
     <tr><td>Are email attachments converted?</td><td>No: the email’s <code>.md</code> lists the attachments with their name and size, and a warning reminds you to save them and convert them separately.</td></tr>
+    <tr><td>The program says an image could not be read. What should I do?</td><td>The image reader (Tesseract) failed twice on that document. Its <code>.md</code> is not saved, so that incomplete text does not pass as complete. Try again; if it keeps happening, close other programs or restart the computer. After 3 documents in a row with that failure, the conversion stops and keeps what was already done. “Copy report” copies a technical summary with no file names or data, in case you want to ask for help: the program does not send it.</td></tr>
     <tr><td>Can I change the language?</td><td>Yes, with the “English | Galego | Español” buttons at the top right. The choice is remembered when you close the program, and it also changes the labels in the header of the .md files. The first time, the program uses the language of your system if it is Spanish or Galician, and English otherwise.</td></tr>
     <tr><td>The program says the register was saved by a newer version. What should I do?</td><td>Update the program from the Microsoft Store. This happens if the other application that shares the register is a newer version and saved it in a format this version does not know: to avoid damaging it, this version does not open it (it neither reads nor changes it) and the register is left intact. In the meantime you can convert without anonymizing.</td></tr>
   </tbody>
