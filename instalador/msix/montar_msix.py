@@ -33,6 +33,8 @@ _ICONAS = ("Square44x44Logo.png", "Square150x150Logo.png", "StoreLogo.png", "Wid
 _SEN_EMPAQUETAR = {"Iniciar-Conversor.vbs", "default-docx-template"}
 # Nomes que usa o propio formato do paquete (OPC/MSIX)
 _NOMES_DO_PAQUETE = {"[content_types].xml", "appxblockmap.xml", "appxsignature.p7x", "appxmetadata"}
+# Van canda python.exe (`crear-paquetes.sh`): o Python portátil non trae a primeira.
+_DLL_VISUAL_C = ("msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll")
 # relativo a runtime\python\Lib\site-packages
 _PTH = "..\\..\\..\\..\\anonimizador-xuridico\\src\n"
 
@@ -79,6 +81,9 @@ def main() -> None:
     staging, destino = Path(sys.argv[1]), Path(sys.argv[2])
     if not (staging / "runtime" / "python" / "pythonw.exe").is_file():
         raise SystemExit(f"{staging} non parece o árbore de Windows (falta runtime/python/pythonw.exe)")
+    for dll in _DLL_VISUAL_C:
+        if not (staging / "runtime" / "python" / dll).is_file():
+            raise SystemExit(f"Falta runtime/python/{dll}: sen o Visual C++ instalado, o programa non arrincaría")
     shutil.rmtree(destino, ignore_errors=True)
     shutil.copytree(staging, destino, ignore=lambda d, nomes: [n for n in nomes if n in _SEN_EMPAQUETAR])
     (destino / "runtime" / "python" / "Lib" / "site-packages" / "anonimizador.pth").write_text(_PTH, encoding="ascii")

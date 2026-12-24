@@ -22,6 +22,8 @@ class TestMontarMsix(unittest.TestCase):
         self.staging = Path(self._tmp.name) / "staging-windows"
         (self.staging / "runtime" / "python" / "Lib" / "site-packages").mkdir(parents=True)
         (self.staging / "runtime" / "python" / "pythonw.exe").write_bytes(b"MZ")
+        for dll in ("msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll"):
+            (self.staging / "runtime" / "python" / dll).write_bytes(b"MZ")
         (self.staging / "anonimizador-xuridico").mkdir()
         (self.staging / "Iniciar-Conversor.vbs").write_text("lanzador clasico", encoding="utf-8")
         self.destino = Path(self._tmp.name) / "msix"
@@ -56,6 +58,13 @@ class TestMontarMsix(unittest.TestCase):
         self.assertFalse((self.destino / "Iniciar-Conversor.vbs").exists())
         pth = self.destino / "runtime" / "python" / "Lib" / "site-packages" / "anonimizador.pth"
         self.assertEqual(pth.read_text(encoding="ascii").strip(), "..\\..\\..\\..\\anonimizador-xuridico\\src")
+
+    def test_sen_a_dll_de_visual_c_non_se_monta(self):
+        (self.staging / "runtime" / "python" / "msvcp140.dll").unlink()
+        resultado = self.montar()
+        self.assertNotEqual(resultado.returncode, 0)
+        self.assertIn("msvcp140.dll", resultado.stderr)
+        self.assertFalse(self.destino.exists())
 
     def test_xa_non_se_escolle_aplicacion(self):
         self.assertNotEqual(self.montar("anonimizador").returncode, 0)
