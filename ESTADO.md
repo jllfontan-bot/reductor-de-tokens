@@ -393,16 +393,30 @@ Plan (una sesión):
 - **Mac:** Reductor 1.398, todas bien. Anonimizador 1.578, todas bien (1 omitida, la de siempre).
 - **Ubuntu 24.04** (máquina de pruebas) y **Windows 11** (Lenovo, sin instalar, con el Python y el Tesseract del paquete MSIX): batería completa
   con el motor de `c3a2bc6` y, tras el arreglo del giro, otra vez las pruebas de PDF. Ubuntu: solo falla `test_comparar_tapados` (Anonimizador),
-  porque allí no hay git; se omiten las 15 que necesitan el corpus. Windows: quedan 6 pruebas del Reductor y 10 del Anonimizador que fallan por cómo
-  están escritas (rutas con `/`, saltos de línea, git, archivo en uso o un cuadro de diálogo que espera un clic), no por el programa.
+  porque allí no hay git; se omiten las 15 que necesitan el corpus.
+- **Pruebas adaptadas a Windows** (`7662a64`; Anonimizador, su rama): ya no falla ninguna de las 6 del Reductor ni de las 10 del Anonimizador que
+  tropezaban con Windows (rutas, saltos de línea, git, archivo en uso, cuadro de diálogo). `test_lector_caido` se omitía entero allí: ahora corre,
+  con un `tesseract.cmd` que sale con `0xC00000FD`. Batería completa en el
+  Lenovo: 1.398 del Reductor y 1.578 del Anonimizador, sin ningún fallo; 17 y 18 omitidas (15 por el corpus, que en el Mac sí pasan).
 - **`TestDocumentosMoiLongos` en Windows:** pasa, pero tarda 24 minutos (6 en el Mac): es un texto de 1,3 millones de letras.
 - **Windows, con documentos inventados:** 6 documentos por programa sin ningún dato a la vista; con un lector de imágenes que falla siempre
   se para tras 3 documentos, conserva lo hecho y da el informe; la ventana real muestra «Conversión parada».
 
+### Instalación real en Windows (24/12/2026, con permiso del usuario)
+- Máquina de Parallels (Windows 11 ARM, que ejecuta los programas x64 por emulación), con Documentos desviado y vuelta después a su estado anterior.
+  Reductor 1.5.1 y Anonimizador 1.2.4, montados en el Mac; el `.exe`, con la opción de prueba (sin comprimir); el `.msix`, firmado con certificado de prueba.
+- **`.exe`:** actualiza desde 1.4.2 / 1.2.2 con el programa abierto (lo cierra), abre, cierra sin procesos sueltos y se desinstala entero.
+- **`.msix`:** actualiza desde el 1.4.0 de prueba (Reductor) y desde la 1.2.2 de la Store (Anonimizador), abre y se desinstala.
+- El registro cifrado se conserva al actualizar y al desinstalar, y la misma persona mantiene su código.
+- **Sin Visual C++** (sus bibliotecas apartadas de Windows): los cuatro abren y leen imágenes, con las suyas propias.
+- En cada caso, 7 documentos inventados (tablas de Word y Excel normales y giradas, un escaneo derecho y otro del revés): ningún dato a la vista.
+- **Sin probar:** instalarlos en un PC x64 (allí solo se han ejecutado sin instalar), actualizar el Reductor desde la 1.5.0 exacta, y el
+  instalador comprimido que se publicaría. En el Lenovo y el MSI no se instaló nada: tienen las copias del usuario, y el MSI bloquea lo que no está firmado.
+
 ### Pendiente (decide el usuario)
 - **Versión 1.5.1: ya preparada en esta rama** (`5ef5e68`): números de versión, novedades en es/gl/en
   (`docs/store/ficha-store-conversor.md`), manuales y capturas. Falta el sí del usuario para subir, etiquetar `msix-v1.5.1` y enviarla.
-- **Falta probar en Windows:** instalar el `.msix` y el `.exe`, actualizar desde la 1.5.0, desinstalar, y un Windows sin Visual C++.
-- **Falta probar con documentos reales del usuario**, por si se tapa de más.
+- **Sin probar con documentos reales** (el usuario no tiene; decidido el 24/12): puede tapar de más en algún caso.
+- **Orden propuesto:** primero el Anonimizador 1.2.4 (la 1.2.3 publicada deja sin tapar escaneos e imágenes girados). Sigue el 25/12, con un sí por paso.
 - **Al publicar:** poner la fecha en la política de privacidad (tres idiomas; el texto ya está cambiado, la fecha sigue en 13/12/2026).
 - **No presentar el arreglo como solución demostrada** hasta comparar los cierres en Partner Center (hacia el 07/01/2027).
