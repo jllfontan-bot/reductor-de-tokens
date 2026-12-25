@@ -62,7 +62,7 @@ Corrección importante. En PDF escaneados e en fotos ou imaxes de documentos, un
 
 **Da versión 1.2.3:** Máis estabilidade ao ler imaxes, escaneos e capturas. Se o lector de imaxes (Tesseract) falla, o programa téntao unha segunda vez; se volve fallar, non garda o resultado dese ficheiro e avísao cun código, para non arriscar que quede algo sen tapar. Nun cartafol ou nun .zip, para tras 3 documentos seguidos con ese fallo, no canto de repetilo en todos os demais; os ficheiros xa feitos consérvanse, pero un .zip a medias non se crea. Cando algo falla, o botón «Copiar informe» copia un resumo técnico sen nomes de ficheiro nin datos dos documentos: o programa non o envía, mándalo ti se queres axuda. Ademais, o programa leva dentro un compoñente de Visual C++ que antes tomaba de Windows. Revisa sempre o resultado: ningunha detección automática o atopa todo.
 
-Paquete MSIX 1.2.4.0, publicado en la Microsoft Store el DD/MM/2026: https://apps.microsoft.com/detail/9PK1J429MNN5. Con Smart App Control activado, usa la versión de la Store.
+Paquete MSIX 1.2.4.0, publicado en la Microsoft Store el 25/12/2026: https://apps.microsoft.com/detail/9PK1J429MNN5. Con Smart App Control activado, usa la versión de la Store.
 
 Doble licencia EUPL-1.2 o AGPL-3.0. Se distribuye sin garantía.
 ~~~
