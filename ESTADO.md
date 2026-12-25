@@ -431,6 +431,7 @@ Plan (una sesión):
 - **Sin probar con documentos reales** (el usuario no tiene; decidido el 24/12): puede tapar de más en algún caso.
 - **Anonimizador 1.2.4:** publicado el 25/12/2026 en la Store (envío 10 de su ficha), GitHub y Joinup.
 - **Política de privacidad:** fecha puesta, 25/12/2026, en los tres idiomas.
-- **Nombres de las pruebas** tomados de boletines oficiales: cambiados por inventados (25/12/2026), también en los commits sin subir.
+- **Nombres de las pruebas** tomados de boletines oficiales: cambiados por inventados (25/12/2026), tras cruzarlos con los 1.770 boletines del corpus.
+  Los más antiguos siguen en el historial de Git y en los comentarios de los paquetes ya publicados.
 - **Límite visto el 25/12:** en una celda «Titular» partida en líneas, un apellido solo en la última línea que no esté en la lista del INE («Teixo») queda a la vista.
 - **No presentar el arreglo como solución demostrada** hasta comparar los cierres en Partner Center (hacia el 07/01/2027).
