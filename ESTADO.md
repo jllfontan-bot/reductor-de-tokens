@@ -415,7 +415,7 @@ Plan (una sesión):
 
 ### Pendiente (decide el usuario)
 - **Versión 1.5.1: ya preparada en esta rama** (`5ef5e68`): números de versión, novedades en es/gl/en
-  (`docs/store/ficha-store-conversor.md`), manuales y capturas. Falta el sí del usuario para subir, etiquetar `msix-v1.5.1` y enviarla.
+  (`docs/store/ficha-store-conversor.md`), manuales y capturas. Subida a `main` el 25/12/2026, con el sí del usuario. Falta su sí para etiquetar `msix-v1.5.1`, probar el paquete y enviarla.
 - **Sin probar con documentos reales** (el usuario no tiene; decidido el 24/12): puede tapar de más en algún caso.
 - **Orden propuesto:** primero el Anonimizador 1.2.4 (la 1.2.3 publicada deja sin tapar escaneos e imágenes girados). Sigue el 25/12, con un sí por paso.
 - **Política de privacidad:** fecha puesta, 25/12/2026, en los tres idiomas.
