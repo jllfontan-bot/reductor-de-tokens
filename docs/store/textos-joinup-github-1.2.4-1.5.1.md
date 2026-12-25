@@ -1,7 +1,6 @@
 # Textos para Joinup y GitHub: Anonimizador 1.2.4 y Reductor 1.5.1
 
 Preparados el 25/12/2026 y aprobados por José Luis el mismo día. **Anonimizador 1.2.4: publicado en GitHub y Joinup el 25/12/2026. Reductor 1.5.1: sin publicar.** Publicar cada uno solo cuando su versión esté en la Microsoft Store y con el sí de José Luis.
-Antes, cambiar `DD/MM/2026` por el día en que salga en la Store.
 
 # 1. Joinup
 
@@ -90,7 +89,7 @@ Corrección importante ao anonimizar. Nas táboas de Word e ODT, e nas táboas c
 
 **Da versión 1.5.0:** Agora tamén en inglés: a pantalla, o manual de uso e o instalador. Se usas a app en galego ou castelán, non cambia nada: segue no teu idioma. Se a instalas de novo con Windows noutro idioma, ábrese en inglés, e podes cambiar o idioma cando queiras na parte de arriba da xanela. Anonimizar segue sendo só para documentos en galego e castelán. O recoñecemento de texto (OCR) le agora tamén o inglés. Revisa sempre o resultado: ningunha detección automática o atopa todo.
 
-Paquete MSIX 1.5.1.0, publicado en la Microsoft Store el DD/MM/2026: https://apps.microsoft.com/detail/9NMM4DRL6FCC. Con Smart App Control activado, usa la versión de la Store.
+Paquete MSIX 1.5.1.0, publicado en la Microsoft Store el 25/12/2026: https://apps.microsoft.com/detail/9NMM4DRL6FCC. Con Smart App Control activado, usa la versión de la Store.
 
 Doble licencia EUPL-1.2 o AGPL-3.0. Se distribuye sin garantía.
 ~~~
