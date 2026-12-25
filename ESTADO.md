@@ -414,16 +414,20 @@ Plan (una sesión):
   instalador comprimido que se publicaría. En el Lenovo y el MSI no se instaló nada: tienen las copias del usuario, y el MSI bloquea lo que no está firmado.
 
 ### Pendiente (decide el usuario)
-- **Versión 1.5.1: ya preparada en esta rama** (`5ef5e68`): números de versión, novedades en es/gl/en
+- **Versión 1.5.1: preparada** (`5ef5e68`): números de versión, novedades en es/gl/en
   (`docs/store/ficha-store-conversor.md`), manuales y capturas. Subida a `main` el 25/12/2026, con el sí del usuario. Etiqueta `msix-v1.5.1` en `46c7056`.
 - **Paquete `1.5.1.0` de GitHub** (ejecución `51754150375`), en `~/Documents/anonimizador-xuridico/msix-20261225-reductor-1.5.1/`; el de la
   Store, SHA-256 `08d82218…`. Código idéntico al de la etiqueta. **Instalado en la máquina virtual el 25/12** (con el sí del usuario; se
   volvió a la instantánea) encima de la 1.4.2 y, aparte, de la 1.5.0: abre, cierra, conserva registro y códigos, y no deja datos a la vista en 10 documentos
   inventados, también girados.
   **Actualización desde la 1.5.0 real de la Store:** probada igual, mismo resultado.
-- **Falta** el sí del usuario para enviarla a la Store.
+- **Enviada a certificación el 25/12/2026 (envío 9), con el sí del usuario:** `Reductor-de-tokens-1.5.1.0-x64.msix`, para todos los usuarios; se
+  publica sola al aprobarse. Novedades en-US, es-ES y gl-ES iguales a las del repo; del borrador se quitaron la 1.5.0 y una 1.4.0 antigua.
+  El resto de la ficha, precio, propiedades y opciones, sin cambios.
+- **Siguiente:** comprobar que se publicó; después, si el usuario quiere, Joinup y publicación en GitHub (la última es la 1.4.2), y probar
+  en un PC x64 con el programa instalado. Hacia el 07/01/2027, comparar los cierres en Partner Center. Modelo: Sonnet · Esfuerzo: medio.
 - **Sin probar con documentos reales** (el usuario no tiene; decidido el 24/12): puede tapar de más en algún caso.
-- **Orden propuesto:** primero el Anonimizador 1.2.4 (la 1.2.3 publicada deja sin tapar escaneos e imágenes girados). Sigue el 25/12, con un sí por paso.
+- **Anonimizador 1.2.4:** enviado a certificación el 25/12/2026 (envío 10 de su ficha).
 - **Política de privacidad:** fecha puesta, 25/12/2026, en los tres idiomas.
 - **Nombres de las pruebas** tomados de boletines oficiales: cambiados por inventados (25/12/2026), también en los commits sin subir.
 - **Límite visto el 25/12:** en una celda «Titular» partida en líneas, un apellido solo en la última línea que no esté en la lista del INE («Teixo») queda a la vista.
