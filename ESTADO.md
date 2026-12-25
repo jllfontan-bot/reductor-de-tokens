@@ -317,9 +317,8 @@ manual y con una traducción de cortesía de los textos legales.
   como está (ahí se puede escribir cualquier texto); en inglés lleva un teléfono. No hay cambio pendiente.
 - **Ficha que muestra la Store en Reino Unido, Francia y Alemania: cerrado (24/12/2026).** La 1.5.0 está publicada (apps.microsoft.com
   da como última actualización el 14/12/2026). `hl=fr-FR`, `hl=de-DE` y `hl=en-GB` enseñan ya la ficha en inglés; `hl=es-ES`, la castellana.
-- **JOINUP:** nota lista en el pendrive (`…/continuar-20261204/documentos/reductor-ingles/TEXTOS-JOINUP.md`, ya con la etiqueta
-  `msix-v1.5.0` y el enlace de la Store). La publica el usuario, tras publicarse la 1.5.0 en la Store. Anotar aquí la fecha.
-- **Publicación en GitHub:** la última es la 1.4.2; no hay ninguna de la 1.5.0 (visto el 24/12/2026). Decide el usuario.
+- **JOINUP:** cerrado (25/12/2026). La nota de la 1.5.0 no se publicó; lo del inglés va en la de la 1.5.1.
+- **Publicación en GitHub:** cerrado (25/12/2026) con la de la 1.5.1, que incluye lo de la 1.5.0.
 
 ## Caídas del lector de imágenes (rama `claude/lector-imaxes-caidas-7694cd`, 24/12/2026)
 
@@ -425,9 +424,10 @@ Plan (una sesión):
   publica sola al aprobarse. Novedades en-US, es-ES y gl-ES iguales a las del repo; del borrador se quitaron la 1.5.0 y una 1.4.0 antigua.
   El resto de la ficha, precio, propiedades y opciones, sin cambios.
 - **Publicada en la Microsoft Store el 25/12/2026** (correo de Partner Center y ficha pública).
-- **Siguiente:** con el sí del usuario, Joinup y publicación en GitHub (la última es la 1.4.2 en los dos sitios;
-  textos aprobados en `docs/store/textos-joinup-github-1.2.4-1.5.1.md`), y probar
-  en un PC x64 con el programa instalado. Hacia el 07/01/2027, comparar los cierres en Partner Center. Modelo: Sonnet · Esfuerzo: medio.
+- **Publicada en GitHub** (`msix-v1.5.1`, «Latest», con los tres manuales) **y en Joinup** (…/ai-tools/solution/reductor-de-tokens/release/151,
+  «Latest release») el 25/12/2026, con el sí del usuario. Textos en `docs/store/textos-joinup-github-1.2.4-1.5.1.md`.
+- **Siguiente:** hacia el 07/01/2027, comparar los cierres en Partner Center. Opcional: probar en un PC x64 con el programa instalado.
+  Modelo: Sonnet · Esfuerzo: medio.
 - **Sin probar con documentos reales** (el usuario no tiene; decidido el 24/12): puede tapar de más en algún caso.
 - **Anonimizador 1.2.4:** publicado el 25/12/2026 en la Store (envío 10 de su ficha), GitHub y Joinup.
 - **Política de privacidad:** fecha puesta, 25/12/2026, en los tres idiomas.
