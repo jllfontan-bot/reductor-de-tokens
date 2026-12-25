@@ -1,6 +1,6 @@
 # Textos para Joinup y GitHub: Anonimizador 1.2.4 y Reductor 1.5.1
 
-Preparados el 25/12/2026 y aprobados por José Luis el mismo día. **Nada publicado.** Publicar cada uno solo cuando su versión esté en la Microsoft Store y con el sí de José Luis.
+Preparados el 25/12/2026 y aprobados por José Luis el mismo día. **Anonimizador 1.2.4: publicado en GitHub y Joinup el 25/12/2026. Reductor 1.5.1: sin publicar.** Publicar cada uno solo cuando su versión esté en la Microsoft Store y con el sí de José Luis.
 Antes, cambiar `DD/MM/2026` por el día en que salga en la Store.
 
 # 1. Joinup

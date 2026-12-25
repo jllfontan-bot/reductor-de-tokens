@@ -428,7 +428,7 @@ Plan (una sesión):
   textos aprobados en `docs/store/textos-joinup-github-1.2.4-1.5.1.md`), y probar
   en un PC x64 con el programa instalado. Hacia el 07/01/2027, comparar los cierres en Partner Center. Modelo: Sonnet · Esfuerzo: medio.
 - **Sin probar con documentos reales** (el usuario no tiene; decidido el 24/12): puede tapar de más en algún caso.
-- **Anonimizador 1.2.4:** publicado en la Store el 25/12/2026 (envío 10 de su ficha).
+- **Anonimizador 1.2.4:** publicado el 25/12/2026 en la Store (envío 10 de su ficha), GitHub y Joinup.
 - **Política de privacidad:** fecha puesta, 25/12/2026, en los tres idiomas.
 - **Nombres de las pruebas** tomados de boletines oficiales: cambiados por inventados (25/12/2026), también en los commits sin subir.
 - **Límite visto el 25/12:** en una celda «Titular» partida en líneas, un apellido solo en la última línea que no esté en la lista del INE («Teixo») queda a la vista.
