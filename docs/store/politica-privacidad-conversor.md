@@ -6,7 +6,7 @@
 
 *Este texto se aplica desde la versión 1.4.0. El de las versiones anteriores sigue en https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/politica-privacidad-conversor.md.*
 
-**Última actualización:** 13 de diciembre de 2026
+**Última actualización:** 25 de diciembre de 2026
 **Desarrollador:** José Luis López Fontán (desarrollador particular). Aplicación gratuita y de código abierto (EUPL-1.2 o AGPL-3.0), sin ánimo de lucro.
 **Contacto:** jllfontan@gmail.com
 
@@ -71,7 +71,7 @@ Cualquier cambio de esta política se publicará en esta misma dirección, con s
 
 *Este texto aplícase desde a versión 1.4.0. O das versións anteriores segue en https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/politica-privacidad-conversor.md.*
 
-**Última actualización:** 13 de decembro de 2026
+**Última actualización:** 25 de decembro de 2026
 **Desenvolvedor:** José Luis López Fontán (desenvolvedor particular). Aplicación gratuíta e de código aberto (EUPL-1.2 ou AGPL-3.0), sen ánimo de lucro.
 **Contacto:** jllfontan@gmail.com
 
@@ -138,7 +138,7 @@ Calquera cambio desta política publicarase neste mesmo enderezo, coa súa data.
 
 *This text applies from version 1.4.0 onwards. The text for earlier versions remains at https://github.com/jllfontan-bot/anonimizador-juridico/blob/main/docs/store/politica-privacidad-conversor.md.*
 
-**Last updated:** 13 December 2026
+**Last updated:** 25 December 2026
 **Developer:** José Luis López Fontán (individual developer). Free, open-source application (EUPL-1.2 or AGPL-3.0), not for profit.
 **Contact:** jllfontan@gmail.com
 

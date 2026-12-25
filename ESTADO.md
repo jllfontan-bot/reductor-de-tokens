@@ -377,11 +377,11 @@ Plan (una sesión):
   contenido (una tabla de productos o de municipios sale igual). 8 tablas de personas comparadas antes y después; 10 pruebas más.
 - **Medido con 221 tablas reales** del BOE y del DOG, pasadas a Word (10.939 celdas): en 455 se tapa más o igual que antes (nombres
   que quedaban a la vista) y en 159 menos (casi todas, provincias que se tomaban por personas). De ahí salieron más correcciones:
-  «EL HADRI BENSALEM, SALMINA» (nome inventado) perdía los apellidos por parecer un cargo; el apellido en la línea siguiente de una celda «Titular»;
+  un nombre como «EL HADRI BENSALEM, SALMINA» (inventado) perdía los apellidos por parecer un cargo; el apellido en la línea siguiente de una celda «Titular»;
   y ya no se tapan cofradías, cooperativas, ríos, «Si», «Descoñecida» ni los rótulos de un formulario en blanco. 4 pruebas más (31).
 - **Llevado al Anonimizador:** rama local `fugas-taboas` de su repositorio (sin subir), con pruebas del documento entregado.
 
-### Escaneos girados o del revés (24/12/2026): fuga corregida (`fafec9d`)
+### Escaneos girados o del revés (24/12/2026): fuga corregida (`e176330`)
 - **Cómo salió:** `test_escaneo_xirado_sen_rotate` fallaba en Windows con el paquete del Reductor. **Qué pasaba:** solo se probaba a enderezar
   la página si se leían menos de 12 letras fiables, y una página del revés da 13-20 entre basura (cientos si tiene mucho texto).
   En el Anonimizador 1.2.3 publicado el PDF salía **sin tapar**; en el Reductor, el `.md` sale con texto sin sentido.
@@ -389,12 +389,12 @@ Plan (una sesión):
   giradas 90, 180 y 270 grados: antes se daban por buenas sin enderezar 39 de 42; ahora se leen las 42 igual que derechas. Una página
   girada tarda unas 3 veces más. Las derechas normales, igual que antes.
 
-### Pruebas finales (24/12/2026, código de `fafec9d`)
+### Pruebas finales (24/12/2026, código de `e176330`)
 - **Mac:** Reductor 1.398, todas bien. Anonimizador 1.578, todas bien (1 omitida, la de siempre).
 - **Ubuntu 24.04** (máquina de pruebas) y **Windows 11** (Lenovo, sin instalar, con el Python y el Tesseract del paquete MSIX): batería completa
-  con el motor de `c3a2bc6` y, tras el arreglo del giro, otra vez las pruebas de PDF. Ubuntu: solo falla `test_comparar_tapados` (Anonimizador),
+  con el motor de `e2b6f6b` y, tras el arreglo del giro, otra vez las pruebas de PDF. Ubuntu: solo falla `test_comparar_tapados` (Anonimizador),
   porque allí no hay git; se omiten las 15 que necesitan el corpus.
-- **Pruebas adaptadas a Windows** (`7662a64`; Anonimizador, su rama): ya no falla ninguna de las 6 del Reductor ni de las 10 del Anonimizador que
+- **Pruebas adaptadas a Windows** (`1a89265`; Anonimizador, su rama): ya no falla ninguna de las 6 del Reductor ni de las 10 del Anonimizador que
   tropezaban con Windows (rutas, saltos de línea, git, archivo en uso, cuadro de diálogo). `test_lector_caido` se omitía entero allí: ahora corre,
   con un `tesseract.cmd` que sale con `0xC00000FD`. Batería completa en el
   Lenovo: 1.398 del Reductor y 1.578 del Anonimizador, sin ningún fallo; 17 y 18 omitidas (15 por el corpus, que en el Mac sí pasan).
@@ -418,5 +418,7 @@ Plan (una sesión):
   (`docs/store/ficha-store-conversor.md`), manuales y capturas. Falta el sí del usuario para subir, etiquetar `msix-v1.5.1` y enviarla.
 - **Sin probar con documentos reales** (el usuario no tiene; decidido el 24/12): puede tapar de más en algún caso.
 - **Orden propuesto:** primero el Anonimizador 1.2.4 (la 1.2.3 publicada deja sin tapar escaneos e imágenes girados). Sigue el 25/12, con un sí por paso.
-- **Al publicar:** poner la fecha en la política de privacidad (tres idiomas; el texto ya está cambiado, la fecha sigue en 13/12/2026).
+- **Política de privacidad:** fecha puesta, 25/12/2026, en los tres idiomas.
+- **Nombres de las pruebas** tomados de boletines oficiales: cambiados por inventados (25/12/2026), también en los commits sin subir.
+- **Límite visto el 25/12:** en una celda «Titular» partida en líneas, un apellido solo en la última línea que no esté en la lista del INE («Teixo») queda a la vista.
 - **No presentar el arreglo como solución demostrada** hasta comparar los cierres en Partner Center (hacia el 07/01/2027).
