@@ -418,8 +418,9 @@ Plan (una sesión):
   (`docs/store/ficha-store-conversor.md`), manuales y capturas. Subida a `main` el 25/12/2026, con el sí del usuario. Etiqueta `msix-v1.5.1` en `46c7056`.
 - **Paquete `1.5.1.0` de GitHub** (ejecución `51754150375`), en `~/Documents/anonimizador-xuridico/msix-20261225-reductor-1.5.1/`; el de la
   Store, SHA-256 `08d82218…`. Código idéntico al de la etiqueta. **Instalado en la máquina virtual el 25/12** (con el sí del usuario; se
-  volvió a la instantánea) encima de la 1.4.2: abre, cierra, conserva registro y códigos, y no deja datos a la vista en 10 documentos
-  inventados, también girados. Sin probar desde la 1.5.0: instalarla de la Store exigía aceptar condiciones de Microsoft.
+  volvió a la instantánea) encima de la 1.4.2 y, aparte, de la 1.5.0: abre, cierra, conserva registro y códigos, y no deja datos a la vista en 10 documentos
+  inventados, también girados.
+  **Actualización desde la 1.5.0 real de la Store:** probada igual, mismo resultado.
 - **Falta** el sí del usuario para enviarla a la Store.
 - **Sin probar con documentos reales** (el usuario no tiene; decidido el 24/12): puede tapar de más en algún caso.
 - **Orden propuesto:** primero el Anonimizador 1.2.4 (la 1.2.3 publicada deja sin tapar escaneos e imágenes girados). Sigue el 25/12, con un sí por paso.
