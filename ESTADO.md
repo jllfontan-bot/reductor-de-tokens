@@ -424,7 +424,8 @@ Plan (una sesión):
 - **Enviada a certificación el 25/12/2026 (envío 9), con el sí del usuario:** `Reductor-de-tokens-1.5.1.0-x64.msix`, para todos los usuarios; se
   publica sola al aprobarse. Novedades en-US, es-ES y gl-ES iguales a las del repo; del borrador se quitaron la 1.5.0 y una 1.4.0 antigua.
   El resto de la ficha, precio, propiedades y opciones, sin cambios.
-- **Siguiente:** comprobar que se publicó; después, si el usuario quiere, Joinup y publicación en GitHub (la última es la 1.4.2), y probar
+- **Siguiente:** comprobar que se publicó; después, si el usuario quiere, Joinup y publicación en GitHub (la última es la 1.4.2 en los dos sitios;
+  textos preparados en `docs/store/textos-joinup-github-1.2.4-1.5.1.md`), y probar
   en un PC x64 con el programa instalado. Hacia el 07/01/2027, comparar los cierres en Partner Center. Modelo: Sonnet · Esfuerzo: medio.
 - **Sin probar con documentos reales** (el usuario no tiene; decidido el 24/12): puede tapar de más en algún caso.
 - **Anonimizador 1.2.4:** enviado a certificación el 25/12/2026 (envío 10 de su ficha).
